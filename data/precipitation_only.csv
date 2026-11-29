@@ -1,2 +1,1 @@
 ﻿date,level,region,forecast,precipitation,rain,snow,max_hourly_pop,from_kst,to_kst,slots,period,nx,ny,shared_grid
-2026-11-29,gun,경상북도 울릉군,비,6.0mm,6.0mm,해당 없음,60%,2026-11-29T07:00:00+09:00,2026-11-29T23:00:00+09:00,17,일부 시각,127,127,False

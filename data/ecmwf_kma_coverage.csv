@@ -1,2 +1,1 @@
 ﻿date,region,level,kma_forecast,kma_precipitation,kma_snow,IFS_status,IFS_precip_mm,IFS_snow_cm,IFS_collected_at,AIFS_status,AIFS_precip_mm,AIFS_snow_cm,AIFS_collected_at
-2026-11-29,경상북도 울릉군,gun,비,6.0mm,해당 없음,예보 있음,0.3,0.0,2026-11-29T06:14:49.670488+09:00,예보 있음,1.5,0.0,2026-11-29T06:14:49.670488+09:00
