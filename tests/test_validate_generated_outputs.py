@@ -47,6 +47,31 @@ class GeneratedOutputIntegrityTests(unittest.TestCase):
         self.assertEqual(result["kma_success"],256)
         self.assertEqual(result["kma_wet_date_rows"],result["audit_date_rows"])
 
+    def test_partial_national_region_coverage_prevents_publication(self):
+        path=self.data/"latest.json"
+        kma=json.loads(path.read_text(encoding="utf-8"))
+        kma["locations"]=kma["locations"][:-1]
+        kma["locations_succeeded"]=255
+        path.write_text(json.dumps(kma,ensure_ascii=False),encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"KMA national region coverage must be complete"):
+            validate(self.root)
+
+    def test_wrong_kma_region_level_distribution_prevents_publication(self):
+        path=self.data/"latest.json"
+        kma=json.loads(path.read_text(encoding="utf-8"))
+        kma["locations"][0]["level"]="gun"
+        path.write_text(json.dumps(kma,ensure_ascii=False),encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"KMA region levels must be"):
+            validate(self.root)
+
+    def test_manifest_must_confirm_all_82_counties(self):
+        path=self.data/"pdf_manifest.json"
+        manifest=json.loads(path.read_text(encoding="utf-8"))
+        manifest["county_regions_succeeded"]=81
+        path.write_text(json.dumps(manifest,ensure_ascii=False),encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"county coverage must be 82/82"):
+            validate(self.root)
+
     def test_status_timestamp_before_pdf_prevents_publication(self):
         path=self.data/"alert_status.json"
         alert=json.loads(path.read_text(encoding="utf-8"))
