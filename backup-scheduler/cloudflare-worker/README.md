@@ -42,8 +42,10 @@ Cloudflare Wrangler를 사용하는 경우 이 폴더에서 `wrangler deploy`, `
 ## 신선도 검증·호출 범위
 
 - KST 시각과 기상청 단기예보 발표 기준시각(02/05/08/11/14/17/20/23시)을 비교하며, 발표 후 최소 18분 여유를 둡니다.
-- `data/latest.json`과 `data/pdf_manifest.json`의 기상청 발표시각, 데이터 수집시각, PDF 생성 범위와 수집 성공률을 비교.
-- 이미 해당 발표본 PDF가 완성돼 있으면 API 호출을 하지 않습니다.
+- KMA는 구 109 + 시 65 + 군 82의 **정확한 256/256**과 군 82/82를 요구합니다. 과거 174개만 채운 구버전 자료는 최신으로 간주하지 않습니다.
+- ECMWF IFS/AIFS 각각 시·군 167/167 및 구 109/109의 검증된 신규 수집 자료를 요구합니다. 캐시 재사용, 부분 수집, 3시간 초과 모델자료는 최신으로 간주하지 않습니다.
+- `data/latest.json`, `data/ecmwf_regional.json`, `data/pdf_manifest.json`을 상호 대조하고, 실제 PDF 본문을 내려받아 `%PDF-` 서명과 매니페스트 바이트 수까지 검증합니다.
+- 모든 조건이 일치할 때만 API 호출을 생략합니다. 하나라도 누락·불일치·만료·손상이면 기존 GitHub collector에 백업 실행을 요청합니다.
 - 이전 수집본을 최신으로 표기하거나, 미제공 구별 강수량·적설량을 생성하지 않습니다.
 - GitHub workflow가 실행 중이고 시작 후 18분 이내이면 중복 디스패치를 피합니다. 기존 수집 workflow 제한시간은 15분이며, 18분 이후에도 계속 실행 중인 비정상 정체 작업만 백업 재호출 대상으로 판단합니다.
 - 외부 HTTP 요청 실패는 Worker 로그에 남깁니다. 예보를 조회했다고 거짓 보고하지 않습니다.
@@ -58,3 +60,8 @@ Cloudflare Wrangler를 사용하는 경우 이 폴더에서 `wrangler deploy`, `
 - [GitHub schedule 지연·누락](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows)
 - [GitHub workflow_dispatch REST API](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event)
 - [Cloudflare Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/)
+
+
+## 배포 주의
+
+이 저장소의 `worker.mjs` 변경과 GitHub 회귀 테스트 통과는 Cloudflare에 실행 중인 Worker를 자동으로 업데이트하지 않습니다. 기존 Cloudflare Worker에 이 변경을 적용하려면 Cloudflare 대시보드 또는 Wrangler로 별도 배포가 필요합니다. GitHub PAT는 기존과 같이 Cloudflare Secret에만 보관하고 저장소에는 커밋하지 않습니다.
