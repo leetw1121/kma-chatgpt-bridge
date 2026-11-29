@@ -38,6 +38,13 @@ def validate(root=ROOT):
 
     locations=kma.get("locations") or []
     names=[p["name"] for p in locations]
+    levels=Counter(p.get("level") for p in locations)
+    expected_levels=Counter({"gu":109,"city":65,"gun":82})
+    require(kma.get("locations_checked")==256 and
+            kma.get("locations_succeeded")==256 and len(locations)==256,
+            "KMA national region coverage must be complete: 256/256")
+    require(levels==expected_levels,
+            "KMA region levels must be gu=109, city=65, gun=82")
     require(len(names)==len(set(names)),"duplicate KMA region labels")
     require(len(locations)==kma["locations_succeeded"],"KMA success count differs from locations")
     require(kma["locations_checked"]>=len(locations),"KMA target count smaller than successes")
@@ -45,6 +52,7 @@ def validate(root=ROOT):
     mapping=root/"locations.csv"
     if mapping.exists():
         expected={r["name"] for r in read_rows(mapping.read_text(encoding="utf-8-sig"))}
+        require(len(expected)==256,"official KMA mapping must contain 256 regions")
         require(len(expected)==kma["locations_checked"],"KMA official mapping count differs from source")
         require(set(names)<=expected,"KMA source includes unknown/unmapped locations")
 
@@ -62,6 +70,11 @@ def validate(root=ROOT):
 
     require(manifest.get("scope")=="city_only","legacy alert scope incompatible")
     require(manifest.get("coverage_scope")=="city_district_county","missing district/county coverage scope")
+    require(manifest.get("regions_checked")==256 and
+            manifest.get("regions_succeeded")==256,
+            "PDF manifest does not represent complete 256-region KMA coverage")
+    require(manifest.get("county_regions_succeeded")==82,
+            "PDF manifest county coverage must be 82/82")
     require(manifest.get("pdf_layout_version")=="unified_kma_ecmwf_v1_coverage_audit",
             "PDF layout lacks mandatory KMA-model coverage audit")
     require(manifest.get("source_generated_at_kst")==kma["generated_at_kst"],"PDF source not latest KMA")
@@ -123,6 +136,11 @@ def validate(root=ROOT):
         require(stream.read(5)==b"%PDF-","invalid PDF signature")
     require(alert.get("source_generated_at_kst")==kma["generated_at_kst"],
             "alert status does not match KMA source")
+    require(alert.get("regions_checked")==256 and
+            alert.get("regions_succeeded")==256 and
+            alert.get("county_succeeded")==82 and
+            alert.get("coverage_partial") is False,
+            "alert status does not confirm complete 256-region/82-county coverage")
     require(alert.get("pdf_size_bytes")==pdf.stat().st_size,
             "alert status does not match published PDF")
     try:
