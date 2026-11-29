@@ -29,20 +29,27 @@ def slot_for_issue(issue):
         return dt.datetime.combine(issue.date(),dt.time(18,30,tzinfo=KST)),17
     raise ValueError("UNRECOGNIZED_KMA_ISSUE_HOUR")
 
-def baseline_coverage_safe(forecast):
-    """Preserve all 174 existing city/gu areas, allow county-only partial results."""
-    checked=forecast.get("locations_checked",0)
-    succeeded=forecast.get("locations_succeeded",0)
-    if checked<100 or succeeded<100 or succeeded>checked:
+EXPECTED_REGION_LEVEL_COUNTS={"gu":109,"city":65,"gun":82}
+EXPECTED_KMA_REGION_COUNT=sum(EXPECTED_REGION_LEVEL_COUNTS.values())
+
+def national_coverage_safe(forecast):
+    """Only the complete official 256-region gu/city/gun snapshot is alert-ready."""
+    checked=forecast.get("locations_checked")
+    succeeded=forecast.get("locations_succeeded")
+    locations=forecast.get("locations")
+    if (checked!=EXPECTED_KMA_REGION_COUNT or
+        succeeded!=EXPECTED_KMA_REGION_COUNT or
+        not isinstance(locations,list) or
+        len(locations)!=EXPECTED_KMA_REGION_COUNT):
         return False
-    if succeeded==checked:
-        return True
-    if checked<256:
+    names=[item.get("name") for item in locations if isinstance(item,dict)]
+    if len(names)!=EXPECTED_KMA_REGION_COUNT or any(not name for name in names):
         return False
-    locations=forecast.get("locations") or []
-    return (len(locations)==succeeded and
-            sum(item.get("level")=="gu" for item in locations)>=109 and
-            sum(item.get("level")=="city" for item in locations)>=65)
+    if len(set(names))!=EXPECTED_KMA_REGION_COUNT:
+        return False
+    levels={level:sum(item.get("level")==level for item in locations)
+            for level in EXPECTED_REGION_LEVEL_COUNTS}
+    return levels==EXPECTED_REGION_LEVEL_COUNTS
 
 
 def compute_status(forecast,manifest,pdf_path,now=None):
@@ -67,8 +74,8 @@ def compute_status(forecast,manifest,pdf_path,now=None):
         "pdf_size_bytes":manifest.get("pdf_size_bytes"),
         "regions_succeeded":forecast.get("locations_succeeded"),
         "regions_checked":forecast.get("locations_checked"),
-        "county_succeeded":sum(item.get("level")=="gun" for item in forecast.get("locations",[])),
-        "coverage_partial":forecast.get("locations_succeeded")!=forecast.get("locations_checked"),
+        "county_succeeded":sum(item.get("level")=="gun" for item in (forecast.get("locations") or [])),
+        "coverage_partial":not national_coverage_safe(forecast),
         # Do not advertise a PDF generated AFTER its intended alert slot as
         # ready for that already-missed slot. This is not a delivery receipt:
         # GitHub publication and the ChatGPT alert are separate actions.
@@ -82,7 +89,12 @@ def compute_status(forecast,manifest,pdf_path,now=None):
       "pdf_matches_source":manifest.get("source_issue_at_kst")==forecast["issue_at_kst"]
                              and manifest.get("source_generated_at_kst")==forecast["generated_at_kst"],
       "times_ordered":issue<=generated<=pdf_time<=now+dt.timedelta(minutes=3),
-      "baseline_regions_safe":baseline_coverage_safe(forecast),
+      "all_256_regions_complete":national_coverage_safe(forecast),
+      "manifest_national_scope_matches":(
+          manifest.get("coverage_scope")=="city_district_county"
+          and manifest.get("regions_checked")==forecast.get("locations_checked")
+          and manifest.get("regions_succeeded")==forecast.get("locations_succeeded")
+          and manifest.get("county_regions_succeeded")==EXPECTED_REGION_LEVEL_COUNTS["gun"]),
       "valid_pdf":pdf_path.is_file() and pdf_path.stat().st_size>=1000
                   and pdf_path.stat().st_size==manifest.get("pdf_size_bytes")
                   and pdf_path.read_bytes()[:5]==b"%PDF-",
