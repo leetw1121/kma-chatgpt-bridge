@@ -207,7 +207,7 @@ jobs:
           fi
       - name: Archive snapshots independently of published PDF and main branch history
         if: steps.skill_snapshot.outputs.ready == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: forecast-skill-snapshot-${{ github.run_id }}
           path: /tmp/weather-forecast-snapshot.jsonl

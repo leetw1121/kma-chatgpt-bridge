@@ -20,10 +20,19 @@ class AlertReadyTests(unittest.TestCase):
         self.forecast={
             "issue_at_kst":"2026-11-16T17:00:00+09:00",
             "generated_at_kst":"2026-11-16T18:14:23+09:00",
-            "locations_checked":174,"locations_succeeded":174,
+            "locations_checked":256,"locations_succeeded":256,
+            "locations":(
+                [{"name":f"구-{i}","level":"gu"} for i in range(109)]+
+                [{"name":f"시-{i}","level":"city"} for i in range(65)]+
+                [{"name":f"군-{i}","level":"gun"} for i in range(82)]
+            ),
         }
         self.manifest={
             "scope":"city_only",
+            "coverage_scope":"city_district_county",
+            "regions_checked":256,
+            "regions_succeeded":256,
+            "county_regions_succeeded":82,
             "source_issue_at_kst":self.forecast["issue_at_kst"],
             "source_generated_at_kst":self.forecast["generated_at_kst"],
             "pdf_generated_at_utc":"2026-11-16T09:15:41+00:00",
@@ -74,8 +83,26 @@ class AlertReadyTests(unittest.TestCase):
         self.assertFalse(compute_status(self.forecast,self.manifest,self.pdf,self.now)["pdf_ready"])
 
     def test_partial_kma_is_rejected(self):
-        self.forecast["locations_succeeded"]=173
-        self.assertFalse(compute_status(self.forecast,self.manifest,self.pdf,self.now)["checks_passed"])
+        self.forecast["locations_succeeded"]=255
+        self.forecast["locations"]=self.forecast["locations"][:-1]
+        status=compute_status(self.forecast,self.manifest,self.pdf,self.now)
+        self.assertFalse(status["checks_passed"])
+        self.assertFalse(status["pdf_ready"])
+        self.assertTrue(status["coverage_partial"])
+
+    def test_legacy_174_region_snapshot_is_not_nationally_ready(self):
+        self.forecast["locations_checked"]=174
+        self.forecast["locations_succeeded"]=174
+        self.forecast["locations"]=self.forecast["locations"][:174]
+        status=compute_status(self.forecast,self.manifest,self.pdf,self.now)
+        self.assertFalse(status["checks_passed"])
+        self.assertFalse(status["pdf_ready"])
+
+    def test_wrong_county_manifest_cannot_claim_national_readiness(self):
+        self.manifest["county_regions_succeeded"]=81
+        status=compute_status(self.forecast,self.manifest,self.pdf,self.now)
+        self.assertFalse(status["checks_passed"])
+        self.assertFalse(status["pdf_ready"])
 
     def test_pdf_not_present_is_rejected(self):
         self.pdf.unlink()
