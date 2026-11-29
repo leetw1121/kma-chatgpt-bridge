@@ -54,8 +54,11 @@ def needs_refresh(now, root=ROOT):
         succeeded=forecast.get("locations_succeeded",0)
         if checked<100 or succeeded<checked:
             return True,"partial_region_coverage"
-        if pdf.stat().st_size<1000 or pdf.open("rb").read(5)!=b"%PDF-":
+        if pdf.stat().st_size<1000:
             return True,"invalid_pdf"
+        with pdf.open("rb") as stream:
+            if stream.read(5)!=b"%PDF-":
+                return True,"invalid_pdf"
         return False,"already_current"
     except (ValueError,KeyError,TypeError,OSError,IndexError):
         return True,"invalid_data"
