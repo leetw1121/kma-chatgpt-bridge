@@ -1,3 +1,4 @@
+import csv
 import json
 import shutil
 import sys
@@ -84,10 +85,24 @@ class GeneratedOutputIntegrityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"PDF model agreement checked pairs"):
             validate(self.root)
 
-    def test_missing_audit_region_prevents_publication(self):
+    def test_missing_or_unexpected_audit_row_prevents_publication(self):
+        """The test must work when the live source has ZERO wet regions.
+
+        If source data contains rows, remove a real row. If it is header-only,
+        inject a sentinel row instead. In both cases the published audit no
+        longer equals the expected KMA wet-region set and must be rejected.
+        """
         path=self.data/"ecmwf_kma_coverage.csv"
-        lines=path.read_text(encoding="utf-8-sig").splitlines()
-        path.write_text("\n".join(lines[:-1])+"\n",encoding="utf-8-sig")
+        content=path.read_text(encoding="utf-8-sig")
+        lines=content.splitlines()
+        self.assertTrue(lines, "coverage CSV must always contain a header")
+        if len(lines)>1:
+            corrupted="\n".join(lines[:-1])+"\n"
+        else:
+            column_count=len(next(csv.reader([lines[0]])))
+            corrupted=content+"\n"+",".join(
+                ["TEST_ONLY_INJECTED_REGION"]*column_count)+"\n"
+        path.write_text(corrupted,encoding="utf-8-sig")
         with self.assertRaisesRegex(ValueError,"per-region ECMWF audit"):
             validate(self.root)
 
