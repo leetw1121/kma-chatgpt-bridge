@@ -110,8 +110,12 @@ def compute_status(forecast,manifest,pdf_path,now=None):
                          and checks["pdf_generated_before_alert_slot"])
     if report["pdf_ready"]:
         report["ready_for_alert_slot_kst"]=slot.isoformat()
+        report["reason"]="all_checks_passed"
     else:
-        report["reason"]=",".join(key for key,val in checks.items() if not val)
+        # Keep the diagnostic key present for every schema-v1 result. A
+        # successful status has a stable success code; a non-ready status
+        # lists the exact failed readiness/integrity checks.
+        report["reason"]=",".join(key for key,val in checks.items() if not val) or "alert_slot_not_ready"
     return report
 
 def main():

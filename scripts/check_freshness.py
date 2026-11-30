@@ -118,6 +118,13 @@ def needs_alert_status_refresh(root=ROOT):
             return True,"status_timestamp_missing_timezone"
         if status.get("schema_version")!=1 or status.get("checks_passed") is not True:
             return True,"status_schema_or_integrity_mismatch"
+        reason=status.get("reason")
+        if "reason" not in status:
+            return True,"status_reason_missing"
+        if status.get("pdf_ready") is True and reason!="all_checks_passed":
+            return True,"status_success_reason_mismatch"
+        if status.get("pdf_ready") is False and (not isinstance(reason,str) or not reason.strip()):
+            return True,"status_failure_reason_missing"
         if status.get("source_generated_at_kst")!=forecast.get("generated_at_kst"):
             return True,"status_source_mismatch"
         if status.get("source_issue_at_kst")!=forecast.get("issue_at_kst"):

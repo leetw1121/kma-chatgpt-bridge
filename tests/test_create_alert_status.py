@@ -42,6 +42,7 @@ class AlertReadyTests(unittest.TestCase):
     def test_actual_success_case_18_30_even_if_reminder_delayed(self):
         status=compute_status(self.forecast,self.manifest,self.pdf,self.now)
         self.assertTrue(status["pdf_ready"])
+        self.assertEqual(status["reason"],"all_checks_passed")
         self.assertEqual(status["ready_for_alert_slot_kst"],"2026-11-16T18:30:00+09:00")
         self.assertEqual(status["source_issue_at_kst"],"2026-11-16T17:00:00+09:00")
         self.assertEqual(status["status_generated_at_kst"],self.now.isoformat())
@@ -55,6 +56,7 @@ class AlertReadyTests(unittest.TestCase):
         self.assertTrue(status["checks_passed"])
         self.assertFalse(status["pdf_ready"])
         self.assertTrue(status["late_pdf_for_alert_slot"])
+        self.assertEqual(status["reason"],"pdf_generated_before_alert_slot")
         self.assertFalse(status["pdf_generated_before_alert_slot"])
         self.assertIsNone(status["ready_for_alert_slot_kst"])
         self.assertIn("pdf_generated_before_alert_slot",status["reason"])
@@ -72,6 +74,7 @@ class AlertReadyTests(unittest.TestCase):
         self.assertTrue(status["checks_passed"])
         self.assertFalse(status["pdf_ready"])
         self.assertIsNone(status["ready_for_alert_slot_kst"])
+        self.assertTrue(status["reason"])
 
     def test_previous_day_23h_issue_is_midnight_30_slot(self):
         slot,expect=slot_for_issue(dt.datetime(2026,11,16,23,tzinfo=KST))

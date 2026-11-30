@@ -153,6 +153,13 @@ def validate(root=ROOT):
     require(status_time>=pdf_time,
             "alert readiness was evaluated before the PDF was generated")
     require(alert.get("checks_passed") is True,"alert status failed document-integrity checks")
+    require("reason" in alert,"alert status is missing required reason field")
+    if alert.get("pdf_ready") is True:
+        require(alert.get("reason")=="all_checks_passed",
+                "ready alert status must use reason=all_checks_passed")
+    else:
+        require(isinstance(alert.get("reason"),str) and bool(alert.get("reason").strip()),
+                "non-ready alert status must include a non-empty failure reason")
 
     return {"kma_checked":kma["locations_checked"],
             "kma_success":kma["locations_succeeded"],

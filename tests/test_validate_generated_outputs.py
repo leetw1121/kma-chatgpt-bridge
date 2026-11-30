@@ -29,6 +29,7 @@ class GeneratedOutputIntegrityTests(unittest.TestCase):
         alert_path=self.data/"alert_status.json"
         alert=json.loads(alert_path.read_text(encoding="utf-8"))
         alert.setdefault("status_generated_at_kst",alert["pdf_generated_at_kst"])
+        alert.setdefault("reason","all_checks_passed" if alert.get("pdf_ready") else "fixture_not_ready")
         alert_path.write_text(json.dumps(alert,ensure_ascii=False),encoding="utf-8")
         model=json.loads((self.data/"ecmwf_regional.json").read_text(encoding="utf-8"))
         (self.data/"model_agreement_7day.md").write_text(
@@ -46,6 +47,22 @@ class GeneratedOutputIntegrityTests(unittest.TestCase):
         self.assertEqual(result["kma_checked"],256)
         self.assertEqual(result["kma_success"],256)
         self.assertEqual(result["kma_wet_date_rows"],result["audit_date_rows"])
+
+    def test_missing_status_reason_prevents_publication(self):
+        path=self.data/"alert_status.json"
+        alert=json.loads(path.read_text(encoding="utf-8"))
+        alert.pop("reason",None)
+        path.write_text(json.dumps(alert,ensure_ascii=False),encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"missing required reason field"):
+            validate(self.root)
+
+    def test_ready_status_with_failure_reason_prevents_publication(self):
+        path=self.data/"alert_status.json"
+        alert=json.loads(path.read_text(encoding="utf-8"))
+        alert["reason"]="pdf_generated_before_alert_slot"
+        path.write_text(json.dumps(alert,ensure_ascii=False),encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"reason=all_checks_passed"):
+            validate(self.root)
 
     def test_partial_national_region_coverage_prevents_publication(self):
         path=self.data/"latest.json"

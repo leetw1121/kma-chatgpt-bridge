@@ -110,6 +110,7 @@ class FreshnessTests(unittest.TestCase):
             (self.directory/name).write_text("valid\n",encoding="utf-8")
         (self.directory/"alert_status.json").write_text(json.dumps({
             "schema_version":1,"checks_passed":True,"pdf_ready":True,
+            "reason":"all_checks_passed",
             "status_generated_at_kst":"2026-11-14T12:19:00+09:00",
             "source_issue_at_kst":self.forecast["issue_at_kst"],
             "source_generated_at_kst":self.forecast["generated_at_kst"],
@@ -161,6 +162,30 @@ class FreshnessTests(unittest.TestCase):
         self.assertTrue(plan["status_only"])
         self.assertFalse(plan["ecmwf_fetch"])
         self.assertTrue(plan["reason"].startswith("code_change_status_only"))
+
+    def test_missing_status_reason_triggers_status_only_repair(self):
+        self.add_current_report_outputs()
+        alert_path=self.directory/"alert_status.json"
+        alert=json.loads(alert_path.read_text(encoding="utf-8"))
+        alert.pop("reason")
+        alert_path.write_text(json.dumps(alert),encoding="utf-8")
+        plan=decide_run(self.now,"push",self.root)
+        self.assertFalse(plan["needed"])
+        self.assertFalse(plan["render_only"])
+        self.assertTrue(plan["status_only"])
+        self.assertFalse(plan["ecmwf_fetch"])
+        self.assertIn("status_reason_missing",plan["reason"])
+
+    def test_invalid_success_reason_triggers_status_only_repair(self):
+        self.add_current_report_outputs()
+        alert_path=self.directory/"alert_status.json"
+        alert=json.loads(alert_path.read_text(encoding="utf-8"))
+        alert["reason"]="old_or_invalid"
+        alert_path.write_text(json.dumps(alert),encoding="utf-8")
+        plan=decide_run(self.now,"push",self.root)
+        self.assertTrue(plan["status_only"])
+        self.assertIn("status_success_reason_mismatch",plan["reason"])
+        self.assertFalse(plan["ecmwf_fetch"])
 
     def test_pdf_timestamp_drift_repairs_status_only_without_rebuilding_pdf(self):
         self.add_current_report_outputs()
