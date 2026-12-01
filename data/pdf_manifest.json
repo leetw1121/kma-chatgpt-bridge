@@ -5,18 +5,18 @@
   "scope_compatibility_note": "legacy city_only retained for deployed Cloudflare and ChatGPT validators",
   "county_regions_succeeded": 82,
   "source": "KMA getVilageFcst + verified ECMWF IFS/AIFS",
-  "source_issue_at_kst": "2026-12-01T23:00:00+09:00",
-  "source_generated_at_kst": "2026-12-02T00:16:01.751713+09:00",
-  "model_generated_at_kst": "2026-12-02T00:16:03.057258+09:00",
-  "pdf_generated_at_utc": "2026-12-01T15:16:42.671551+00:00",
+  "source_issue_at_kst": "2026-12-02T05:00:00+09:00",
+  "source_generated_at_kst": "2026-12-02T06:15:08.180762+09:00",
+  "model_generated_at_kst": "2026-12-02T06:15:08.451624+09:00",
+  "pdf_generated_at_utc": "2026-12-01T21:15:42.324940+00:00",
   "regions_checked": 256,
   "regions_succeeded": 256,
-  "kma_city_date_rows": 515,
+  "kma_city_date_rows": 523,
   "kma_city_names": 167,
-  "kma_gu_date_rows": 386,
-  "kma_unified_date_rows": 833,
-  "ecmwf_unified_date_rows": 1765,
-  "ecmwf_kma_coverage_rows": 833,
+  "kma_gu_date_rows": 393,
+  "kma_unified_date_rows": 847,
+  "ecmwf_unified_date_rows": 2013,
+  "ecmwf_kma_coverage_rows": 847,
   "ecmwf_kma_coverage_by_date": {
     "2026-12-02": {
       "kma_wet": 92,
@@ -26,17 +26,17 @@
       "AIFS_missing": 0
     },
     "2026-12-03": {
-      "kma_wet": 227,
-      "IFS_checked": 227,
+      "kma_wet": 242,
+      "IFS_checked": 242,
       "IFS_missing": 0,
-      "AIFS_checked": 227,
+      "AIFS_checked": 242,
       "AIFS_missing": 0
     },
     "2026-12-04": {
-      "kma_wet": 6,
-      "IFS_checked": 6,
+      "kma_wet": 5,
+      "IFS_checked": 5,
       "IFS_missing": 0,
-      "AIFS_checked": 6,
+      "AIFS_checked": 5,
       "AIFS_missing": 0
     },
     "2026-12-05": {
@@ -55,10 +55,10 @@
     }
   },
   "model_agreement_dates": 7,
-  "model_agreement_pairs_checked": 1603,
-  "model_agreement_pairs_partial": 329,
+  "model_agreement_pairs_checked": 1552,
+  "model_agreement_pairs_partial": 380,
   "pdf_layout_version": "unified_kma_ecmwf_v1_coverage_audit",
   "ecmwf_gu_models_included": true,
   "ecmwf_models_included": true,
-  "pdf_size_bytes": 425177
+  "pdf_size_bytes": 450838
 }
