@@ -110,6 +110,10 @@ class FreshnessTests(unittest.TestCase):
             (self.directory/name).write_text("valid\n",encoding="utf-8")
         (self.directory/"alert_status.json").write_text(json.dumps({
             "schema_version":1,"checks_passed":True,"pdf_ready":True,
+            "integrity_checks_passed":True,"slot_readiness_checks_passed":True,
+            "target_alert_slot_kst":"2026-11-14T12:30:00+09:00",
+            "actual_kma_issue_hour_kst":11,
+            "failed_integrity_checks":[],"failed_slot_checks":[],
             "reason":"all_checks_passed",
             "status_generated_at_kst":"2026-11-14T12:19:00+09:00",
             "source_issue_at_kst":self.forecast["issue_at_kst"],
@@ -185,6 +189,19 @@ class FreshnessTests(unittest.TestCase):
         plan=decide_run(self.now,"push",self.root)
         self.assertTrue(plan["status_only"])
         self.assertIn("status_success_reason_mismatch",plan["reason"])
+        self.assertFalse(plan["ecmwf_fetch"])
+
+    def test_missing_slot_readiness_diagnostics_triggers_status_only_repair(self):
+        self.add_current_report_outputs()
+        alert_path=self.directory/"alert_status.json"
+        alert=json.loads(alert_path.read_text(encoding="utf-8"))
+        alert.pop("target_alert_slot_kst")
+        alert_path.write_text(json.dumps(alert),encoding="utf-8")
+        plan=decide_run(self.now,"push",self.root)
+        self.assertFalse(plan["needed"])
+        self.assertFalse(plan["render_only"])
+        self.assertTrue(plan["status_only"])
+        self.assertIn("status_slot_diagnostics_missing_or_invalid",plan["reason"])
         self.assertFalse(plan["ecmwf_fetch"])
 
     def test_pdf_timestamp_drift_repairs_status_only_without_rebuilding_pdf(self):

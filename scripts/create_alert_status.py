@@ -82,9 +82,7 @@ def compute_status(forecast,manifest,pdf_path,now=None):
         "pdf_generated_before_alert_slot":pdf_time<=slot,
         "late_pdf_for_alert_slot":pdf_time>slot,
     }
-    checks={
-      "kma_issue_matches_alert":issue.hour==expected_hour and issue.minute==0,
-      "pdf_generated_before_alert_slot":pdf_time<=slot,
+    integrity_checks={
       "correct_pdf_scope":manifest.get("scope")=="city_only",
       "pdf_matches_source":manifest.get("source_issue_at_kst")==forecast["issue_at_kst"]
                              and manifest.get("source_generated_at_kst")==forecast["generated_at_kst"],
@@ -99,23 +97,42 @@ def compute_status(forecast,manifest,pdf_path,now=None):
                   and pdf_path.stat().st_size==manifest.get("pdf_size_bytes")
                   and pdf_path.read_bytes()[:5]==b"%PDF-",
     }
-    # Intermediate official 02/08/14/20 issues are valid KMA products,
-    # but insufficient for the NEXT reminder, which requires 05/11/17/23.
-    # They must not cause the otherwise healthy collection job to fail.
-    structure_ok=all(value for key,value in checks.items()
-                     if key not in ("kma_issue_matches_alert",
-                                    "pdf_generated_before_alert_slot"))
-    report["checks_passed"]=structure_ok
-    report["pdf_ready"]=(structure_ok and checks["kma_issue_matches_alert"]
-                         and checks["pdf_generated_before_alert_slot"])
+    # Integrity and alert-slot readiness are deliberately separate:
+    # an intermediate KMA issue can be a valid collection/PDF while still
+    # being the wrong issue for the next 30-minute reminder.
+    slot_checks={
+      "kma_issue_hour_matches_expected":issue.hour==expected_hour and issue.minute==0,
+      "pdf_created_before_target_slot":pdf_time<=slot,
+    }
+    integrity_ok=all(integrity_checks.values())
+    slot_ready=all(slot_checks.values())
+    failed_integrity=[name for name,passed in integrity_checks.items() if not passed]
+    failed_slot=[]
+    if not slot_checks["kma_issue_hour_matches_expected"]:
+        failed_slot.append("kma_issue_hour_mismatch")
+    if not slot_checks["pdf_created_before_target_slot"]:
+        failed_slot.append("pdf_generated_after_target_slot")
+    failure_codes=failed_integrity+failed_slot
+
+    report.update({
+        # Compatibility field: checks_passed has always meant document/source
+        # integrity, not that this artifact is ready for a specific alert slot.
+        "checks_passed":integrity_ok,
+        "integrity_checks_passed":integrity_ok,
+        "slot_readiness_checks_passed":slot_ready,
+        "target_alert_slot_kst":slot.isoformat(),
+        "actual_kma_issue_hour_kst":issue.hour,
+        "failed_integrity_checks":failed_integrity,
+        "failed_slot_checks":failed_slot,
+        "pdf_ready":integrity_ok and slot_ready,
+    })
     if report["pdf_ready"]:
         report["ready_for_alert_slot_kst"]=slot.isoformat()
         report["reason"]="all_checks_passed"
     else:
-        # Keep the diagnostic key present for every schema-v1 result. A
-        # successful status has a stable success code; a non-ready status
-        # lists the exact failed readiness/integrity checks.
-        report["reason"]=",".join(key for key,val in checks.items() if not val) or "alert_slot_not_ready"
+        # Failure names describe the failed condition, never the positive
+        # predicate that happened to evaluate to false.
+        report["reason"]=",".join(failure_codes) or "alert_slot_not_ready"
     return report
 
 def main():

@@ -17,6 +17,7 @@ from create_precip_report import ROOT, as_csv as kma_csv, rows as kma_rows
 from ecmwf_coverage_audit import csv_report as audit_csv, coverage_rows, daily_counts
 from ecmwf_report_gate import combined_model_rows
 from model_agreement_7day import agreement_by_date, markdown_report
+from create_alert_status import compute_status
 
 
 def read_rows(text):
@@ -160,6 +161,29 @@ def validate(root=ROOT):
     else:
         require(isinstance(alert.get("reason"),str) and bool(alert.get("reason").strip()),
                 "non-ready alert status must include a non-empty failure reason")
+
+    # Recompute readiness from the same KMA source, manifest and PDF. This
+    # prevents a structurally valid but semantically misleading status JSON
+    # from passing publication validation.
+    expected_alert=compute_status(kma,manifest,pdf,now=status_time)
+    readiness_fields=(
+        "expected_kma_issue_hour_kst",
+        "actual_kma_issue_hour_kst",
+        "target_alert_slot_kst",
+        "checks_passed",
+        "integrity_checks_passed",
+        "slot_readiness_checks_passed",
+        "failed_integrity_checks",
+        "failed_slot_checks",
+        "pdf_generated_before_alert_slot",
+        "late_pdf_for_alert_slot",
+        "pdf_ready",
+        "ready_for_alert_slot_kst",
+        "reason",
+    )
+    for field in readiness_fields:
+        require(alert.get(field)==expected_alert.get(field),
+                "alert readiness field differs from recomputed source truth: "+field)
 
     return {"kma_checked":kma["locations_checked"],
             "kma_success":kma["locations_succeeded"],

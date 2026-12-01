@@ -125,6 +125,22 @@ def needs_alert_status_refresh(root=ROOT):
             return True,"status_success_reason_mismatch"
         if status.get("pdf_ready") is False and (not isinstance(reason,str) or not reason.strip()):
             return True,"status_failure_reason_missing"
+        required_slot_diagnostics=(
+            "integrity_checks_passed",
+            "slot_readiness_checks_passed",
+            "target_alert_slot_kst",
+            "actual_kma_issue_hour_kst",
+            "failed_integrity_checks",
+            "failed_slot_checks",
+        )
+        if (any(key not in status for key in required_slot_diagnostics) or
+            not isinstance(status.get("integrity_checks_passed"),bool) or
+            not isinstance(status.get("slot_readiness_checks_passed"),bool) or
+            not isinstance(status.get("target_alert_slot_kst"),str) or
+            not isinstance(status.get("actual_kma_issue_hour_kst"),int) or
+            not isinstance(status.get("failed_integrity_checks"),list) or
+            not isinstance(status.get("failed_slot_checks"),list)):
+            return True,"status_slot_diagnostics_missing_or_invalid"
         if status.get("source_generated_at_kst")!=forecast.get("generated_at_kst"):
             return True,"status_source_mismatch"
         if status.get("source_issue_at_kst")!=forecast.get("issue_at_kst"):
