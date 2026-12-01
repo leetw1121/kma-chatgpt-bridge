@@ -1,4 +1,5 @@
 import csv
+import datetime as dt
 import json
 import shutil
 import sys
@@ -9,6 +10,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
 from validate_generated_outputs import validate
+from create_alert_status import compute_status
 from model_agreement_7day import agreement_by_date, markdown_report
 
 
@@ -26,10 +28,15 @@ class GeneratedOutputIntegrityTests(unittest.TestCase):
             "ecmwf_kma_coverage.csv","rain_snow_latest.pdf"):
             shutil.copy2(ROOT/"data"/name,self.data/name)
         kma=json.loads((self.data/"latest.json").read_text(encoding="utf-8"))
+        manifest=json.loads((self.data/"pdf_manifest.json").read_text(encoding="utf-8"))
+        # Build the fixture status from the same source/manifest/PDF inputs as
+        # production. Copying a committed status snapshot leaves tests coupled
+        # to whichever readiness schema happened to be published at checkout.
+        pdf_path=self.data/"rain_snow_latest.pdf"
+        pdf_time=dt.datetime.fromisoformat(manifest["pdf_generated_at_utc"])
+        status_time=pdf_time+dt.timedelta(seconds=5)
+        alert=compute_status(kma,manifest,pdf_path,now=status_time)
         alert_path=self.data/"alert_status.json"
-        alert=json.loads(alert_path.read_text(encoding="utf-8"))
-        alert.setdefault("status_generated_at_kst",alert["pdf_generated_at_kst"])
-        alert.setdefault("reason","all_checks_passed" if alert.get("pdf_ready") else "fixture_not_ready")
         alert_path.write_text(json.dumps(alert,ensure_ascii=False),encoding="utf-8")
         model=json.loads((self.data/"ecmwf_regional.json").read_text(encoding="utf-8"))
         (self.data/"model_agreement_7day.md").write_text(
@@ -59,6 +66,10 @@ class GeneratedOutputIntegrityTests(unittest.TestCase):
     def test_ready_status_with_failure_reason_prevents_publication(self):
         path=self.data/"alert_status.json"
         alert=json.loads(path.read_text(encoding="utf-8"))
+        # Force the ready-state invariant so this test reaches the specific
+        # success-reason guard even when the checked-in sample is an
+        # intermediate (non-alert-ready) KMA issue.
+        alert["pdf_ready"]=True
         alert["reason"]="pdf_generated_before_alert_slot"
         path.write_text(json.dumps(alert,ensure_ascii=False),encoding="utf-8")
         with self.assertRaisesRegex(ValueError,"reason=all_checks_passed"):
