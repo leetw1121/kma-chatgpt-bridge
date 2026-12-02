@@ -7,15 +7,15 @@
   "source": "KMA getVilageFcst + verified ECMWF IFS/AIFS",
   "source_issue_at_kst": "2026-12-02T14:00:00+09:00",
   "source_generated_at_kst": "2026-12-02T15:07:33.512809+09:00",
-  "model_generated_at_kst": "2026-12-02T12:14:35.275422+09:00",
-  "pdf_generated_at_utc": "2026-12-02T06:07:50.352354+00:00",
+  "model_generated_at_kst": "2026-12-02T15:48:15.658848+09:00",
+  "pdf_generated_at_utc": "2026-12-02T06:49:18.578135+00:00",
   "regions_checked": 256,
   "regions_succeeded": 256,
   "kma_city_date_rows": 523,
   "kma_city_names": 167,
   "kma_gu_date_rows": 393,
   "kma_unified_date_rows": 847,
-  "ecmwf_unified_date_rows": 2019,
+  "ecmwf_unified_date_rows": 2023,
   "ecmwf_kma_coverage_rows": 847,
   "ecmwf_kma_coverage_by_date": {
     "2026-12-02": {
@@ -55,10 +55,10 @@
     }
   },
   "model_agreement_dates": 7,
-  "model_agreement_pairs_checked": 1569,
-  "model_agreement_pairs_partial": 363,
+  "model_agreement_pairs_checked": 1561,
+  "model_agreement_pairs_partial": 371,
   "pdf_layout_version": "unified_kma_ecmwf_v1_coverage_audit",
   "ecmwf_gu_models_included": true,
   "ecmwf_models_included": true,
-  "pdf_size_bytes": 452476
+  "pdf_size_bytes": 452586
 }
