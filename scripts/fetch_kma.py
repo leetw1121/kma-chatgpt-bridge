@@ -265,6 +265,43 @@ def build(secret,locations,now):
                               "COLLECTION_TIME_BUDGET" if budget_exceeded else
                               "NOT_COLLECTED")
 
+    # An isolated timeout can survive the page-level retries during a
+    # nationwide burst. Recover only missing transient grids, same issue,
+    # with low concurrency and a separate bounded budget. Never retry a
+    # throttled or systemic outage, or restart all successful grids.
+    transient={"KMA_READ_TIMEOUT","NETWORK_ERROR","HTTP_STATUS_500",
+               "HTTP_STATUS_502","HTTP_STATUS_503","HTTP_STATUS_504",
+               "PARTIAL_KMA_RESPONSE","INVALID_KMA_RESPONSE"}
+    retry_grids=[grid for grid,reason in sorted(failed.items())
+                 if reason in transient]
+    recovered=0
+    if (len(grids)>=20 and len(cache)/len(grids)>=0.95
+        and not circuit_open and not budget_exceeded
+        and "HTTP_STATUS_429" not in failed.values() and retry_grids):
+        recovery_started=time.monotonic()
+        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as recovery:
+            for offset in range(0,len(retry_grids),2):
+                if time.monotonic()-recovery_started>=100:
+                    break
+                batch={recovery.submit(all_pages,secret,issue,*grid,
+                                       max_attempts=1):grid
+                       for grid in retry_grids[offset:offset+2]}
+                throttled=False
+                for future in concurrent.futures.as_completed(batch):
+                    grid=batch[future]
+                    try:
+                        cache[grid]=future.result()
+                        failed.pop(grid,None)
+                        recovered+=1
+                    except (ValueError,OSError) as exc:
+                        reason=str(exc)
+                        failed[grid]=reason if reason in transient or reason=="HTTP_STATUS_429" else "NETWORK_ERROR"
+                        throttled=throttled or reason=="HTTP_STATUS_429"
+                if throttled:
+                    break
+        print("KMA targeted grid recovery",recovered,"/",len(retry_grids),
+              "remaining",len(failed),flush=True)
+
     collected=[]
     for place in locations:
         grid=(place["nx"],place["ny"])

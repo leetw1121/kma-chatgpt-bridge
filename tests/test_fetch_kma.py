@@ -180,6 +180,40 @@ class ForecastTests(unittest.TestCase):
                 build("PRIVATE",locations,now)
         self.assertEqual(getter.call_count,1)
 
+    def test_national_transient_grid_recovery_reuses_successful_grids(self):
+        now=dt.datetime(2026,12,3,12,12,tzinfo=ZoneInfo("Asia/Seoul"))
+        places=[{"name":f"지역{i}","level":"city","nx":i+10,"ny":127}
+                for i in range(40)]
+        rows=[{"fcstDate":"20261203","fcstTime":"1300",
+               "category":"PCP","fcstValue":"1mm"}]
+        def getter(secret,issue,nx,ny,**kwargs):
+            self.assertEqual(issue,issues(now)[0])
+            if nx in (20,21) and kwargs.get("max_attempts")!=1:
+                raise ValueError("KMA_READ_TIMEOUT")
+            return list(rows)
+        with patch("fetch_kma.all_pages",side_effect=getter) as get:
+            result=build("private-key",places,now)
+        self.assertEqual(result["locations_succeeded"],40)
+        self.assertEqual(result["failed_grid_reasons"],{})
+        self.assertEqual(get.call_count,42)
+
+    def test_national_throttle_prevents_targeted_retry(self):
+        now=dt.datetime(2026,12,3,12,12,tzinfo=ZoneInfo("Asia/Seoul"))
+        places=[{"name":f"지역{i}","level":"city","nx":i+10,"ny":127}
+                for i in range(40)]
+        rows=[{"fcstDate":"20261203","fcstTime":"1300",
+               "category":"PCP","fcstValue":"1mm"}]
+        def getter(secret,issue,nx,ny,**kwargs):
+            if nx==20:
+                raise ValueError("HTTP_STATUS_429")
+            if nx==21:
+                raise ValueError("KMA_READ_TIMEOUT")
+            return list(rows)
+        with patch("fetch_kma.all_pages",side_effect=getter) as get:
+            result=build("private-key",places,now)
+        self.assertEqual(result["locations_succeeded"],38)
+        self.assertEqual(get.call_count,40)
+
     def test_sample_locations(self):
         self.assertEqual(len(load_locations()),256)
         self.assertEqual(sum(x["level"]=="gun" for x in load_locations()),82)
