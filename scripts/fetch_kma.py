@@ -17,6 +17,8 @@ from collections import defaultdict
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from create_alert_status import national_coverage_safe
+
 KST = ZoneInfo("Asia/Seoul")
 ROOT = Path(__file__).resolve().parents[1]
 API = "https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst"
@@ -542,6 +544,19 @@ def main():
         return 2
     try:
         forecast=build(secret,load_locations(),dt.datetime.now(KST))
+        # The production publication gate requires all 256 official regions.
+        # Fail before writing derived outputs or calling ECMWF if collection
+        # cannot satisfy it. Keep the previous published snapshot untouched.
+        if not national_coverage_safe(forecast):
+            print("KMA_NATIONAL_COVERAGE_INCOMPLETE: regions "
+                  +str(forecast.get("locations_succeeded"))+"/"
+                  +str(forecast.get("locations_checked"))
+                  +"; grids "+str(forecast.get("unique_grids_succeeded"))+"/"
+                  +str(forecast.get("unique_grids_checked"))
+                  +"; reasons "+json.dumps(forecast.get("failed_grid_reasons",{}),
+                                           ensure_ascii=False,sort_keys=True),
+                  file=sys.stderr)
+            return 1
         directory=ROOT/"data"
         directory.mkdir(exist_ok=True)
         temp=directory/"latest.json.tmp"

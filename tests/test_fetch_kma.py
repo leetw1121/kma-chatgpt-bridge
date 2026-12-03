@@ -1,4 +1,7 @@
 import datetime as dt
+import tempfile
+import io
+from contextlib import redirect_stderr
 import sys
 import unittest
 import urllib.error
@@ -213,6 +216,58 @@ class ForecastTests(unittest.TestCase):
             result=build("private-key",places,now)
         self.assertEqual(result["locations_succeeded"],38)
         self.assertEqual(get.call_count,40)
+
+    def test_production_partial_collection_keeps_last_good_files(self):
+        from fetch_kma import main
+        locations=load_locations()
+        partial={"locations_checked":256,"locations_succeeded":255,
+                 "locations":locations[:-1],"unique_grids_checked":224,
+                 "unique_grids_succeeded":223,
+                 "failed_grid_reasons":{"KMA_READ_TIMEOUT":1}}
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            data=root/"data"
+            data.mkdir()
+            originals={"latest.json":b"last good source",
+                       "summary.md":b"last good report",
+                       "all_regions.md":b"last good all regions",
+                       "all_regions.csv":b"last good csv",
+                       "rain_snow_latest.pdf":b"last good PDF",
+                       "alert_status.json":b"last good status"}
+            for name,content in originals.items():
+                (data/name).write_bytes(content)
+            stderr=io.StringIO()
+            with patch("fetch_kma.ROOT",root),\
+                 patch("fetch_kma.load_locations",return_value=locations),\
+                 patch("fetch_kma.build",return_value=partial),\
+                 patch.dict("os.environ",{"KMA_SERVICE_KEY":"private-key"}),\
+                 redirect_stderr(stderr):
+                self.assertEqual(main(),1)
+            self.assertIn("KMA_NATIONAL_COVERAGE_INCOMPLETE",stderr.getvalue())
+            self.assertIn("255/256",stderr.getvalue())
+            self.assertIn("KMA_READ_TIMEOUT",stderr.getvalue())
+            self.assertNotIn("private-key",stderr.getvalue())
+            self.assertEqual({p.name:p.read_bytes() for p in data.iterdir()},
+                             originals)
+
+    def test_production_complete_collection_writes_outputs(self):
+        from fetch_kma import main
+        locations=load_locations()
+        complete={"locations_checked":256,"locations_succeeded":256,
+                  "locations":locations}
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            with patch("fetch_kma.ROOT",root),\
+                 patch("fetch_kma.load_locations",return_value=locations),\
+                 patch("fetch_kma.build",return_value=complete),\
+                 patch("fetch_kma.render",return_value="summary"),\
+                 patch("fetch_kma.complete_report",return_value="regions"),\
+                 patch("fetch_kma.complete_csv",return_value="csv"),\
+                 patch.dict("os.environ",{"KMA_SERVICE_KEY":"private-key"}):
+                self.assertEqual(main(),0)
+            self.assertTrue((root/"data/latest.json").is_file())
+            self.assertEqual((root/"data/summary.md").read_text(encoding="utf-8"),
+                             "summary")
 
     def test_sample_locations(self):
         self.assertEqual(len(load_locations()),256)
