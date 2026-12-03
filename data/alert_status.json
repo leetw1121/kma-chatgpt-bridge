@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "pdf_ready": true,
-  "ready_for_alert_slot_kst": "2026-12-03T18:30:00+09:00",
-  "expected_kma_issue_hour_kst": 17,
-  "source_issue_at_kst": "2026-12-03T17:00:00+09:00",
-  "source_generated_at_kst": "2026-12-03T18:15:08.514196+09:00",
-  "pdf_generated_at_kst": "2026-12-03T18:15:49.128809+09:00",
-  "status_generated_at_kst": "2026-12-03T18:15:49.194877+09:00",
-  "pdf_size_bytes": 454393,
+  "pdf_ready": false,
+  "ready_for_alert_slot_kst": null,
+  "expected_kma_issue_hour_kst": 23,
+  "source_issue_at_kst": "2026-12-03T20:00:00+09:00",
+  "source_generated_at_kst": "2026-12-03T20:21:14.539710+09:00",
+  "pdf_generated_at_kst": "2026-12-03T20:21:44.983538+09:00",
+  "status_generated_at_kst": "2026-12-03T20:21:45.053656+09:00",
+  "pdf_size_bytes": 454366,
   "regions_succeeded": 256,
   "regions_checked": 256,
   "county_succeeded": 82,
@@ -16,10 +16,12 @@
   "late_pdf_for_alert_slot": false,
   "checks_passed": true,
   "integrity_checks_passed": true,
-  "slot_readiness_checks_passed": true,
-  "target_alert_slot_kst": "2026-12-03T18:30:00+09:00",
-  "actual_kma_issue_hour_kst": 17,
+  "slot_readiness_checks_passed": false,
+  "target_alert_slot_kst": "2026-12-04T00:30:00+09:00",
+  "actual_kma_issue_hour_kst": 20,
   "failed_integrity_checks": [],
-  "failed_slot_checks": [],
-  "reason": "all_checks_passed"
+  "failed_slot_checks": [
+    "kma_issue_hour_mismatch"
+  ],
+  "reason": "kma_issue_hour_mismatch"
 }
