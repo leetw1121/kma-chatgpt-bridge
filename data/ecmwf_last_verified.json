@@ -1,5 +1,5 @@
 {
-  "generated_at_kst": "2026-12-04T17:43:36.882735+09:00",
+  "generated_at_kst": "2026-12-04T17:47:58.157273+09:00",
   "source": "Open-Meteo ECMWF IFS/AIFS open data",
   "sample_scope": "167 city/county groups plus 109 independent gu labels; approximate inverse-DFS grid points, not administrative-area averages",
   "location_method": "mean of DISTINCT KMA 5km gu/grid representative cell centres within each city label",
@@ -77,7 +77,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -138,7 +138,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -199,7 +199,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -260,7 +260,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -321,7 +321,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -382,7 +382,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -443,7 +443,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -504,7 +504,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -565,7 +565,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -626,7 +626,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -687,7 +687,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -748,7 +748,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -809,7 +809,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -870,7 +870,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -931,7 +931,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -992,7 +992,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -1053,7 +1053,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -1114,7 +1114,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -1175,7 +1175,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -1236,7 +1236,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -1297,7 +1297,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -1358,7 +1358,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -1419,7 +1419,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -1480,7 +1480,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -1541,7 +1541,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -1602,7 +1602,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -1663,7 +1663,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -1724,7 +1724,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -1785,7 +1785,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -1846,7 +1846,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -1907,7 +1907,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -1968,7 +1968,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -2029,7 +2029,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -2090,7 +2090,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -2151,7 +2151,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -2212,7 +2212,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -2273,7 +2273,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -2334,7 +2334,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -2395,7 +2395,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -2456,7 +2456,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -2517,7 +2517,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -2578,7 +2578,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -2639,7 +2639,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -2700,7 +2700,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -2761,7 +2761,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -2822,7 +2822,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -2883,7 +2883,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -2944,7 +2944,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -3005,7 +3005,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -3066,7 +3066,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -3127,7 +3127,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -3188,7 +3188,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -3249,7 +3249,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -3310,7 +3310,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -3371,7 +3371,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -3432,7 +3432,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -3493,7 +3493,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -3554,7 +3554,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -3615,7 +3615,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -3676,7 +3676,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -3737,7 +3737,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -3798,7 +3798,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -3859,7 +3859,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -3920,7 +3920,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -3981,7 +3981,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -4042,7 +4042,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -4103,7 +4103,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -4164,7 +4164,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -4225,7 +4225,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -4286,7 +4286,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -4347,7 +4347,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -4408,7 +4408,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -4469,7 +4469,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -4530,7 +4530,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -4591,7 +4591,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -4652,7 +4652,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -4713,7 +4713,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -4774,7 +4774,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -4835,7 +4835,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -4896,7 +4896,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -4957,7 +4957,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -5018,7 +5018,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -5079,7 +5079,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -5140,7 +5140,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -5201,7 +5201,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -5262,7 +5262,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -5323,7 +5323,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -5384,7 +5384,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -5445,7 +5445,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -5506,7 +5506,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -5567,7 +5567,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -5628,7 +5628,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -5689,7 +5689,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -5750,7 +5750,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -5811,7 +5811,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -5872,7 +5872,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -5933,7 +5933,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -5994,7 +5994,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -6055,7 +6055,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -6116,7 +6116,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -6177,7 +6177,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -6238,7 +6238,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -6299,7 +6299,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -6360,7 +6360,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -6421,7 +6421,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -6482,7 +6482,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -6543,7 +6543,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -6604,7 +6604,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -6665,7 +6665,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -6726,7 +6726,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -6787,7 +6787,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -6848,7 +6848,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -6909,7 +6909,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -6970,7 +6970,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -7031,7 +7031,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -7092,7 +7092,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -7153,7 +7153,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -7214,7 +7214,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -7275,7 +7275,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -7336,7 +7336,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -7397,7 +7397,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -7458,7 +7458,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -7519,7 +7519,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -7580,7 +7580,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -7641,7 +7641,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -7702,7 +7702,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -7763,7 +7763,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -7824,7 +7824,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -7885,7 +7885,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -7946,7 +7946,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -8007,7 +8007,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -8068,7 +8068,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -8129,7 +8129,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -8190,7 +8190,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -8251,7 +8251,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -8312,7 +8312,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -8373,7 +8373,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -8434,7 +8434,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -8495,7 +8495,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -8556,7 +8556,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -8617,7 +8617,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -8678,7 +8678,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -8739,7 +8739,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -8800,7 +8800,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -8861,7 +8861,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -8922,7 +8922,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -8983,7 +8983,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -9044,7 +9044,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -9105,7 +9105,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -9166,7 +9166,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -9227,7 +9227,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -9288,7 +9288,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -9349,7 +9349,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -9410,7 +9410,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -9471,7 +9471,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -9532,7 +9532,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -9593,7 +9593,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -9654,7 +9654,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -9715,7 +9715,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -9776,7 +9776,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -9837,7 +9837,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -9898,7 +9898,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -9959,7 +9959,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -10020,7 +10020,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -10081,7 +10081,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -10142,7 +10142,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -10203,7 +10203,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         }
       ],
@@ -10278,7 +10278,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -10339,7 +10339,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -10400,7 +10400,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -10461,7 +10461,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -10522,7 +10522,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -10583,7 +10583,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -10644,7 +10644,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -10705,7 +10705,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -10766,7 +10766,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -10827,7 +10827,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -10888,7 +10888,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -10949,7 +10949,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -11010,7 +11010,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -11071,7 +11071,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -11132,7 +11132,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -11193,7 +11193,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -11254,7 +11254,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -11315,7 +11315,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -11376,7 +11376,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -11437,7 +11437,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -11498,7 +11498,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -11559,7 +11559,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -11620,7 +11620,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -11681,7 +11681,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -11742,7 +11742,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -11803,7 +11803,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -11864,7 +11864,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -11925,7 +11925,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -11986,7 +11986,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -12047,7 +12047,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -12108,7 +12108,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -12169,7 +12169,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -12230,7 +12230,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -12291,7 +12291,7 @@
             }
           },
           "hours_valid": 161,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -12352,7 +12352,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -12413,7 +12413,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -12474,7 +12474,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -12535,7 +12535,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -12596,7 +12596,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -12657,7 +12657,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -12718,7 +12718,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -12779,7 +12779,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -12840,7 +12840,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -12901,7 +12901,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -12962,7 +12962,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -13023,7 +13023,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -13084,7 +13084,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -13145,7 +13145,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -13206,7 +13206,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -13267,7 +13267,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -13328,7 +13328,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -13389,7 +13389,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -13450,7 +13450,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -13511,7 +13511,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -13572,7 +13572,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -13633,7 +13633,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -13694,7 +13694,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -13755,7 +13755,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -13816,7 +13816,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -13877,7 +13877,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -13938,7 +13938,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -13999,7 +13999,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -14060,7 +14060,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -14121,7 +14121,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -14182,7 +14182,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -14243,7 +14243,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -14304,7 +14304,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -14365,7 +14365,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -14426,7 +14426,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -14487,7 +14487,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -14548,7 +14548,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -14609,7 +14609,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -14670,7 +14670,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -14731,7 +14731,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -14792,7 +14792,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -14853,7 +14853,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -14914,7 +14914,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -14975,7 +14975,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -15036,7 +15036,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -15097,7 +15097,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -15158,7 +15158,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -15219,7 +15219,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -15280,7 +15280,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -15341,7 +15341,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -15402,7 +15402,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -15463,7 +15463,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -15524,7 +15524,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -15585,7 +15585,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -15646,7 +15646,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -15707,7 +15707,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -15768,7 +15768,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -15829,7 +15829,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -15890,7 +15890,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -15951,7 +15951,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -16012,7 +16012,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -16073,7 +16073,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -16134,7 +16134,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -16195,7 +16195,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -16256,7 +16256,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -16317,7 +16317,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -16378,7 +16378,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -16439,7 +16439,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -16500,7 +16500,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -16561,7 +16561,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -16622,7 +16622,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -16683,7 +16683,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -16744,7 +16744,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -16805,7 +16805,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -16866,7 +16866,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -16927,7 +16927,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -16988,7 +16988,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -17049,7 +17049,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -17110,7 +17110,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -17171,7 +17171,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -17232,7 +17232,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -17293,7 +17293,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -17354,7 +17354,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -17415,7 +17415,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -17476,7 +17476,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -17537,7 +17537,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -17598,7 +17598,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -17659,7 +17659,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -17720,7 +17720,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -17781,7 +17781,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -17842,7 +17842,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -17903,7 +17903,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -17964,7 +17964,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -18025,7 +18025,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -18086,7 +18086,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -18147,7 +18147,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -18208,7 +18208,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -18269,7 +18269,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -18330,7 +18330,7 @@
             }
           },
           "hours_valid": 161,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -18391,7 +18391,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -18452,7 +18452,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -18513,7 +18513,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -18574,7 +18574,7 @@
             }
           },
           "hours_valid": 161,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -18635,7 +18635,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -18696,7 +18696,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -18757,7 +18757,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -18818,7 +18818,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -18879,7 +18879,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -18940,7 +18940,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -19001,7 +19001,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -19062,7 +19062,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -19123,7 +19123,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -19184,7 +19184,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -19245,7 +19245,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -19306,7 +19306,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -19367,7 +19367,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -19428,7 +19428,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -19489,7 +19489,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -19550,7 +19550,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -19611,7 +19611,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -19672,7 +19672,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -19733,7 +19733,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -19794,7 +19794,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -19855,7 +19855,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -19916,7 +19916,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -19977,7 +19977,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -20038,7 +20038,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -20099,7 +20099,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -20160,7 +20160,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -20221,7 +20221,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -20282,7 +20282,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -20343,7 +20343,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -20404,7 +20404,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         }
       ],
@@ -20481,7 +20481,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -20542,7 +20542,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -20603,7 +20603,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -20664,7 +20664,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -20725,7 +20725,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -20786,7 +20786,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -20847,7 +20847,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -20908,7 +20908,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -20969,7 +20969,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -21030,7 +21030,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -21091,7 +21091,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -21152,7 +21152,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -21213,7 +21213,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -21274,7 +21274,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -21335,7 +21335,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -21396,7 +21396,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -21457,7 +21457,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -21518,7 +21518,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -21579,7 +21579,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -21640,7 +21640,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -21701,7 +21701,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -21762,7 +21762,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -21823,7 +21823,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -21884,7 +21884,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -21945,7 +21945,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -22006,7 +22006,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -22067,7 +22067,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -22128,7 +22128,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -22189,7 +22189,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -22250,7 +22250,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -22311,7 +22311,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -22372,7 +22372,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -22433,7 +22433,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -22494,7 +22494,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -22555,7 +22555,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -22616,7 +22616,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -22677,7 +22677,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -22738,7 +22738,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -22799,7 +22799,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -22860,7 +22860,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -22921,7 +22921,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -22982,7 +22982,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -23043,7 +23043,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -23104,7 +23104,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -23165,7 +23165,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -23226,7 +23226,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -23287,7 +23287,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -23348,7 +23348,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -23409,7 +23409,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -23470,7 +23470,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -23531,7 +23531,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -23592,7 +23592,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -23653,7 +23653,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -23714,7 +23714,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -23775,7 +23775,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -23836,7 +23836,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -23897,7 +23897,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -23958,7 +23958,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -24019,7 +24019,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -24080,7 +24080,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -24141,7 +24141,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -24202,7 +24202,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -24263,7 +24263,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -24324,7 +24324,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -24385,7 +24385,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -24446,7 +24446,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -24507,7 +24507,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -24568,7 +24568,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -24629,7 +24629,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -24690,7 +24690,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -24751,7 +24751,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -24812,7 +24812,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -24873,7 +24873,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -24934,7 +24934,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -24995,7 +24995,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -25056,7 +25056,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -25117,7 +25117,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -25178,7 +25178,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -25239,7 +25239,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -25300,7 +25300,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -25361,7 +25361,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -25422,7 +25422,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -25483,7 +25483,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -25544,7 +25544,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -25605,7 +25605,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -25666,7 +25666,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -25727,7 +25727,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -25788,7 +25788,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -25849,7 +25849,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -25910,7 +25910,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -25971,7 +25971,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -26032,7 +26032,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -26093,7 +26093,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -26154,7 +26154,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -26215,7 +26215,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -26276,7 +26276,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -26337,7 +26337,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -26398,7 +26398,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -26459,7 +26459,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -26520,7 +26520,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -26581,7 +26581,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -26642,7 +26642,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -26703,7 +26703,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -26764,7 +26764,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -26825,7 +26825,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -26886,7 +26886,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -26947,7 +26947,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -27008,7 +27008,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -27069,7 +27069,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         }
       ],
@@ -27144,7 +27144,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -27205,7 +27205,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -27266,7 +27266,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -27327,7 +27327,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -27388,7 +27388,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -27449,7 +27449,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -27510,7 +27510,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -27571,7 +27571,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -27632,7 +27632,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -27693,7 +27693,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -27754,7 +27754,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -27815,7 +27815,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -27876,7 +27876,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -27937,7 +27937,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -27998,7 +27998,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -28059,7 +28059,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -28120,7 +28120,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -28181,7 +28181,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -28242,7 +28242,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -28303,7 +28303,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -28364,7 +28364,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -28425,7 +28425,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -28486,7 +28486,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -28547,7 +28547,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -28608,7 +28608,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -28669,7 +28669,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -28730,7 +28730,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -28791,7 +28791,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -28852,7 +28852,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -28913,7 +28913,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -28974,7 +28974,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -29035,7 +29035,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -29096,7 +29096,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -29157,7 +29157,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -29218,7 +29218,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -29279,7 +29279,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -29340,7 +29340,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -29401,7 +29401,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -29462,7 +29462,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -29523,7 +29523,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -29584,7 +29584,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -29645,7 +29645,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -29706,7 +29706,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -29767,7 +29767,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -29828,7 +29828,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -29889,7 +29889,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -29950,7 +29950,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -30011,7 +30011,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -30072,7 +30072,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -30133,7 +30133,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -30194,7 +30194,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -30255,7 +30255,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -30316,7 +30316,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -30377,7 +30377,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -30438,7 +30438,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -30499,7 +30499,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -30560,7 +30560,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -30621,7 +30621,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -30682,7 +30682,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -30743,7 +30743,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -30804,7 +30804,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -30865,7 +30865,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -30926,7 +30926,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -30987,7 +30987,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -31048,7 +31048,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -31109,7 +31109,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -31170,7 +31170,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -31231,7 +31231,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -31292,7 +31292,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -31353,7 +31353,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -31414,7 +31414,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -31475,7 +31475,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -31536,7 +31536,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -31597,7 +31597,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -31658,7 +31658,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -31719,7 +31719,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -31780,7 +31780,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -31841,7 +31841,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -31902,7 +31902,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -31963,7 +31963,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -32024,7 +32024,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -32085,7 +32085,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -32146,7 +32146,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -32207,7 +32207,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -32268,7 +32268,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -32329,7 +32329,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -32390,7 +32390,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -32451,7 +32451,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -32512,7 +32512,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -32573,7 +32573,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -32634,7 +32634,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -32695,7 +32695,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -32756,7 +32756,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -32817,7 +32817,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -32878,7 +32878,7 @@
             }
           },
           "hours_valid": 166,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -32939,7 +32939,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -33000,7 +33000,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -33061,7 +33061,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -33122,7 +33122,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -33183,7 +33183,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -33244,7 +33244,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -33305,7 +33305,7 @@
             }
           },
           "hours_valid": 161,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -33366,7 +33366,7 @@
             }
           },
           "hours_valid": 161,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -33427,7 +33427,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -33488,7 +33488,7 @@
             }
           },
           "hours_valid": 161,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -33549,7 +33549,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -33610,7 +33610,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -33671,7 +33671,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         },
         {
@@ -33732,7 +33732,7 @@
             }
           },
           "hours_valid": 167,
-          "collected_at_kst": "2026-12-04T17:43:36.882735+09:00",
+          "collected_at_kst": "2026-12-04T17:47:58.157273+09:00",
           "cached_from_previous_run": false
         }
       ],
@@ -33743,5 +33743,5 @@
   },
   "partial_recent_reuse": false,
   "cached_recent_succeeded": 0,
-  "last_attempt_at_kst": "2026-12-04T17:43:36.882735+09:00"
+  "last_attempt_at_kst": "2026-12-04T17:47:58.157273+09:00"
 }

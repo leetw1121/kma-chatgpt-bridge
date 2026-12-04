@@ -6,9 +6,9 @@
   "county_regions_succeeded": 82,
   "source": "KMA getVilageFcst + verified ECMWF IFS/AIFS",
   "source_issue_at_kst": "2026-12-04T17:00:00+09:00",
-  "source_generated_at_kst": "2026-12-04T17:43:36.620498+09:00",
-  "model_generated_at_kst": "2026-12-04T17:43:36.882735+09:00",
-  "pdf_generated_at_utc": "2026-12-04T08:44:04.854164+00:00",
+  "source_generated_at_kst": "2026-12-04T17:47:57.962694+09:00",
+  "model_generated_at_kst": "2026-12-04T17:47:58.157273+09:00",
+  "pdf_generated_at_utc": "2026-12-04T08:48:22.010510+00:00",
   "regions_checked": 256,
   "regions_succeeded": 256,
   "kma_city_date_rows": 827,
@@ -60,5 +60,5 @@
   "pdf_layout_version": "unified_kma_ecmwf_v1_coverage_audit",
   "ecmwf_gu_models_included": true,
   "ecmwf_models_included": true,
-  "pdf_size_bytes": 502804
+  "pdf_size_bytes": 502809
 }

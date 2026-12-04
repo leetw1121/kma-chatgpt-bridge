@@ -1,8 +1,8 @@
 {
   "schema_version": "1.2",
   "source": "KMA getVilageFcst",
-  "generated_at_kst": "2026-12-04T17:43:36.620498+09:00",
-  "collection_started_at_kst": "2026-12-04T17:40:17.200257+09:00",
+  "generated_at_kst": "2026-12-04T17:47:57.962694+09:00",
+  "collection_started_at_kst": "2026-12-04T17:44:17.659413+09:00",
   "issue_at_kst": "2026-12-04T17:00:00+09:00",
   "coverage_note": "Only returned KMA short-range forecast hours; not 168h of district totals.",
   "ranking_note": "Representative grids only. Duplicate districts share the same forecast; intervals can overlap.",
