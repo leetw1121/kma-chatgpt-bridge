@@ -5,18 +5,18 @@
   "scope_compatibility_note": "legacy city_only retained for deployed Cloudflare and ChatGPT validators",
   "county_regions_succeeded": 82,
   "source": "KMA getVilageFcst + verified ECMWF IFS/AIFS",
-  "source_issue_at_kst": "2026-12-04T11:00:00+09:00",
-  "source_generated_at_kst": "2026-12-04T12:14:48.588949+09:00",
-  "model_generated_at_kst": "2026-12-04T12:14:48.778023+09:00",
-  "pdf_generated_at_utc": "2026-12-04T03:15:29.993626+00:00",
+  "source_issue_at_kst": "2026-12-04T17:00:00+09:00",
+  "source_generated_at_kst": "2026-12-04T17:43:36.620498+09:00",
+  "model_generated_at_kst": "2026-12-04T17:43:36.882735+09:00",
+  "pdf_generated_at_utc": "2026-12-04T08:44:04.854164+00:00",
   "regions_checked": 256,
   "regions_succeeded": 256,
-  "kma_city_date_rows": 649,
+  "kma_city_date_rows": 827,
   "kma_city_names": 167,
-  "kma_gu_date_rows": 432,
-  "kma_unified_date_rows": 1001,
-  "ecmwf_unified_date_rows": 1768,
-  "ecmwf_kma_coverage_rows": 1001,
+  "kma_gu_date_rows": 527,
+  "kma_unified_date_rows": 1255,
+  "ecmwf_unified_date_rows": 1794,
+  "ecmwf_kma_coverage_rows": 1255,
   "ecmwf_kma_coverage_by_date": {
     "2026-12-05": {
       "kma_wet": 256,
@@ -40,18 +40,25 @@
       "AIFS_missing": 0
     },
     "2026-12-08": {
-      "kma_wet": 233,
-      "IFS_checked": 233,
+      "kma_wet": 255,
+      "IFS_checked": 255,
       "IFS_missing": 0,
-      "AIFS_checked": 233,
+      "AIFS_checked": 255,
+      "AIFS_missing": 0
+    },
+    "2026-12-09": {
+      "kma_wet": 232,
+      "IFS_checked": 232,
+      "IFS_missing": 0,
+      "AIFS_checked": 232,
       "AIFS_missing": 0
     }
   },
   "model_agreement_dates": 7,
-  "model_agreement_pairs_checked": 1612,
-  "model_agreement_pairs_partial": 320,
+  "model_agreement_pairs_checked": 1656,
+  "model_agreement_pairs_partial": 276,
   "pdf_layout_version": "unified_kma_ecmwf_v1_coverage_audit",
   "ecmwf_gu_models_included": true,
   "ecmwf_models_included": true,
-  "pdf_size_bytes": 453765
+  "pdf_size_bytes": 502804
 }
