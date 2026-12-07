@@ -269,6 +269,65 @@ class ForecastTests(unittest.TestCase):
             self.assertEqual((root/"data/summary.md").read_text(encoding="utf-8"),
                              "summary")
 
+    def test_december_missing_grid_recovery_keeps_same_issue_and_coordinates(self):
+        from collections import Counter
+        now=dt.datetime(2026,12,7,6,12,tzinfo=ZoneInfo("Asia/Seoul"))
+        locations=load_locations()
+        counts=Counter((p["nx"],p["ny"]) for p in locations)
+        seen=Counter()
+
+        def get(key,issue,nx,ny,**options):
+            self.assertEqual(issue,issues(now)[0])
+            grid=(nx,ny)
+            seen[grid]+=1
+            if grid==shared and seen[grid]==1:
+                raise ValueError("KMA_API_ERROR_03")
+            if grid==shared:
+                self.assertEqual(options["page_size"],500)
+            return []
+
+        # Pick a shared grid outside the first probe so the isolated
+        # failure occurs during nationwide collection.
+        first=(locations[0]["nx"],locations[0]["ny"])
+        shared=next(grid for grid,count in counts.items() if count==2 and grid!=first)
+        with patch("fetch_kma.all_pages",side_effect=get):
+            result=build("dummy",locations,now)
+        self.assertEqual(result["locations_succeeded"],256)
+        self.assertEqual(result["unique_grids_succeeded"],224)
+        self.assertEqual(seen,Counter({g:2 if g==shared else 1 for g in counts}))
+
+    def test_two_slow_probes_still_try_other_grids_on_the_11am_issue(self):
+        now=dt.datetime(2026,12,7,12,12,tzinfo=ZoneInfo("Asia/Seoul"))
+        with patch("fetch_kma.all_pages",side_effect=[
+                ValueError("KMA_READ_TIMEOUT"),ValueError("KMA_READ_TIMEOUT"),
+                [],[],[],[]]) as get:
+            places=[{"name":str(nx),"nx":nx,"ny":127} for nx in range(4)]
+            result=build("dummy",places,now)
+        self.assertEqual(result["locations_succeeded"],4)
+        self.assertEqual(len({c.args[2] for c in get.call_args_list[:3]}),3)
+        self.assertEqual({c.args[1].hour for c in get.call_args_list},{11})
+        self.assertEqual(get.call_args_list[1].kwargs["page_size"],500)
+
+    def test_unavailable_alert_issue_cannot_publish_an_older_release(self):
+        now=dt.datetime(2026,12,7,12,12,tzinfo=ZoneInfo("Asia/Seoul"))
+        places=[{"name":str(nx),"nx":nx,"ny":127} for nx in range(8)]
+        with patch("fetch_kma.all_pages",side_effect=ValueError("KMA_READ_TIMEOUT")) as get:
+            with self.assertRaisesRegex(ValueError,"NO_AVAILABLE_FORECAST_ISSUE"):
+                build("dummy",places,now)
+        self.assertEqual(get.call_count,4)
+        self.assertEqual({c.args[1].hour for c in get.call_args_list},{11})
+
+    def test_smaller_pages_require_the_whole_grid(self):
+        from fetch_kma import all_pages
+        now=dt.datetime(2026,12,7,11,tzinfo=ZoneInfo("Asia/Seoul"))
+        with patch("fetch_kma.one_page",side_effect=[([1]*500,501),([2],501)]) as get:
+            rows=all_pages("dummy",now,60,127,max_attempts=1,page_size=500)
+        self.assertEqual(len(rows),501)
+        self.assertEqual([c.args[4:] for c in get.call_args_list],[(1,1,500),(2,1,500)])
+        with patch("fetch_kma.one_page",side_effect=[([1]*500,501),([],501)]):
+            with self.assertRaisesRegex(ValueError,"PARTIAL_KMA_RESPONSE"):
+                all_pages("dummy",now,60,127,max_attempts=1,page_size=500)
+
     def test_sample_locations(self):
         self.assertEqual(len(load_locations()),256)
         self.assertEqual(sum(x["level"]=="gun" for x in load_locations()),82)

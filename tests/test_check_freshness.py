@@ -233,6 +233,14 @@ class FreshnessTests(unittest.TestCase):
         self.assertFalse(plan["render_only"])
         self.assertNotEqual(plan["reason"],"code_change_report_only")
 
+    def test_delayed_cron_on_intermediate_issue_skips_provider_calls(self):
+        for hour in (2,8,14,20):
+            with self.subTest(hour=hour):
+                plan=decide_run(self.now.replace(hour=hour,minute=44),"schedule",self.root)
+                self.assertEqual(plan["reason"],"outside_alert_issue")
+                self.assertFalse(any(plan[key] for key in
+                    ("needed","render_only","status_only","ecmwf_fetch","ecmwf_retry")))
+
     def test_schedule_with_missing_model_only_retries_ecmwf(self):
         plan=decide_run(self.now,"schedule",self.root)
         self.assertFalse(plan["needed"])

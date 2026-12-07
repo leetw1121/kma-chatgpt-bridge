@@ -17,7 +17,7 @@ from collections import defaultdict
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from create_alert_status import national_coverage_safe
+from create_alert_status import national_coverage_safe, slot_for_issue
 
 KST = ZoneInfo("Asia/Seoul")
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,12 +41,12 @@ def issues(now):
                 result.append(at)
     return sorted(result, reverse=True)[:4]
 
-def one_page(secret, issue, nx, ny, page=1, max_attempts=3):
+def one_page(secret, issue, nx, ny, page=1, max_attempts=3, page_size=1500):
     """One official KMA page with bounded retries for *both* connection and
     response-body read timeouts. Never log the URL (it includes serviceKey).
     """
     args = {"serviceKey": secret, "dataType": "JSON", "pageNo": page,
-            "numOfRows": 1500, "base_date": issue.strftime("%Y%m%d"),
+            "numOfRows": page_size, "base_date": issue.strftime("%Y%m%d"),
             "base_time": issue.strftime("%H%M"), "nx": nx, "ny": ny}
     url = API + "?" + urllib.parse.urlencode(args)
     request = urllib.request.Request(url, headers={"Accept": "application/json",
@@ -89,10 +89,17 @@ def one_page(secret, issue, nx, ny, page=1, max_attempts=3):
     raise ValueError("KMA_RETRIES_EXHAUSTED")
 
 
-def all_pages(secret, issue, nx, ny, max_attempts=3):
-    rows,total = one_page(secret,issue,nx,ny,max_attempts=max_attempts)
-    for p in range(2,math.ceil(total/1500)+1):
-        more,_ = one_page(secret,issue,nx,ny,p,max_attempts=max_attempts)
+def all_pages(secret, issue, nx, ny, max_attempts=3, page_size=1500, deadline=None):
+    def read_page(number):
+        if deadline is not None and time.monotonic() >= deadline:
+            raise ValueError("KMA_READ_TIMEOUT")
+        return one_page(secret, issue, nx, ny, number, max_attempts, page_size)
+
+    rows,total = read_page(1)
+    for page in range(2,math.ceil(total/page_size)+1):
+        more,page_total = read_page(page)
+        if page_total != total:
+            raise ValueError("PARTIAL_KMA_RESPONSE")
         rows.extend(more)
     if len(rows) != total or total < 50:
         raise ValueError("PARTIAL_KMA_RESPONSE")
@@ -189,7 +196,7 @@ def build(secret,locations,now):
     """Retrieve up to 224 unique official grids, independently and bounded.
 
     A transient failure at a single grid cannot abort the entire national
-    collection. New issue probing tries two different representative grids.
+    collection. Issue probing can try four distinct representative grids.
     Time and provider-error circuits bound catastrophic upstream outages.
     """
     if not locations:
@@ -198,27 +205,33 @@ def build(secret,locations,now):
     issue=None
     cache={}
     grids=sorted({(place["nx"],place["ny"]) for place in locations})
-    # A faulty representative grid should not force an older issuance.
-    probe_grids=list(dict.fromkeys(
-        (place["nx"],place["ny"]) for place in locations))[:2]
-    probe_started=time.monotonic()
-    for candidate in issues(now):
-        for grid in probe_grids:
-            if time.monotonic()-probe_started>=MAX_ISSUE_PROBE_SECONDS:
+    # Probe separated grids before abandoning an issue. A slow full-page
+    # response on one grid does not establish availability on another.
+    ordered=list(dict.fromkeys((p["nx"],p["ny"]) for p in locations))
+    n=len(ordered)
+    probe_grids=list(dict.fromkeys(ordered[i] for i in (0,n//2,n-1,n//3)))
+    candidates=issues(now)
+    latest=candidates[0]
+    if latest.hour == slot_for_issue(latest)[1]:
+        # An older release cannot satisfy this PDF reminder.
+        candidates=[latest]
+    deadline=time.monotonic()+MAX_ISSUE_PROBE_SECONDS
+    for candidate in candidates:
+        for index,grid in enumerate(probe_grids):
+            if time.monotonic()>=deadline:
                 warnings.append("KMA_ISSUE_PROBE_TIME_BUDGET_EXCEEDED")
                 break
             try:
-                first=all_pages(secret,candidate,*grid,max_attempts=2)
-                cache[grid]=first
+                cache[grid]=all_pages(secret,candidate,*grid,max_attempts=1,
+                                      page_size=1500 if index==0 else 500,
+                                      deadline=deadline)
                 issue=candidate
                 break
             except ValueError as exc:
-                warnings.append("issue_"+candidate.strftime("%Y%m%d%H%M")+
-                                "_probe_"+str(exc))
+                warnings.append(f"issue_{candidate:%Y%m%d%H%M}_grid_{grid[0]}_{grid[1]}_{exc}")
                 if str(exc)=="HTTP_STATUS_429":
-                    # Do not use a second grid to bypass an upstream throttle.
                     raise ValueError("KMA_PROVIDER_RATE_LIMITED") from None
-        if issue is not None or time.monotonic()-probe_started>=MAX_ISSUE_PROBE_SECONDS:
+        if issue is not None or time.monotonic()>=deadline:
             break
     if issue is None:
         raise ValueError("NO_AVAILABLE_FORECAST_ISSUE: "+",".join(warnings[-5:]))
@@ -249,7 +262,7 @@ def build(secret,locations,now):
                     bad_429=sum(v=="HTTP_STATUS_429" for v in failed.values())
                     if (bad_429>=2 or
                         (len(failed)>=PROVIDER_FAILURE_CIRCUIT_THRESHOLD
-                         and len(cache)<=len(probe_grids))):
+                         and len(cache)<=2)):
                         circuit_open=True
                         break
             except concurrent.futures.TimeoutError:
@@ -273,7 +286,7 @@ def build(secret,locations,now):
     # throttled or systemic outage, or restart all successful grids.
     transient={"KMA_READ_TIMEOUT","NETWORK_ERROR","HTTP_STATUS_500",
                "HTTP_STATUS_502","HTTP_STATUS_503","HTTP_STATUS_504",
-               "PARTIAL_KMA_RESPONSE","INVALID_KMA_RESPONSE"}
+               "PARTIAL_KMA_RESPONSE","INVALID_KMA_RESPONSE","KMA_API_ERROR_03"}
     retry_grids=[grid for grid,reason in sorted(failed.items())
                  if reason in transient]
     recovered=0
@@ -286,7 +299,8 @@ def build(secret,locations,now):
                 if time.monotonic()-recovery_started>=100:
                     break
                 batch={recovery.submit(all_pages,secret,issue,*grid,
-                                       max_attempts=1):grid
+                                       max_attempts=1,page_size=500,
+                                       deadline=recovery_started+100):grid
                        for grid in retry_grids[offset:offset+2]}
                 throttled=False
                 for future in concurrent.futures.as_completed(batch):
@@ -303,6 +317,9 @@ def build(secret,locations,now):
                     break
         print("KMA targeted grid recovery",recovered,"/",len(retry_grids),
               "remaining",len(failed),flush=True)
+
+    for (nx,ny),reason in sorted(failed.items())[:16]:
+        print(f"KMA missing grid ({nx},{ny}) issue {issue.isoformat()}: {reason}",flush=True)
 
     collected=[]
     for place in locations:

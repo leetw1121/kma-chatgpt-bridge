@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 
 from fetch_kma import KST, issues
+from create_alert_status import slot_for_issue
 
 ROOT=Path(__file__).resolve().parents[1]
 EXPECTED_PDF_LAYOUT_VERSION="unified_kma_ecmwf_v1_coverage_audit"
@@ -249,6 +250,14 @@ def decide_run(now,event_name,root=ROOT):
     """
     render_only=False
     status_only=False
+    if event_name=="schedule":
+        latest=issues(now)[0]
+        if latest.hour != slot_for_issue(latest)[1]:
+            # A delayed GitHub cron can land on the intermediate 02/08/14/20
+            # release. It cannot produce a PDF for any of the four reminders.
+            return {"needed":False,"ecmwf_retry":False,"ecmwf_fetch":False,
+                    "render_only":False,"status_only":False,
+                    "reason":"outside_alert_issue","ecmwf_reason":"outside_alert_issue"}
     if event_name=="workflow_dispatch":
         kma_needed,reason=True,"manual_kma_refresh"
     elif (event_name=="push" and
