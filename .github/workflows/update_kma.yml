@@ -147,6 +147,7 @@ jobs:
         if: steps.freshness.outputs.needed == 'true'
         env:
           KMA_SERVICE_KEY: ${{ secrets.KMA_SERVICE_KEY }}
+          KMA_SCHEDULED_ISSUE: ${{ steps.freshness.outputs.scheduled_issue }}
         run: python scripts/fetch_kma.py
       - name: Publish rain/snow forecast regions only (all qualifying regions, no TOP limit)
         if: steps.freshness.outputs.needed == 'true' || steps.freshness.outputs.render_only == 'true'
