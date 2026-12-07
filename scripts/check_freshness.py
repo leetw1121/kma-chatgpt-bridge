@@ -282,6 +282,7 @@ def decide_run(now,event_name,root=ROOT):
     model_fetch=bool(model_needed and (kma_needed or event_name=="schedule"))
     model_retry=bool(not kma_needed and event_name=="schedule" and model_fetch)
     return {
+        "scheduled_issue":latest.isoformat() if event_name=="schedule" and kma_needed else "",
         "needed":kma_needed,
         "ecmwf_retry":model_retry,
         "ecmwf_fetch":model_fetch,

@@ -3,6 +3,7 @@
 import csv
 import concurrent.futures
 import datetime as dt
+import http.client
 import json
 import io
 import math
@@ -61,8 +62,17 @@ def one_page(secret, issue, nx, ny, page=1, max_attempts=3, page_size=1500):
                 raise ValueError("KMA_API_ERROR_" + re.sub(
                     "[^0-9A-Za-z]","",str(body["response"]["header"]["resultCode"])))
             data = body["response"]["body"]
-            rows = (data.get("items") or {}).get("item") or []
-            return (rows if isinstance(rows,list) else [rows]), int(data["totalCount"])
+            if not isinstance(data,dict):
+                raise ValueError("INVALID_KMA_RESPONSE")
+            items = data.get("items") or {}
+            if not isinstance(items,dict):
+                raise ValueError("INVALID_KMA_RESPONSE")
+            rows = items.get("item") or []
+            try:
+                total = int(data["totalCount"])
+            except (TypeError,ValueError,OverflowError):
+                raise ValueError("INVALID_KMA_RESPONSE") from None
+            return (rows if isinstance(rows,list) else [rows]), total
         except urllib.error.HTTPError as exc:
             # 429 is an explicit provider throttle, NOT an invitation to
             # hammer the same endpoint again. Slow 5xx can be retried.
@@ -76,6 +86,11 @@ def one_page(secret, issue, nx, ny, page=1, max_attempts=3, page_size=1500):
                 time.sleep(2*(trial+1))
                 continue
             raise ValueError(error) from None
+        except http.client.IncompleteRead:
+            if trial+1 < max_attempts:
+                time.sleep(2*(trial+1))
+                continue
+            raise ValueError("PARTIAL_KMA_RESPONSE") from None
         except (TimeoutError,ConnectionError):
             # urllib.urlopen(...).read(...) can raise socket.timeout as a
             # bare TimeoutError, not wrapped by URLError. Previously this
@@ -89,7 +104,8 @@ def one_page(secret, issue, nx, ny, page=1, max_attempts=3, page_size=1500):
     raise ValueError("KMA_RETRIES_EXHAUSTED")
 
 
-def all_pages(secret, issue, nx, ny, max_attempts=3, page_size=1500, deadline=None):
+def all_pages(secret, issue, nx, ny, max_attempts=3, page_size=1500, deadline=None,
+              window_start=None):
     def read_page(number):
         if deadline is not None and time.monotonic() >= deadline:
             raise ValueError("KMA_READ_TIMEOUT")
@@ -103,7 +119,43 @@ def all_pages(secret, issue, nx, ny, max_attempts=3, page_size=1500, deadline=No
         rows.extend(more)
     if len(rows) != total or total < 50:
         raise ValueError("PARTIAL_KMA_RESPONSE")
+    validate_grid_rows(rows,issue,nx,ny,window_start or issue)
     return rows
+
+
+def validate_grid_rows(rows,issue,nx,ny,start):
+    """Reject shifted pages, mismatched grids and empty rain/snow coverage."""
+    issue_date,issue_time=issue.strftime("%Y%m%d"),issue.strftime("%H%M")
+    end=start+dt.timedelta(hours=168)
+    seen=set()
+    fields_in_window=set()
+    in_window={}
+    for row in rows:
+        if (not isinstance(row,dict) or str(row.get("baseDate"))!=issue_date
+            or str(row.get("baseTime")).zfill(4)!=issue_time
+            or str(row.get("nx"))!=str(nx) or str(row.get("ny"))!=str(ny)):
+            raise ValueError("INVALID_KMA_RESPONSE")
+        category=row.get("category")
+        if not isinstance(category,str) or not category:
+            raise ValueError("INVALID_KMA_RESPONSE")
+        date=str(row.get("fcstDate"))
+        hour=str(row.get("fcstTime")).zfill(4)
+        key=(date,hour,category)
+        if key in seen:
+            raise ValueError("PARTIAL_KMA_RESPONSE")
+        seen.add(key)
+        if category in FIELDS:
+            stamp=(date,hour)
+            if stamp not in in_window:
+                try:
+                    at=dt.datetime.strptime(date+hour,"%Y%m%d%H%M").replace(tzinfo=KST)
+                except ValueError:
+                    raise ValueError("INVALID_KMA_RESPONSE") from None
+                in_window[stamp]=start<=at<end
+            if in_window[stamp] and row.get("fcstValue") not in (None,""):
+                fields_in_window.add(category)
+    if fields_in_window!=set(FIELDS):
+        raise ValueError("PARTIAL_KMA_RESPONSE")
 
 def interval(value, category):
     s = str(value).replace(" ","").strip()
@@ -192,7 +244,7 @@ def load_locations():
         locations.append({"name":row["name"],"level":row["level"],"nx":nx,"ny":ny})
     return locations
 
-def build(secret,locations,now):
+def build(secret,locations,now,scheduled_issue=None):
     """Retrieve up to 224 unique official grids, independently and bounded.
 
     A transient failure at a single grid cannot abort the entire national
@@ -210,7 +262,7 @@ def build(secret,locations,now):
     ordered=list(dict.fromkeys((p["nx"],p["ny"]) for p in locations))
     n=len(ordered)
     probe_grids=list(dict.fromkeys(ordered[i] for i in (0,n//2,n-1,n//3)))
-    candidates=issues(now)
+    candidates=[scheduled_issue] if scheduled_issue is not None else issues(now)
     latest=candidates[0]
     if latest.hour == slot_for_issue(latest)[1]:
         # An older release cannot satisfy this PDF reminder.
@@ -224,7 +276,7 @@ def build(secret,locations,now):
             try:
                 cache[grid]=all_pages(secret,candidate,*grid,max_attempts=1,
                                       page_size=1500 if index==0 else 500,
-                                      deadline=deadline)
+                                      deadline=deadline,window_start=now)
                 issue=candidate
                 break
             except ValueError as exc:
@@ -242,7 +294,7 @@ def build(secret,locations,now):
     budget_exceeded=False
     if remaining:
         pool=concurrent.futures.ThreadPoolExecutor(max_workers=4)
-        futures={pool.submit(all_pages,secret,issue,*grid):grid
+        futures={pool.submit(all_pages,secret,issue,*grid,window_start=now):grid
                  for grid in remaining}
         try:
             try:
@@ -300,7 +352,7 @@ def build(secret,locations,now):
                     break
                 batch={recovery.submit(all_pages,secret,issue,*grid,
                                        max_attempts=1,page_size=500,
-                                       deadline=recovery_started+100):grid
+                                       deadline=recovery_started+100,window_start=now):grid
                        for grid in retry_grids[offset:offset+2]}
                 throttled=False
                 for future in concurrent.futures.as_completed(batch):
@@ -560,7 +612,14 @@ def main():
         print("Missing KMA_SERVICE_KEY GitHub Actions secret",file=sys.stderr)
         return 2
     try:
-        forecast=build(secret,load_locations(),dt.datetime.now(KST))
+        now=dt.datetime.now(KST)
+        scheduled=os.getenv("KMA_SCHEDULED_ISSUE")
+        issue=dt.datetime.fromisoformat(scheduled) if scheduled else None
+        if issue is not None and (issue.tzinfo is None or issue>now or
+                issue.hour!=slot_for_issue(issue)[1] or
+                issue.minute or issue.second or issue.microsecond):
+            raise ValueError("INVALID_SCHEDULED_KMA_ISSUE")
+        forecast=build(secret,load_locations(),now,scheduled_issue=issue)
         # The production publication gate requires all 256 official regions.
         # Fail before writing derived outputs or calling ECMWF if collection
         # cannot satisfy it. Keep the previous published snapshot untouched.

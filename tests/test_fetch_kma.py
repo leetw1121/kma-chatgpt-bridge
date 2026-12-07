@@ -317,10 +317,81 @@ class ForecastTests(unittest.TestCase):
         self.assertEqual(get.call_count,4)
         self.assertEqual({c.args[1].hour for c in get.call_args_list},{11})
 
+    def grid_rows(self,issue,nx=60,ny=127,count=64):
+        from fetch_kma import FIELDS
+        rows=[]
+        for i in range(count):
+            at=issue+dt.timedelta(hours=1+i//len(FIELDS))
+            rows.append({"baseDate":issue.strftime("%Y%m%d"),"baseTime":issue.strftime("%H%M"),
+                         "nx":nx,"ny":ny,"fcstDate":at.strftime("%Y%m%d"),
+                         "fcstTime":at.strftime("%H%M"),"category":FIELDS[i%len(FIELDS)],
+                         "fcstValue":"0"})
+        return rows
+
+    def test_truncated_http_body_is_a_recoverable_grid_failure(self):
+        from http.client import IncompleteRead
+        now=dt.datetime(2026,12,7,11,tzinfo=ZoneInfo("Asia/Seoul"))
+        with patch("fetch_kma.urllib.request.urlopen",side_effect=IncompleteRead(b"partial")):
+            with self.assertRaisesRegex(ValueError,"^PARTIAL_KMA_RESPONSE$"):
+                one_page("dummy",now,60,127,max_attempts=1)
+
+    def test_wrong_issue_grid_duplicate_and_expired_rows_are_rejected(self):
+        from fetch_kma import all_pages
+        issue=dt.datetime(2026,12,7,11,tzinfo=ZoneInfo("Asia/Seoul"))
+        valid=self.grid_rows(issue)
+        for bad in ({"baseTime":"0800"},{"baseDate":"20261206"},{"nx":61},{"ny":128},
+                    {"fcstDate":"unknown"}):
+            with self.subTest(bad=bad), patch("fetch_kma.one_page",return_value=(
+                    [dict(valid[0],**bad),*valid[1:]],len(valid))):
+                with self.assertRaisesRegex(ValueError,"INVALID_KMA_RESPONSE"):
+                    all_pages("dummy",issue,60,127)
+        for rows in ([*valid[:-1],valid[0]],
+                     [dict(r,fcstDate="20261206") for r in valid],
+                     [r for r in self.grid_rows(issue,count=100) if r["category"]!="SNO"]):
+            with patch("fetch_kma.one_page",return_value=(rows,len(rows))):
+                with self.assertRaisesRegex(ValueError,"PARTIAL_KMA_RESPONSE"):
+                    all_pages("dummy",issue,60,127)
+
+    def test_persistent_no_data_on_shared_grid_cannot_publish(self):
+        from collections import Counter
+        from create_alert_status import national_coverage_safe
+        now=dt.datetime(2026,12,7,6,12,tzinfo=ZoneInfo("Asia/Seoul"))
+        locations=load_locations()
+        grids=Counter((p["nx"],p["ny"]) for p in locations)
+        first=(locations[0]["nx"],locations[0]["ny"])
+        missing=next(grid for grid,n in grids.items() if n==2 and grid!=first)
+        def respond(key,issue,nx,ny,*args):
+            if (nx,ny)==missing:
+                raise ValueError("KMA_API_ERROR_03")
+            rows=self.grid_rows(issue,nx,ny)
+            return rows,len(rows)
+        with patch("fetch_kma.one_page",side_effect=respond) as get:
+            result=build("dummy",locations,now)
+        self.assertEqual(result["locations_succeeded"],254)
+        self.assertEqual(result["unique_grids_succeeded"],223)
+        self.assertEqual(result["failed_grid_reasons"],{"KMA_API_ERROR_03":1})
+        self.assertFalse(national_coverage_safe(result))
+        self.assertEqual(get.call_count,225)
+
+    def test_scheduled_plan_keeps_11am_issue_across_release_boundary(self):
+        from check_freshness import decide_run
+        with tempfile.TemporaryDirectory() as tmp:
+            before=dt.datetime(2026,12,7,14,17,tzinfo=ZoneInfo("Asia/Seoul"))
+            after=before+dt.timedelta(minutes=2)
+            plan=decide_run(before,"schedule",Path(tmp))
+        scheduled=dt.datetime.fromisoformat(plan["scheduled_issue"])
+        locations=[{"name":"지역","nx":60,"ny":127}]
+        with patch("fetch_kma.one_page",return_value=(self.grid_rows(scheduled),64)) as get:
+            result=build("dummy",locations,after,scheduled_issue=scheduled)
+        self.assertEqual(issues(after)[0].hour,14)
+        self.assertEqual(get.call_args.args[1].hour,11)
+        self.assertEqual(result["issue_at_kst"],scheduled.isoformat())
+
     def test_smaller_pages_require_the_whole_grid(self):
         from fetch_kma import all_pages
         now=dt.datetime(2026,12,7,11,tzinfo=ZoneInfo("Asia/Seoul"))
-        with patch("fetch_kma.one_page",side_effect=[([1]*500,501),([2],501)]) as get:
+        valid=self.grid_rows(now,count=501)
+        with patch("fetch_kma.one_page",side_effect=[(valid[:500],501),(valid[500:],501)]) as get:
             rows=all_pages("dummy",now,60,127,max_attempts=1,page_size=500)
         self.assertEqual(len(rows),501)
         self.assertEqual([c.args[4:] for c in get.call_args_list],[(1,1,500),(2,1,500)])
