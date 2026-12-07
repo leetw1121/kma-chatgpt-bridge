@@ -354,25 +354,30 @@ class ForecastTests(unittest.TestCase):
 
     def test_persistent_no_data_on_shared_grid_cannot_publish(self):
         from collections import Counter
+        from threading import Lock
         from create_alert_status import national_coverage_safe
         now=dt.datetime(2026,12,7,6,12,tzinfo=ZoneInfo("Asia/Seoul"))
         locations=load_locations()
         grids=Counter((p["nx"],p["ny"]) for p in locations)
         first=(locations[0]["nx"],locations[0]["ny"])
         missing=next(grid for grid,n in grids.items() if n==2 and grid!=first)
+        requests=Counter()
+        lock=Lock()
         def respond(key,issue,nx,ny,*args):
+            with lock:
+                requests[(nx,ny)]+=1
             if (nx,ny)==missing:
                 raise ValueError("KMA_API_ERROR_03")
             rows=self.grid_rows(issue,nx,ny)
             return rows,len(rows)
-        with patch("fetch_kma.one_page",side_effect=respond) as get, patch("fetch_kma.time.sleep") as wait:
+        with patch("fetch_kma.one_page",new=respond), patch("fetch_kma.time.sleep") as wait:
             result=build("dummy",locations,now)
         self.assertEqual(result["locations_succeeded"],254)
         self.assertEqual(result["unique_grids_succeeded"],223)
         self.assertEqual(result["failed_grid_reasons"],{"KMA_API_ERROR_03":1})
         self.assertFalse(national_coverage_safe(result))
         self.assertEqual([item.args[0] for item in wait.call_args_list],[60,120,180])
-        self.assertEqual(get.call_count,229)
+        self.assertEqual(requests,Counter({grid:6 if grid==missing else 1 for grid in grids}))
 
     def test_evening_no_data_recovers_after_wait_without_recollecting_nationwide(self):
         from collections import Counter
