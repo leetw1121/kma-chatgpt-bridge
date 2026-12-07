@@ -365,13 +365,73 @@ class ForecastTests(unittest.TestCase):
                 raise ValueError("KMA_API_ERROR_03")
             rows=self.grid_rows(issue,nx,ny)
             return rows,len(rows)
-        with patch("fetch_kma.one_page",side_effect=respond) as get:
+        with patch("fetch_kma.one_page",side_effect=respond) as get, patch("fetch_kma.time.sleep") as wait:
             result=build("dummy",locations,now)
         self.assertEqual(result["locations_succeeded"],254)
         self.assertEqual(result["unique_grids_succeeded"],223)
         self.assertEqual(result["failed_grid_reasons"],{"KMA_API_ERROR_03":1})
         self.assertFalse(national_coverage_safe(result))
-        self.assertEqual(get.call_count,225)
+        self.assertEqual([item.args[0] for item in wait.call_args_list],[60,120,180])
+        self.assertEqual(get.call_count,229)
+
+    def test_evening_no_data_recovers_after_wait_without_recollecting_nationwide(self):
+        from collections import Counter
+        from create_alert_status import national_coverage_safe
+        now=dt.datetime(2026,12,7,18,12,tzinfo=ZoneInfo("Asia/Seoul"))
+        seen=Counter()
+        missing=(59,125)
+        def respond(key,issue,nx,ny,**options):
+            self.assertEqual(issue,now.replace(hour=17,minute=0))
+            grid=(nx,ny)
+            seen[grid]+=1
+            if grid==missing and seen[grid]<=4:
+                raise ValueError("KMA_API_ERROR_03")
+            return self.grid_rows(issue,nx,ny)
+        with patch("fetch_kma.all_pages",side_effect=respond), patch("fetch_kma.time.sleep") as wait:
+            result=build("dummy",load_locations(),now)
+        self.assertEqual([item.args[0] for item in wait.call_args_list],[60,120])
+        self.assertEqual(len(seen),224)
+        self.assertEqual(sum(seen.values()),228)
+        self.assertTrue(national_coverage_safe(result))
+        self.assertEqual(result["failed_grid_reasons"],{})
+
+    def test_xml_fallback_recovers_only_the_exact_missing_grid(self):
+        import xml.etree.ElementTree as ET
+        from urllib.parse import parse_qs,urlsplit
+        from fetch_kma import retry_unpublished_grids
+        now=dt.datetime(2026,12,7,19,50,tzinfo=ZoneInfo("Asia/Seoul"))
+        issue=now.replace(hour=17,minute=0)
+        grid=(59,125)
+        data=self.grid_rows(issue,*grid)
+        root=ET.fromstring("<response><header><resultCode>00</resultCode></header>"
+                           "<body><totalCount>64</totalCount><items/></body></response>")
+        for row in data:
+            item=ET.SubElement(root.find("body/items"),"item")
+            for name,value in row.items():
+                ET.SubElement(item,name).text=str(value)
+        cache={(60,127):["already collected"]}
+        failed={grid:"KMA_API_ERROR_03"}
+        with patch("fetch_kma.urllib.request.urlopen",return_value=io.BytesIO(ET.tostring(root))) as api, patch("fetch_kma.time.monotonic",return_value=1):
+            retry_unpublished_grids("dummy",issue,now,cache,failed,1)
+        query=parse_qs(urlsplit(api.call_args.args[0].full_url).query)
+        for name,value in {"nx":"59","ny":"125","dataType":"XML","base_date":"20261207",
+                           "base_time":"1700"}.items():
+            self.assertEqual(query[name],[value])
+        self.assertEqual(failed,{})
+        self.assertEqual(len(cache[grid]),64)
+        self.assertEqual(cache[(60,127)],["already collected"])
+
+    def test_late_or_throttled_grid_does_not_keep_polling(self):
+        from fetch_kma import retry_unpublished_grids
+        issue=dt.datetime(2026,12,7,17,tzinfo=ZoneInfo("Asia/Seoul"))
+        for minute,reason,expected_calls in [(37,"KMA_API_ERROR_03",1),
+                                             (12,"HTTP_STATUS_429",0),
+                                             (12,"KMA_API_ERROR_03",1)]:
+            now=issue.replace(hour=18,minute=minute)
+            with self.subTest(minute=minute,reason=reason), patch("fetch_kma.time.monotonic",return_value=100), patch("fetch_kma.time.sleep") as wait, patch("fetch_kma.all_pages",side_effect=ValueError("HTTP_STATUS_429")) as get:
+                retry_unpublished_grids("dummy",issue,now,{}, {(59,125):reason},100)
+                self.assertEqual(get.call_count,expected_calls)
+                self.assertEqual(wait.call_count,0)
 
     def test_scheduled_plan_keeps_11am_issue_across_release_boundary(self):
         from check_freshness import decide_run
@@ -394,7 +454,7 @@ class ForecastTests(unittest.TestCase):
         with patch("fetch_kma.one_page",side_effect=[(valid[:500],501),(valid[500:],501)]) as get:
             rows=all_pages("dummy",now,60,127,max_attempts=1,page_size=500)
         self.assertEqual(len(rows),501)
-        self.assertEqual([c.args[4:] for c in get.call_args_list],[(1,1,500),(2,1,500)])
+        self.assertEqual([c.args[4:] for c in get.call_args_list],[(1,1,500,"JSON"),(2,1,500,"JSON")])
         with patch("fetch_kma.one_page",side_effect=[([1]*500,501),([],501)]):
             with self.assertRaisesRegex(ValueError,"PARTIAL_KMA_RESPONSE"):
                 all_pages("dummy",now,60,127,max_attempts=1,page_size=500)

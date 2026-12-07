@@ -14,6 +14,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -42,22 +43,35 @@ def issues(now):
                 result.append(at)
     return sorted(result, reverse=True)[:4]
 
-def one_page(secret, issue, nx, ny, page=1, max_attempts=3, page_size=1500):
+def xml_forecast_response(payload):
+    """Decode the official XML representation of the same getVilageFcst page."""
+    root=ET.fromstring(payload)
+    code=root.findtext("header/resultCode")
+    if code is None:
+        raise ValueError("INVALID_KMA_RESPONSE")
+    items=[{field.tag:field.text for field in item} for item in root.findall("body/items/item")]
+    return {"response":{"header":{"resultCode":code},
+                        "body":{"totalCount":root.findtext("body/totalCount"),"items":{"item":items}}}}
+
+
+def one_page(secret, issue, nx, ny, page=1, max_attempts=3, page_size=1500, response_format="JSON"):
     """One official KMA page with bounded retries for *both* connection and
     response-body read timeouts. Never log the URL (it includes serviceKey).
     """
-    args = {"serviceKey": secret, "dataType": "JSON", "pageNo": page,
+    args = {"serviceKey": secret, "dataType": response_format, "pageNo": page,
             "numOfRows": page_size, "base_date": issue.strftime("%Y%m%d"),
             "base_time": issue.strftime("%H%M"), "nx": nx, "ny": ny}
     url = API + "?" + urllib.parse.urlencode(args)
-    request = urllib.request.Request(url, headers={"Accept": "application/json",
+    request = urllib.request.Request(url, headers={"Accept": "application/"+response_format.lower(),
                                                     "User-Agent": "KMA-Weather-Bridge/1.0"})
     if not 1 <= max_attempts <= 3:
         raise ValueError("INVALID_KMA_RETRY_COUNT")
     for trial in range(max_attempts):
         try:
             with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
-                body = json.loads(response.read(10000000).decode("utf-8-sig"))
+                payload=response.read(10000000)
+                body=(xml_forecast_response(payload) if response_format=="XML" else
+                      json.loads(payload.decode("utf-8-sig")))
             if str(body["response"]["header"]["resultCode"]) != "00":
                 raise ValueError("KMA_API_ERROR_" + re.sub(
                     "[^0-9A-Za-z]","",str(body["response"]["header"]["resultCode"])))
@@ -99,17 +113,17 @@ def one_page(secret, issue, nx, ny, page=1, max_attempts=3, page_size=1500):
                 time.sleep(2*(trial+1))
                 continue
             raise ValueError("KMA_READ_TIMEOUT") from None
-        except (KeyError,TypeError,json.JSONDecodeError,UnicodeError):
+        except (KeyError,TypeError,json.JSONDecodeError,UnicodeError,ET.ParseError):
             raise ValueError("INVALID_KMA_RESPONSE") from None
     raise ValueError("KMA_RETRIES_EXHAUSTED")
 
 
 def all_pages(secret, issue, nx, ny, max_attempts=3, page_size=1500, deadline=None,
-              window_start=None):
+              window_start=None,response_format="JSON"):
     def read_page(number):
         if deadline is not None and time.monotonic() >= deadline:
             raise ValueError("KMA_READ_TIMEOUT")
-        return one_page(secret, issue, nx, ny, number, max_attempts, page_size)
+        return one_page(secret, issue, nx, ny, number, max_attempts, page_size, response_format)
 
     rows,total = read_page(1)
     for page in range(2,math.ceil(total/page_size)+1):
@@ -244,6 +258,50 @@ def load_locations():
         locations.append({"name":row["name"],"level":row["level"],"nx":nx,"ny":ny})
     return locations
 
+def retry_unpublished_grids(secret,issue,window_start,cache,failed,started):
+    """Keep completed grids in memory while the provider fills isolated gaps."""
+    slot,expected_hour=slot_for_issue(issue)
+    if issue.hour!=expected_hour or not 1<=len(failed)<=4:
+        return
+    # Leave time to render, validate and publish before an early :45 check.
+    # Use a monotonic budget so a clock adjustment cannot prolong the job.
+    # Try XML immediately even for an explicit late recovery. The same
+    # coordinates, issue, pagination and row validation apply to both formats.
+    hard_stop=started+9*60
+    stop_at=min(hard_stop,started+(slot+dt.timedelta(minutes=8)-window_start).total_seconds())
+    for delay in (0,60,120,180):
+        if not failed or any(reason!="KMA_API_ERROR_03" for reason in failed.values()):
+            return
+        deadline=stop_at if delay else hard_stop
+        if time.monotonic()+delay+REQUEST_TIMEOUT_SECONDS>=deadline:
+            return
+        if delay:
+            print(f"KMA waiting {delay}s for {len(failed)} unpublished grid(s) of {issue.isoformat()}",
+                  flush=True)
+            time.sleep(delay)
+        for grid in list(failed):
+            if time.monotonic()+REQUEST_TIMEOUT_SECONDS>=deadline:
+                return
+            try:
+                rows=all_pages(secret,issue,*grid,max_attempts=1,page_size=500,
+                               deadline=deadline,window_start=window_start,response_format="XML")
+            except (ValueError,OSError) as exc:
+                # End delayed retries on any failure other than a no-data
+                # response, especially rate limits. Never log an upstream URL.
+                reason=str(exc)
+                print(f"KMA XML grid {grid} issue {issue.isoformat()}: "+
+                      ("KMA_API_ERROR_03" if reason=="KMA_API_ERROR_03" else "request failed"),flush=True)
+                if reason!="KMA_API_ERROR_03":
+                    failed[grid]=reason if reason in (
+                        "HTTP_STATUS_429","KMA_READ_TIMEOUT","PARTIAL_KMA_RESPONSE",
+                        "INVALID_KMA_RESPONSE") else "NETWORK_ERROR"
+                    return
+            else:
+                cache[grid]=rows
+                del failed[grid]
+                print(f"KMA recovered delayed grid {grid} issue {issue.isoformat()}",flush=True)
+
+
 def build(secret,locations,now,scheduled_issue=None):
     """Retrieve up to 224 unique official grids, independently and bounded.
 
@@ -251,6 +309,7 @@ def build(secret,locations,now,scheduled_issue=None):
     collection. Issue probing can try four distinct representative grids.
     Time and provider-error circuits bound catastrophic upstream outages.
     """
+    started=time.monotonic()
     if not locations:
         raise ValueError("NO_LOCATIONS")
     warnings=[]
@@ -369,6 +428,7 @@ def build(secret,locations,now,scheduled_issue=None):
                     break
         print("KMA targeted grid recovery",recovered,"/",len(retry_grids),
               "remaining",len(failed),flush=True)
+        retry_unpublished_grids(secret,issue,now,cache,failed,started)
 
     for (nx,ny),reason in sorted(failed.items())[:16]:
         print(f"KMA missing grid ({nx},{ny}) issue {issue.isoformat()}: {reason}",flush=True)
