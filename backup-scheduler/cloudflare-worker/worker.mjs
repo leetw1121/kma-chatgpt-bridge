@@ -7,7 +7,7 @@
  * verified GitHub collector.
  *
  * Never put the GitHub token in this file. Set secret GITHUB_ACTIONS_TOKEN.
- * Cron in UTC: 12 3,9,15,21 * * * => KST 00:12/06:12/12:12/18:12.
+ * Cron in UTC: 28 2,8,14,20 * * * => KST 05:28/11:28/17:28/23:28.
  */
 export const OWNER = "leetw1121";
 export const REPO = "kma-chatgpt-bridge";

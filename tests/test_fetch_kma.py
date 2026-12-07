@@ -356,7 +356,7 @@ class ForecastTests(unittest.TestCase):
         from collections import Counter
         from threading import Lock
         from create_alert_status import national_coverage_safe
-        now=dt.datetime(2026,12,7,6,12,tzinfo=ZoneInfo("Asia/Seoul"))
+        now=dt.datetime(2026,12,7,5,28,tzinfo=ZoneInfo("Asia/Seoul"))
         locations=load_locations()
         grids=Counter((p["nx"],p["ny"]) for p in locations)
         first=(locations[0]["nx"],locations[0]["ny"])
@@ -382,7 +382,7 @@ class ForecastTests(unittest.TestCase):
     def test_evening_no_data_recovers_after_wait_without_recollecting_nationwide(self):
         from collections import Counter
         from create_alert_status import national_coverage_safe
-        now=dt.datetime(2026,12,7,18,12,tzinfo=ZoneInfo("Asia/Seoul"))
+        now=dt.datetime(2026,12,7,17,28,tzinfo=ZoneInfo("Asia/Seoul"))
         seen=Counter()
         missing=(59,125)
         def respond(key,issue,nx,ny,**options):
@@ -432,7 +432,7 @@ class ForecastTests(unittest.TestCase):
         for minute,reason,expected_calls in [(37,"KMA_API_ERROR_03",1),
                                              (12,"HTTP_STATUS_429",0),
                                              (12,"KMA_API_ERROR_03",1)]:
-            now=issue.replace(hour=18,minute=minute)
+            now=issue.replace(minute=minute)
             with self.subTest(minute=minute,reason=reason), patch("fetch_kma.time.monotonic",return_value=100), patch("fetch_kma.time.sleep") as wait, patch("fetch_kma.all_pages",side_effect=ValueError("HTTP_STATUS_429")) as get:
                 retry_unpublished_grids("dummy",issue,now,{}, {(59,125):reason},100)
                 self.assertEqual(get.call_count,expected_calls)

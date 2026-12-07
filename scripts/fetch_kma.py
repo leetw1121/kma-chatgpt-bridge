@@ -260,7 +260,7 @@ def load_locations():
 
 def retry_unpublished_grids(secret,issue,window_start,cache,failed,started):
     """Keep completed grids in memory while the provider fills isolated gaps."""
-    slot,expected_hour=slot_for_issue(issue)
+    _,expected_hour=slot_for_issue(issue)
     if issue.hour!=expected_hour or not 1<=len(failed)<=4:
         return
     # Leave time to render, validate and publish before an early :45 check.
@@ -268,7 +268,7 @@ def retry_unpublished_grids(secret,issue,window_start,cache,failed,started):
     # Try XML immediately even for an explicit late recovery. The same
     # coordinates, issue, pagination and row validation apply to both formats.
     hard_stop=started+9*60
-    stop_at=min(hard_stop,started+(slot+dt.timedelta(minutes=8)-window_start).total_seconds())
+    stop_at=min(hard_stop,started+(issue+dt.timedelta(minutes=38)-window_start).total_seconds())
     for delay in (0,60,120,180):
         if not failed or any(reason!="KMA_API_ERROR_03" for reason in failed.values()):
             return

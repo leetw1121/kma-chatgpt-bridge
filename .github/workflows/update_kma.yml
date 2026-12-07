@@ -18,12 +18,8 @@ on:
       - "assets/**"
       - ".github/workflows/update_kma.yml"
   schedule:
-    # Six staggered chances before every :30 ChatGPT alert (UTC -> KST).
-    # KST 05/11/17/23:33,43,53 and 06/12/18/00:03,13,23
-    # GitHub scheduled jobs are best effort: an individual run may be dropped.
-    # Already-current PDF issues are skipped before any nationwide API requests.
-    - cron: '33,43,53 2,8,14,20 * * *'
-    - cron: '3,13,23 3,9,15,21 * * *'
+    # 05/11/17/23 KST releases: start at :20, check again at :35 before the :50 alert.
+    - cron: '20,35 2,8,14,20 * * *'
 
 permissions:
   contents: write

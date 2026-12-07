@@ -2,11 +2,11 @@ name = "kma-forecast-backup"
 main = "worker.mjs"
 compatibility_date = "2026-11-12"
 
-# UTC 15:12 / 21:12 / 03:12 / 09:12
-# = KST 00:12 / 06:12 / 12:12 / 18:12
+# UTC 02:28 / 08:28 / 14:28 / 20:28
+# = KST 11:28 / 17:28 / 23:28 / 05:28
 # Independent of GitHub Actions' built-in cron scheduler.
 [triggers]
-crons = ["12 3,9,15,21 * * *"]
+crons = ["28 2,8,14,20 * * *"]
 
 # GITHUB_ACTIONS_TOKEN MUST be stored in Cloudflare Variables and Secrets.
 # Never put a real token in wrangler.toml or commit it to the repository.

@@ -4,8 +4,8 @@
 
 ## 자동 실행 / 원본 결과
 
-- 수집: 00:12 / 06:12 / 12:12 / 18:12 **KST** (GitHub 예약 실행은 지연/누락 가능)
-- 기존 ChatGPT 알림: 00:30 / 06:30 / 12:30 / 18:30 KST
+- 한국시간 05·11·17·23시 발표본을 매회 20분과 35분에 GitHub에서 확인합니다. Cloudflare 예비 확인 설정은 매회 28분입니다.
+- ChatGPT는 05:50, 11:50, 17:50, 23:50에 해당 발표본의 PDF를 확인합니다.
 - 정량 단기예보: [data/latest.json](data/latest.json) · [data/summary.md](data/summary.md)
 - GitHub Actions: [KMA forecast feed](.github/workflows/update_kma.yml)
 - 공식 API: https://www.data.go.kr/data/15084084/openapi.do
@@ -45,7 +45,7 @@ GitHub 예약 실행이 아예 생성되지 않는 사례가 2026-11-14에 확�
 - **완료:** Cloudflare Workers Cron 예비 트리거 코드와 최신 기상청 발표본/PDF 검증 코드 등록. Node 테스트는 별도 GitHub Actions에서 성공.
 - **참고:** Cloudflare 배포 여부는 저장소 코드만으로 확정할 수 없으므로 실제 Cloudflare Worker 상태를 별도로 확인해야 합니다.
 - 설정 안내: [Cloudflare 독립 백업 스케줄러 설치 방법](backup-scheduler/cloudflare-worker/README.md).
-- 적용 후 Cloudflare Cron이 최신 PDF를 먼저 검사하고, 누락됐을 때만 GitHub `workflow_dispatch`로 수집을 시작합니다. 기존 GitHub 예약과 ChatGPT 30분 알림은 유지합니다.
+- 적용 후 Cloudflare Cron이 최신 PDF를 먼저 검사하고, 누락됐을 때만 GitHub `workflow_dispatch`로 수집을 시작합니다. ChatGPT 알림은 발표 50분 후입니다.
 
 ## GitHub 자동화 실행이 지연되거나 실패하는 경우
 

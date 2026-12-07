@@ -24,8 +24,8 @@ GitHub Actions 실행 서비스 전체가 중단되면 이 방식도 동작하�
 1. [Cloudflare dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create Worker**에서 Worker 생성.
 2. Worker의 코드 편집기에서 이 폴더의 [worker.mjs](worker.mjs) 내용을 넣어 저장·배포.
 3. Worker **Settings → Variables and Secrets**(메뉴 명칭은 UI 버전에 따라 다를 수 있음) → Secret `GITHUB_ACTIONS_TOKEN`을 추가하고 GitHub에서 발급한 본인 PAT를 값으로 저장. 환경 변수로 평문 공개하지 말 것.
-4. Worker의 **Triggers / Cron Triggers**에서 UTC 크론 식 `12 3,9,15,21 * * *` 을 등록.
-   - 한국시간 00:12 / 06:12 / 12:12 / 18:12 (각 ChatGPT 30분 알림 전에 실행)
+4. Worker의 **Triggers / Cron Triggers**에서 UTC 크론 식 `28 2,8,14,20 * * *` 을 등록.
+   - 한국시간 05:28 / 11:28 / 17:28 / 23:28 (각 PDF 알림 22분 전)
 5. Worker의 Cron Events / Logs에서 최신 실행 결과를 확인.
    - `No dispatch; PDF already fresh` : 최신 PDF가 있어서 GitHub 수집 불필요.
    - `Backup GitHub workflow dispatch sent` : PDF가 없거나 구버전이라 GitHub 작업을 강제 시작.
@@ -54,7 +54,7 @@ Cloudflare Wrangler를 사용하는 경우 이 폴더에서 `wrangler deploy`, `
 
 현재 GitHub 자체 `schedule`은 더 자주 실행하도록 설정되어 있습니다. **Cloudflare 백업 운영이 실제 성공한 것을 확인한 뒤** GitHub 예약을 각 알림 전 1~2회 정도로 줄이고 독립 예약 중복을 방지할 수 있습니다.
 
-기존 ChatGPT 알림 예약(00:30,06:30,12:30,18:30 KST)은 변경하지 않습니다.
+ChatGPT는 05:50, 11:50, 17:50, 23:50 KST에 해당 발표본을 확인합니다.
 
 공식 문서:
 - [GitHub schedule 지연·누락](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows)
