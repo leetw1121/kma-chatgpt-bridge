@@ -67,5 +67,6 @@
   "pdf_layout_version": "unified_kma_ecmwf_v1_coverage_audit",
   "ecmwf_gu_models_included": true,
   "ecmwf_models_included": true,
-  "pdf_size_bytes": 396849
+  "pdf_size_bytes": 396849,
+  "pdf_sha256": "810eaca4095959b39b73c79c24d64d6d8b61fe49d9a3df9e48d5389cc9c79809"
 }

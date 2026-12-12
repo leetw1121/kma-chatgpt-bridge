@@ -1,4 +1,5 @@
 import datetime as dt
+import hashlib
 import sys
 import tempfile
 import unittest
@@ -94,6 +95,29 @@ class AlertReadyTests(unittest.TestCase):
         slot,expect=slot_for_issue(dt.datetime(2026,11,16,23,tzinfo=KST))
         self.assertEqual(slot.isoformat(),"2026-11-17T00:30:00+09:00")
         self.assertEqual(expect,23)
+
+    def test_notification_clock_and_legacy_identifier_for_all_releases(self):
+        for hour in (5,11,17,23):
+            issue=dt.datetime(2026,12,31,hour,tzinfo=KST)
+            self.forecast["issue_at_kst"]=self.manifest["source_issue_at_kst"]=issue.isoformat()
+            self.forecast["generated_at_kst"]=self.manifest["source_generated_at_kst"]=(issue+dt.timedelta(minutes=30)).isoformat()
+            for delay in (49,50,51,91):
+                with self.subTest(hour=hour,delay=delay):
+                    made=issue+dt.timedelta(minutes=delay)
+                    self.manifest["pdf_generated_at_utc"]=made.astimezone(dt.timezone.utc).isoformat()
+                    status=compute_status(self.forecast,self.manifest,self.pdf,made)
+                    self.assertEqual(status["notification_at_kst"],issue.replace(minute=50).isoformat())
+                    self.assertEqual(status["pdf_generated_by_notification"],delay<=50)
+                    self.assertEqual(status["target_alert_slot_kst"],(issue+dt.timedelta(minutes=90)).isoformat())
+                    self.assertEqual(status["pdf_ready"],delay<=90)
+                    self.assertTrue(status["checks_passed"])
+
+    def test_same_size_pdf_with_changed_body_cannot_become_ready(self):
+        self.manifest["pdf_sha256"]=hashlib.sha256(self.pdf.read_bytes()).hexdigest()
+        self.pdf.write_bytes(b"%PDF-"+b"b"*3000)
+        status=compute_status(self.forecast,self.manifest,self.pdf,self.now)
+        self.assertIn("valid_pdf",status["failed_integrity_checks"])
+        self.assertFalse(status["pdf_ready"])
 
     def test_old_pdf_manifest_is_rejected(self):
         self.manifest["source_generated_at_kst"]="2026-11-16T12:00:00+09:00"

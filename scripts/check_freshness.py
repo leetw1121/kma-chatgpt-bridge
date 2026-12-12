@@ -7,12 +7,14 @@ rebuild requires missing outputs or a changed PDF layout version.
 """
 import csv
 import datetime as dt
+import hashlib
 import json
 import os
 from pathlib import Path
 
 from fetch_kma import KST, issues
-from create_alert_status import slot_for_issue
+from create_alert_status import slot_for_issue, compute_status, status_mismatch, national_coverage_safe
+from city_forecast import city_csv, city_markdown
 
 ROOT=Path(__file__).resolve().parents[1]
 EXPECTED_PDF_LAYOUT_VERSION="unified_kma_ecmwf_v1_coverage_audit"
@@ -35,16 +37,17 @@ def needs_refresh(now, root=ROOT):
         forecast=json.loads(latest.read_text(encoding="utf-8"))
         summary=json.loads(manifest.read_text(encoding="utf-8"))
         mapping=root/"locations.csv"
-        if mapping.exists():
-            with mapping.open(encoding="utf-8-sig",newline="") as stream:
-                n=sum(1 for _ in csv.DictReader(stream))
-            if forecast.get("locations_checked")!=n:
-                return True,"region_scope_changed"
+        if mapping.exists() and not source_matches_mapping(forecast,mapping):
+            return True,"region_scope_changed"
         expected=issues(now)[0]
         issued=dt.datetime.fromisoformat(forecast["issue_at_kst"]).astimezone(KST)
         generated=dt.datetime.fromisoformat(forecast["generated_at_kst"]).astimezone(KST)
         if issued < expected:
             return True,"new_kma_issue"
+        if issued!=expected or generated<issued:
+            return True,"inconsistent_kma_time"
+        if not isinstance(summary,dict):
+            return True,"invalid_data"
         if summary.get("scope")!="city_only":
             return True,"incorrect_pdf_scope"
         if summary.get("source_generated_at_kst") != forecast["generated_at_kst"]:
@@ -76,6 +79,8 @@ def needs_report_rebuild(root=ROOT):
         forecast=json.loads((data/"latest.json").read_text(encoding="utf-8"))
         manifest=json.loads((data/"pdf_manifest.json").read_text(encoding="utf-8"))
         pdf=data/"rain_snow_latest.pdf"
+        if not isinstance(manifest,dict):
+            return True,"invalid_report_metadata"
         if not pdf.is_file():
             return True,"missing_pdf"
         if manifest.get("pdf_layout_version")!=EXPECTED_PDF_LAYOUT_VERSION:
@@ -93,6 +98,18 @@ def needs_report_rebuild(root=ROOT):
         with pdf.open("rb") as stream:
             if stream.read(5)!=b"%PDF-":
                 return True,"invalid_pdf_signature"
+        if "pdf_sha256" in manifest and hashlib.sha256(pdf.read_bytes()).hexdigest()!=manifest["pdf_sha256"]:
+            return True,"pdf_digest_mismatch"
+        if national_coverage_safe(forecast):
+            if manifest.get("county_regions_succeeded")!=82:
+                return True,"pdf_county_count_mismatch"
+            stamp=dt.datetime.fromisoformat(manifest["pdf_generated_at_utc"])
+            if stamp.tzinfo is None or stamp<dt.datetime.fromisoformat(forecast["generated_at_kst"]):
+                return True,"invalid_pdf_time"
+            for name,render in (("city_precipitation.csv",city_csv),("city_precipitation.md",city_markdown)):
+                path=data/name
+                if not path.is_file() or path.read_text(encoding="utf-8-sig")!=render(forecast):
+                    return True,"stale_"+name
         for name in REQUIRED_REPORT_FILES:
             if not (data/name).is_file() or (data/name).stat().st_size==0:
                 return True,"missing_report_file_"+name
@@ -103,8 +120,8 @@ def needs_report_rebuild(root=ROOT):
         return True,"invalid_report_metadata"
 
 
-def needs_alert_status_refresh(root=ROOT):
-    """Refresh only the small status JSON if it predates the status schema.
+def needs_alert_status_refresh(root=ROOT,now=None):
+    """Recompute the status from the source and published PDF for comparison.
 
     This deliberately leaves the already-published PDF and its original
     creation time untouched.
@@ -117,6 +134,8 @@ def needs_alert_status_refresh(root=ROOT):
         checked=dt.datetime.fromisoformat(status["status_generated_at_kst"])
         if checked.tzinfo is None:
             return True,"status_timestamp_missing_timezone"
+        if now is not None and checked>now:
+            return True,"future_status_timestamp"
         if status.get("schema_version")!=1 or status.get("checks_passed") is not True:
             return True,"status_schema_or_integrity_mismatch"
         reason=status.get("reason")
@@ -126,38 +145,12 @@ def needs_alert_status_refresh(root=ROOT):
             return True,"status_success_reason_mismatch"
         if status.get("pdf_ready") is False and (not isinstance(reason,str) or not reason.strip()):
             return True,"status_failure_reason_missing"
-        required_slot_diagnostics=(
-            "integrity_checks_passed",
-            "slot_readiness_checks_passed",
-            "target_alert_slot_kst",
-            "actual_kma_issue_hour_kst",
-            "failed_integrity_checks",
-            "failed_slot_checks",
-        )
-        if (any(key not in status for key in required_slot_diagnostics) or
-            not isinstance(status.get("integrity_checks_passed"),bool) or
-            not isinstance(status.get("slot_readiness_checks_passed"),bool) or
-            not isinstance(status.get("target_alert_slot_kst"),str) or
-            not isinstance(status.get("actual_kma_issue_hour_kst"),int) or
-            not isinstance(status.get("failed_integrity_checks"),list) or
-            not isinstance(status.get("failed_slot_checks"),list)):
+        if "target_alert_slot_kst" not in status:
             return True,"status_slot_diagnostics_missing_or_invalid"
-        if status.get("source_generated_at_kst")!=forecast.get("generated_at_kst"):
-            return True,"status_source_mismatch"
-        if status.get("source_issue_at_kst")!=forecast.get("issue_at_kst"):
-            return True,"status_issue_mismatch"
-        if (status.get("regions_succeeded")!=forecast.get("locations_succeeded") or
-            status.get("regions_checked")!=forecast.get("locations_checked")):
-            return True,"status_region_count_mismatch"
-        try:
-            status_pdf=dt.datetime.fromisoformat(status["pdf_generated_at_kst"]).astimezone(KST)
-            manifest_pdf=dt.datetime.fromisoformat(manifest["pdf_generated_at_utc"]).astimezone(KST)
-        except (KeyError,TypeError,ValueError):
-            return True,"status_pdf_timestamp_missing_or_invalid"
-        if status_pdf!=manifest_pdf:
-            return True,"status_pdf_timestamp_mismatch"
-        if status.get("pdf_size_bytes")!=manifest.get("pdf_size_bytes"):
-            return True,"status_pdf_size_mismatch"
+        expected=compute_status(forecast,manifest,data/"rain_snow_latest.pdf",now=checked)
+        mismatch=status_mismatch(status,expected)
+        if mismatch:
+            return True,"status_mismatch_"+mismatch
         return False,"status_current"
     except (OSError,ValueError,KeyError,TypeError):
         return True,"status_needs_refresh"
@@ -208,6 +201,28 @@ def needs_ecmwf_retry(now,root=ROOT):
     except (ValueError,KeyError,TypeError,OSError):
         return True,"invalid_model_status"
 
+def source_matches_mapping(source,mapping):
+    with mapping.open(encoding="utf-8-sig",newline="") as stream:
+        expected=list(csv.DictReader(stream))
+    def identities(rows):
+        return sorted((r["name"],r["level"],str(r["nx"]),str(r["ny"])) for r in rows)
+    return (national_coverage_safe(source) and
+            identities(source["locations"])==identities(expected))
+
+
+def reusable_current_source(root,now,latest):
+    """Missing reports alone should not cause a nationwide API refresh."""
+    try:
+        source=json.loads((root/"data/latest.json").read_text(encoding="utf-8"))
+        issued=dt.datetime.fromisoformat(source["issue_at_kst"])
+        generated=dt.datetime.fromisoformat(source["generated_at_kst"])
+        return (issued==latest and issued<=generated<=now and
+                now-generated<=dt.timedelta(hours=4) and
+                source_matches_mapping(source,root/"locations.csv"))
+    except (OSError,ValueError,KeyError,TypeError):
+        return False
+
+
 def can_render_existing_snapshot(root):
     """A code-only push may reuse valid source even if a new issue is due.
 
@@ -230,11 +245,8 @@ def can_render_existing_snapshot(root):
             or dt.datetime.fromisoformat(source["issue_at_kst"]).tzinfo is None):
             return False
         mapping=root/"locations.csv"
-        if mapping.is_file():
-            with mapping.open(encoding="utf-8-sig",newline="") as stream:
-                expected={r["name"] for r in csv.DictReader(stream)}
-            if len(expected)!=checked or not set(observed)<=expected:
-                return False
+        if mapping.is_file() and not source_matches_mapping(source,mapping):
+            return False
         return True
     except (OSError,ValueError,KeyError,TypeError):
         return False
@@ -271,16 +283,30 @@ def decide_run(now,event_name,root=ROOT):
                 render_only=True
             else:
                 kma_needed=False
-                status_only,status_reason=needs_alert_status_refresh(root)
+                status_only,status_reason=needs_alert_status_refresh(root,now)
                 reason=("code_change_status_only:"+status_reason if status_only
                         else "code_change_no_data_rebuild")
         else:
             kma_needed,reason=True,"invalid_snapshot_force_refresh"
     else:
         kma_needed,reason=needs_refresh(now,root)
+        if (event_name=="schedule" and kma_needed and
+                reason in {"missing_output","incorrect_pdf_scope","pdf_out_of_sync","invalid_pdf","invalid_data"}
+                and reusable_current_source(root,now,latest)):
+            kma_needed=False
     model_needed,model_reason=needs_ecmwf_retry(now,root)
     model_fetch=bool(model_needed and (kma_needed or event_name=="schedule"))
     model_retry=bool(not kma_needed and event_name=="schedule" and model_fetch)
+    if event_name=="schedule" and not kma_needed and not model_retry:
+        # A fresh KMA snapshot does not imply that its PDF or alert metadata
+        # survived publication. Repair locally without another provider call.
+        render_only,why=needs_report_rebuild(root)
+        if render_only:
+            reason="schedule_report_rebuild:"+why
+        else:
+            status_only,why=needs_alert_status_refresh(root,now)
+            if status_only:
+                reason="schedule_status_only:"+why
     return {
         "scheduled_issue":latest.isoformat() if event_name=="schedule" and kma_needed else "",
         "needed":kma_needed,

@@ -2,10 +2,11 @@
 """Publish one tiny deterministic PDF status for each scheduled ChatGPT reminder.
 
 Only official KMA issue hours 23,05,11,17 can satisfy the next matching
-00:30/06:30/12:30/18:30 reminder; intermediate issues 02/08/14/20 cannot
+23:50/05:50/11:50/17:50 reminder; intermediate issues 02/08/14/20 cannot
 be advertised as the latest for a reminder. No network access needed.
 """
 import datetime as dt
+import hashlib
 import json
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -52,15 +53,35 @@ def national_coverage_safe(forecast):
     return levels==EXPECTED_REGION_LEVEL_COUNTS
 
 
+def status_mismatch(status,expected):
+    """Compare all publisher fields, including nulls and JSON types (true != 1)."""
+    for field,value in expected.items():
+        if field not in status or type(status[field]) is not type(value) or status[field]!=value:
+            return field
+    return None
+
+
 def compute_status(forecast,manifest,pdf_path,now=None):
     now=now or dt.datetime.now(KST)
-    issue=dt.datetime.fromisoformat(forecast["issue_at_kst"]).astimezone(KST)
-    generated=dt.datetime.fromisoformat(forecast["generated_at_kst"]).astimezone(KST)
-    pdf_time=dt.datetime.fromisoformat(manifest["pdf_generated_at_utc"]).astimezone(KST)
+    def local(stamp):
+        value=dt.datetime.fromisoformat(stamp)
+        if value.tzinfo is None:
+            raise ValueError("Forecast and PDF timestamps must include timezone")
+        return value.astimezone(KST)
+    issue=local(forecast["issue_at_kst"])
+    generated=local(forecast["generated_at_kst"])
+    pdf_time=local(manifest["pdf_generated_at_utc"])
     slot,expected_hour=slot_for_issue(issue)
+    # Retain the old +90 minute slot as a file identifier for existing readers.
+    notification=slot-dt.timedelta(minutes=40)
+    payload=pdf_path.read_bytes() if pdf_path.is_file() else b""
+    digest=hashlib.sha256(payload).hexdigest()
     report={
         "schema_version":1,
         "pdf_ready":False,
+        "notification_at_kst":notification.isoformat(),
+        "pdf_generated_by_notification":pdf_time<=notification,
+        "pdf_sha256":digest,
         "ready_for_alert_slot_kst":None,
         "expected_kma_issue_hour_kst":expected_hour,
         "source_issue_at_kst":issue.isoformat(),
@@ -86,7 +107,7 @@ def compute_status(forecast,manifest,pdf_path,now=None):
       "correct_pdf_scope":manifest.get("scope")=="city_only",
       "pdf_matches_source":manifest.get("source_issue_at_kst")==forecast["issue_at_kst"]
                              and manifest.get("source_generated_at_kst")==forecast["generated_at_kst"],
-      "times_ordered":issue<=generated<=pdf_time<=now+dt.timedelta(minutes=3),
+      "times_ordered":issue<=generated<=pdf_time<=now,
       "all_256_regions_complete":national_coverage_safe(forecast),
       "manifest_national_scope_matches":(
           manifest.get("coverage_scope")=="city_district_county"
@@ -95,13 +116,14 @@ def compute_status(forecast,manifest,pdf_path,now=None):
           and manifest.get("county_regions_succeeded")==EXPECTED_REGION_LEVEL_COUNTS["gun"]),
       "valid_pdf":pdf_path.is_file() and pdf_path.stat().st_size>=1000
                   and pdf_path.stat().st_size==manifest.get("pdf_size_bytes")
-                  and pdf_path.read_bytes()[:5]==b"%PDF-",
+                  and payload.startswith(b"%PDF-")
+                  and manifest.get("pdf_sha256",digest)==digest,
     }
     # Integrity and alert-slot readiness are deliberately separate:
     # an intermediate KMA issue can be a valid collection/PDF while still
-    # being the wrong issue for the next 30-minute reminder.
+    # being the wrong issue for the next notification.
     slot_checks={
-      "kma_issue_hour_matches_expected":issue.hour==expected_hour and issue.minute==0,
+      "kma_issue_hour_matches_expected":issue.hour==expected_hour and not (issue.minute or issue.second or issue.microsecond),
       "pdf_created_before_target_slot":pdf_time<=slot,
     }
     integrity_ok=all(integrity_checks.values())

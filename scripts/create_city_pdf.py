@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """City-level KMA rain/snow PDF, optional VERIFIED 7-day ECMWF appendix only."""
 import datetime as dt
+import hashlib
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -263,6 +264,7 @@ def create(kma,model,filename):
             "pdf_layout_version":"unified_kma_ecmwf_v1_coverage_audit",
             "ecmwf_gu_models_included":model_stats["district"],
             "ecmwf_models_included":bool(verified),
+            "pdf_sha256":hashlib.sha256(filename.read_bytes()).hexdigest(),
             "pdf_size_bytes":filename.stat().st_size}
 
 def main():

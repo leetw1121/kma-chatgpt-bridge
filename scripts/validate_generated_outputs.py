@@ -17,7 +17,8 @@ from create_precip_report import ROOT, as_csv as kma_csv, rows as kma_rows
 from ecmwf_coverage_audit import csv_report as audit_csv, coverage_rows, daily_counts
 from ecmwf_report_gate import combined_model_rows
 from model_agreement_7day import agreement_by_date, markdown_report
-from create_alert_status import compute_status
+from create_alert_status import compute_status, status_mismatch
+from city_forecast import city_csv, city_markdown
 
 
 def read_rows(text):
@@ -52,16 +53,25 @@ def validate(root=ROOT):
 
     mapping=root/"locations.csv"
     if mapping.exists():
-        expected={r["name"] for r in read_rows(mapping.read_text(encoding="utf-8-sig"))}
+        mapped=read_rows(mapping.read_text(encoding="utf-8-sig"))
+        expected={r["name"] for r in mapped}
         require(len(expected)==256,"official KMA mapping must contain 256 regions")
         require(len(expected)==kma["locations_checked"],"KMA official mapping count differs from source")
         require(set(names)<=expected,"KMA source includes unknown/unmapped locations")
+        def identities(rows):
+            return Counter((r["name"],r["level"],str(r["nx"]),str(r["ny"])) for r in rows)
+        require(identities(mapped)==identities(locations),"KMA region level or grid differs from official mapping")
 
     expected_kma=read_rows(kma_csv(kma))
     actual_kma=read_rows((data/"precipitation_only.csv").read_text(encoding="utf-8-sig"))
     require(actual_kma==expected_kma,"KMA precipitation CSV missing, reordered or stale")
     events=kma_rows(kma)
     require(len(events)==len(expected_kma),"KMA precipitation row count mismatch")
+
+    for name,render in (("city_precipitation.csv",city_csv),("city_precipitation.md",city_markdown)):
+        path=data/name
+        require(path.is_file() and path.read_text(encoding="utf-8-sig")==render(kma),
+                "city report missing or stale: "+name)
 
     expected_coverage=coverage_rows(kma,model,events)
     audit_expected=read_rows(audit_csv(expected_coverage))
@@ -166,24 +176,8 @@ def validate(root=ROOT):
     # prevents a structurally valid but semantically misleading status JSON
     # from passing publication validation.
     expected_alert=compute_status(kma,manifest,pdf,now=status_time)
-    readiness_fields=(
-        "expected_kma_issue_hour_kst",
-        "actual_kma_issue_hour_kst",
-        "target_alert_slot_kst",
-        "checks_passed",
-        "integrity_checks_passed",
-        "slot_readiness_checks_passed",
-        "failed_integrity_checks",
-        "failed_slot_checks",
-        "pdf_generated_before_alert_slot",
-        "late_pdf_for_alert_slot",
-        "pdf_ready",
-        "ready_for_alert_slot_kst",
-        "reason",
-    )
-    for field in readiness_fields:
-        require(alert.get(field)==expected_alert.get(field),
-                "alert readiness field differs from recomputed source truth: "+field)
+    mismatch=status_mismatch(alert,expected_alert)
+    require(not mismatch,"alert readiness field differs from recomputed source truth: "+str(mismatch))
 
     return {"kma_checked":kma["locations_checked"],
             "kma_success":kma["locations_succeeded"],

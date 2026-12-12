@@ -2,6 +2,7 @@ import datetime as dt
 import json
 import sys
 import tempfile
+import shutil
 import unittest
 from unittest.mock import patch
 from pathlib import Path
@@ -9,7 +10,9 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
 from check_freshness import needs_refresh, needs_ecmwf_retry, decide_run
-from fetch_kma import KST
+from fetch_kma import KST, load_locations
+from create_alert_status import compute_status
+from city_forecast import city_csv, city_markdown
 
 class FreshnessTests(unittest.TestCase):
     def setUp(self):
@@ -90,7 +93,9 @@ class FreshnessTests(unittest.TestCase):
         self.write()
 
     def add_current_report_outputs(self):
-        self.add_valid_snapshot_locations()
+        self.forecast.update(locations_checked=256,locations_succeeded=256,
+                             locations=[dict(place,days={}) for place in load_locations()])
+        self.manifest["county_regions_succeeded"]=82
         pdf=self.directory/"rain_snow_latest.pdf"
         self.manifest.update({
             "scope":"city_only","coverage_scope":"city_district_county",
@@ -108,21 +113,64 @@ class FreshnessTests(unittest.TestCase):
                      "ecmwf_kma_coverage.csv","ecmwf_kma_coverage.md",
                      "model_agreement_7day.md"):
             (self.directory/name).write_text("valid\n",encoding="utf-8")
-        (self.directory/"alert_status.json").write_text(json.dumps({
-            "schema_version":1,"checks_passed":True,"pdf_ready":True,
-            "integrity_checks_passed":True,"slot_readiness_checks_passed":True,
-            "target_alert_slot_kst":"2026-11-14T12:30:00+09:00",
-            "actual_kma_issue_hour_kst":11,
-            "failed_integrity_checks":[],"failed_slot_checks":[],
-            "reason":"all_checks_passed",
-            "status_generated_at_kst":"2026-11-14T12:19:00+09:00",
-            "source_issue_at_kst":self.forecast["issue_at_kst"],
-            "source_generated_at_kst":self.forecast["generated_at_kst"],
-            "pdf_generated_at_kst":"2026-11-14T12:15:00+09:00",
-            "regions_succeeded":self.forecast["locations_succeeded"],
-            "regions_checked":self.forecast["locations_checked"],
-            "pdf_size_bytes":pdf.stat().st_size,
-        }),encoding="utf-8")
+        (self.directory/"city_precipitation.csv").write_text(city_csv(self.forecast),encoding="utf8")
+        (self.directory/"city_precipitation.md").write_text(city_markdown(self.forecast),encoding="utf8")
+        status=compute_status(self.forecast,self.manifest,pdf,now=self.now)
+        self.assertTrue(status["checks_passed"])
+        (self.directory/"alert_status.json").write_text(json.dumps(status),encoding="utf8")
+
+    def test_schedule_repairs_only_alert_if_missing_invalid_or_from_another_slot(self):
+        self.add_current_report_outputs()
+        path=self.directory/"alert_status.json"
+        original=json.loads(path.read_text())
+        with patch("check_freshness.needs_ecmwf_retry",return_value=(False,"current")):
+            self.assertEqual(decide_run(self.now,"schedule",self.root)["reason"],"already_current")
+            for change in [None,{"ready_for_alert_slot_kst":"2026-11-13T12:30:00+09:00"},
+                           {"pdf_ready":1},{"county_succeeded":81},{"failed_slot_checks":["stale"]},
+                           {"status_generated_at_kst":"2026-11-14T12:21:00+09:00"},
+                           {"source_issue_at_kst":"2026-11-13T11:00:00+09:00"}]:
+                with self.subTest(change=change):
+                    if change is None:
+                        path.unlink()
+                    else:
+                        path.write_text(json.dumps({**original,**change}))
+                    plan=decide_run(self.now,"schedule",self.root)
+                    self.assertTrue(plan["status_only"])
+                    self.assertFalse(any(plan[k] for k in ("needed","render_only","ecmwf_fetch","ecmwf_retry")))
+
+    def test_missing_pdf_reuses_only_current_and_complete_official_source(self):
+        self.add_current_report_outputs()
+        shutil.copyfile(ROOT/"locations.csv",self.root/"locations.csv")
+        pdf=self.directory/"rain_snow_latest.pdf"
+        with patch("check_freshness.needs_ecmwf_retry",return_value=(False,"current")):
+            pdf.unlink()
+            plan=decide_run(self.now,"schedule",self.root)
+            self.assertTrue(plan["render_only"])
+            self.assertFalse(plan["needed"] or plan["ecmwf_fetch"])
+            self.assertTrue(decide_run(self.now.replace(hour=17,minute=35),"schedule",self.root)["needed"])
+            self.forecast["locations"][0]["nx"]=999
+            self.write()
+            self.assertTrue(decide_run(self.now,"schedule",self.root)["needed"])
+            pdf.unlink()
+            self.assertTrue(decide_run(self.now,"schedule",self.root)["needed"])
+
+    def test_schedule_repairs_stale_city_report_offline(self):
+        self.add_current_report_outputs()
+        (self.directory/"city_precipitation.md").write_text("stale")
+        with patch("check_freshness.needs_ecmwf_retry",return_value=(False,"current")):
+            plan=decide_run(self.now,"schedule",self.root)
+        self.assertTrue(plan["render_only"])
+        self.assertFalse(plan["needed"] or plan["ecmwf_fetch"] or plan["status_only"])
+
+    def test_schedule_detects_same_size_pdf_corruption(self):
+        self.add_current_report_outputs()
+        self.manifest["pdf_sha256"]=json.loads((self.directory/"alert_status.json").read_text())["pdf_sha256"]
+        self.write()
+        (self.directory/"rain_snow_latest.pdf").write_bytes(b"%PDF-"+b"Z"*1024)
+        with patch("check_freshness.needs_ecmwf_retry",return_value=(False,"current")):
+            plan=decide_run(self.now,"schedule",self.root)
+        self.assertTrue(plan["render_only"])
+        self.assertFalse(plan["needed"] or plan["ecmwf_fetch"] or plan["status_only"])
 
     def test_explicit_recovery_marker_allows_one_push_refresh(self):
         self.add_valid_snapshot_locations()

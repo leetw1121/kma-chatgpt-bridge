@@ -1,4 +1,5 @@
 import csv
+import hashlib
 import datetime as dt
 import json
 import shutil
@@ -11,6 +12,10 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
 from validate_generated_outputs import validate
 from create_alert_status import compute_status
+from city_forecast import city_csv, city_markdown
+from create_precip_report import as_csv, rows
+from ecmwf_coverage_audit import coverage_rows, csv_report, daily_counts
+from ecmwf_report_gate import combined_model_rows
 from model_agreement_7day import agreement_by_date, markdown_report
 
 
@@ -22,27 +27,41 @@ class GeneratedOutputIntegrityTests(unittest.TestCase):
         self.data=self.root/"data"
         self.data.mkdir()
         shutil.copy2(ROOT/"locations.csv",self.root/"locations.csv")
-        for name in (
-            "latest.json","pdf_manifest.json","alert_status.json",
-            "precipitation_only.csv","ecmwf_regional.json",
-            "ecmwf_kma_coverage.csv","rain_snow_latest.pdf"):
+        # Build test reports independently so a missing or damaged derived
+        # file in the checkout cannot block its own repair before rendering.
+        for name in ("latest.json","ecmwf_regional.json"):
             shutil.copy2(ROOT/"data"/name,self.data/name)
         kma=json.loads((self.data/"latest.json").read_text(encoding="utf-8"))
-        manifest=json.loads((self.data/"pdf_manifest.json").read_text(encoding="utf-8"))
-        # Build the fixture status from the same source/manifest/PDF inputs as
-        # production. Copying a committed status snapshot leaves tests coupled
-        # to whichever readiness schema happened to be published at checkout.
+        model=json.loads((self.data/"ecmwf_regional.json").read_text(encoding="utf-8"))
+        events=rows(kma)
+        coverage=coverage_rows(kma,model,events)
+        (self.data/"precipitation_only.csv").write_text(as_csv(kma),encoding="utf-8-sig")
+        (self.data/"ecmwf_kma_coverage.csv").write_text(csv_report(coverage),encoding="utf-8-sig")
+        generated=dt.datetime.fromisoformat(kma["generated_at_kst"])
+        manifest={
+            "scope":"city_only","coverage_scope":"city_district_county",
+            "regions_checked":256,"regions_succeeded":256,"county_regions_succeeded":82,
+            "pdf_layout_version":"unified_kma_ecmwf_v1_coverage_audit",
+            "source_issue_at_kst":kma["issue_at_kst"],"source_generated_at_kst":kma["generated_at_kst"],
+            "pdf_generated_at_utc":generated.astimezone(dt.timezone.utc).isoformat(),
+            "kma_unified_date_rows":len(events),"ecmwf_kma_coverage_rows":len(coverage),
+            "ecmwf_kma_coverage_by_date":daily_counts(coverage),
+            "ecmwf_unified_date_rows":len(combined_model_rows(kma,model)[0]),
+        }
         pdf_path=self.data/"rain_snow_latest.pdf"
+        pdf_path.write_bytes(b"%PDF-1.4"+b"x"*2000)
+        manifest["pdf_size_bytes"]=pdf_path.stat().st_size
+        manifest["pdf_sha256"]=hashlib.sha256(pdf_path.read_bytes()).hexdigest()
+        (self.data/"city_precipitation.csv").write_text(city_csv(kma),encoding="utf-8-sig")
+        (self.data/"city_precipitation.md").write_text(city_markdown(kma),encoding="utf-8")
         pdf_time=dt.datetime.fromisoformat(manifest["pdf_generated_at_utc"])
         status_time=pdf_time+dt.timedelta(seconds=5)
         alert=compute_status(kma,manifest,pdf_path,now=status_time)
         alert_path=self.data/"alert_status.json"
         alert_path.write_text(json.dumps(alert,ensure_ascii=False),encoding="utf-8")
-        model=json.loads((self.data/"ecmwf_regional.json").read_text(encoding="utf-8"))
         (self.data/"model_agreement_7day.md").write_text(
             markdown_report(agreement_by_date(kma,model),kma),encoding="utf-8")
         manifest_path=self.data/"pdf_manifest.json"
-        manifest=json.loads(manifest_path.read_text(encoding="utf-8"))
         records=agreement_by_date(kma,model)
         manifest["model_agreement_dates"]=len(records)
         manifest["model_agreement_pairs_checked"]=sum(x["pairs_checked"] for x in records)
@@ -54,6 +73,35 @@ class GeneratedOutputIntegrityTests(unittest.TestCase):
         self.assertEqual(result["kma_checked"],256)
         self.assertEqual(result["kma_success"],256)
         self.assertEqual(result["kma_wet_date_rows"],result["audit_date_rows"])
+
+    def test_reject_edited_alert_fields_even_when_the_flags_look_valid(self):
+        path=self.data/"alert_status.json"
+        alert=json.loads(path.read_text())
+        for field,value in [("source_issue_at_kst","2000-01-01T05:00:00+09:00"),
+                            ("pdf_generated_at_kst","2000-01-01T05:15:00+09:00"),
+                            ("schema_version",True),("pdf_sha256","0"*64),
+                            ("notification_at_kst","2020-01-01T23:50:00+09:00")]:
+            with self.subTest(field=field):
+                path.write_text(json.dumps({**alert,field:value}))
+                with self.assertRaisesRegex(ValueError,field):
+                    validate(self.root)
+
+    def test_stale_city_reports_cannot_publish(self):
+        for name in ("city_precipitation.csv","city_precipitation.md"):
+            path=self.data/name
+            contents=path.read_bytes()
+            path.write_text("stale")
+            with self.assertRaisesRegex(ValueError,"city report"):
+                validate(self.root)
+            path.write_bytes(contents)
+
+    def test_wrong_grid_is_rejected_even_with_correct_region_count(self):
+        path=self.data/"latest.json"
+        kma=json.loads(path.read_text())
+        kma["locations"][0]["nx"]=999
+        path.write_text(json.dumps(kma))
+        with self.assertRaisesRegex(ValueError,"official mapping"):
+            validate(self.root)
 
     def test_missing_status_reason_prevents_publication(self):
         path=self.data/"alert_status.json"
