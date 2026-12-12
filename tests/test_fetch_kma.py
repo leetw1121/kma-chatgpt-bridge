@@ -400,6 +400,33 @@ class ForecastTests(unittest.TestCase):
         self.assertTrue(national_coverage_safe(result))
         self.assertEqual(result["failed_grid_reasons"],{})
 
+    def test_slow_national_run_still_rechecks_same_grid_within_time_budget(self):
+        from fetch_kma import retry_unpublished_grids
+        issue=dt.datetime(2026,12,11,11,tzinfo=ZoneInfo("Asia/Seoul"))
+        now=issue.replace(minute=28,second=12)
+        elapsed=[168]
+        def sleep(delay):
+            elapsed[0]+=delay
+        grid=(59,125)
+        failed={grid:"KMA_API_ERROR_03"}
+        cache={(60,127):["keep"]}
+        formats=[]
+        def get(key,requested,nx,ny,**options):
+            self.assertEqual(requested,issue)
+            self.assertEqual((nx,ny),grid)
+            formats.append(options["response_format"])
+            if options["response_format"]=="XML":
+                raise ValueError("KMA_API_ERROR_03")
+            self.assertLess(elapsed[0]+18,9*60)
+            return self.grid_rows(issue,nx,ny)
+        with patch("fetch_kma.time.monotonic",side_effect=lambda:elapsed[0]), \
+             patch("fetch_kma.time.sleep",side_effect=sleep), patch("fetch_kma.all_pages",side_effect=get):
+            retry_unpublished_grids("dummy",issue,now,cache,failed,0)
+        self.assertEqual(formats,["XML","XML","XML","JSON"])
+        self.assertEqual(failed,{})
+        self.assertEqual(cache[(60,127)],["keep"])
+        self.assertEqual(len(cache[grid]),64)
+
     def test_xml_fallback_recovers_only_the_exact_missing_grid(self):
         import xml.etree.ElementTree as ET
         from urllib.parse import parse_qs,urlsplit

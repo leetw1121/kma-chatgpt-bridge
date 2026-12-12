@@ -263,16 +263,25 @@ def retry_unpublished_grids(secret,issue,window_start,cache,failed,started):
     _,expected_hour=slot_for_issue(issue)
     if issue.hour!=expected_hour or not 1<=len(failed)<=4:
         return
-    # Leave time to render, validate and publish before an early :45 check.
+    # Reserve at least seven minutes before the :50 check for downstream work.
     # Use a monotonic budget so a clock adjustment cannot prolong the job.
     # Try XML immediately even for an explicit late recovery. The same
     # coordinates, issue, pagination and row validation apply to both formats.
     hard_stop=started+9*60
-    stop_at=min(hard_stop,started+(issue+dt.timedelta(minutes=38)-window_start).total_seconds())
+    stop_at=min(hard_stop,started+(issue+dt.timedelta(minutes=43)-window_start).total_seconds())
+    # Revisit JSON on the final attempt instead of repeating only XML.
+    # A slow national fetch used to cancel that attempt entirely even when
+    # enough time was left for a shorter backoff and a full socket timeout.
     for delay in (0,60,120,180):
         if not failed or any(reason!="KMA_API_ERROR_03" for reason in failed.values()):
             return
         deadline=stop_at if delay else hard_stop
+        response_format="XML"
+        if delay==180:
+            response_format="JSON"
+            delay=min(delay,int(deadline-time.monotonic())-REQUEST_TIMEOUT_SECONDS-5)
+            if delay<30:
+                return
         if time.monotonic()+delay+REQUEST_TIMEOUT_SECONDS>=deadline:
             return
         if delay:
@@ -283,13 +292,14 @@ def retry_unpublished_grids(secret,issue,window_start,cache,failed,started):
             if time.monotonic()+REQUEST_TIMEOUT_SECONDS>=deadline:
                 return
             try:
-                rows=all_pages(secret,issue,*grid,max_attempts=1,page_size=500,
-                               deadline=deadline,window_start=window_start,response_format="XML")
+                rows=all_pages(secret,issue,*grid,max_attempts=1,
+                               page_size=1500 if response_format=="JSON" else 500,
+                               deadline=deadline,window_start=window_start,response_format=response_format)
             except (ValueError,OSError) as exc:
                 # End delayed retries on any failure other than a no-data
                 # response, especially rate limits. Never log an upstream URL.
                 reason=str(exc)
-                print(f"KMA XML grid {grid} issue {issue.isoformat()}: "+
+                print(f"KMA {response_format} grid {grid} issue {issue.isoformat()}: "+
                       ("KMA_API_ERROR_03" if reason=="KMA_API_ERROR_03" else "request failed"),flush=True)
                 if reason!="KMA_API_ERROR_03":
                     failed[grid]=reason if reason in (
