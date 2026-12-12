@@ -32,7 +32,7 @@ def metric_max(values, key):
     # A null upper bound represents 'at least', NOT zero or a point estimate.
     lower=max(x["lower"] for x in selected)
     upper=None if any(x.get("upper") is None for x in selected) else max(x["upper"] for x in selected)
-    return {"lower":round(lower,2),"upper":round(upper,2),
+    return {"lower":round(lower,2),"upper":round(upper,2) if upper is not None else None,
             "comparable":True,"partial":len(selected)!=len(values)}
 
 
@@ -78,14 +78,14 @@ def group_rows(data):
 
 
 def rank(rows, weather):
-    """Descending published upper estimate, then lower bound; ties are not definitive."""
+    """Use the confirmed lower bound when no upper estimate exists; ties are not definitive."""
     metric="precip" if weather=="rain" else "snow_cm"
     subset=[r for r in rows if r["rain" if weather=="rain" else "snow"]]
     def key(r):
         v=r[metric]
         valid=v["comparable"] and v["lower"] is not None
         # No valid numeric amount sorts after regions with a published amount.
-        high=v["upper"] if valid and v["upper"] is not None else (float("inf") if valid else -1)
+        high=v["upper"] if valid and v["upper"] is not None else (v["lower"] if valid else -1)
         low=v["lower"] if valid else -1
         return (-high,-low,r["city"])
     return sorted(subset,key=key)
@@ -107,7 +107,7 @@ def city_markdown(data):
         "- 자동 수집: "+data["generated_at_kst"],
         "- 원본 조회 성공: "+str(data["locations_succeeded"])+"/"+str(data["locations_checked"])+" 구·시·군",
         "- 구는 시 단위로 합쳤습니다. 구가 있는 시는 **구별 대표 격자 중 가장 큰 정량 예보 범위**로 비교하며 시 전체 평균·합계가 아닙니다.",
-        "- **참고 정렬**: 상한 기준 큰 순. 범위가 겹치면 실제 순위는 확정할 수 없습니다.",
+        "- **참고 정렬**: 상한 기준 큰 순이며 '이상'은 확인된 하한을 사용합니다. 범위가 겹치면 실제 순위는 확정할 수 없습니다.",
         "- 비·눈 예상이 없는 시·군은 제외하며, 기상청 단기 API가 제공하지 않는 7일 구별 정량값은 생성하지 않습니다.",""]
     for day in days:
         lines+=["## "+day,""]

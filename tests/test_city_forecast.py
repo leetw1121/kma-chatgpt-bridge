@@ -1,3 +1,4 @@
+import csv
 import datetime as dt
 import json
 import sys
@@ -5,7 +6,9 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from city_forecast import group_rows, rank, fmt, city_csv
+from city_forecast import group_rows, rank, fmt, city_csv, city_markdown
+from fetch_kma import KST, daily_summary
+from create_precip_report import rows as pdf_rows
 
 def day(rain=True,snow=False,low=0,high=5):
     return {
@@ -17,6 +20,32 @@ def day(rain=True,snow=False,low=0,high=5):
         "to_kst":"2026-11-14T23:00:00+09:00","hours":24,"full_day":True}
 
 class CityForecastTests(unittest.TestCase):
+    def test_open_snow_bound_from_kma_through_reports(self):
+        now=dt.datetime(2026,12,12,17,28,tzinfo=KST)
+        fields={"SNO":"5cm 이상","PCP":"2mm","PTY":"3","POP":"90"}
+        days=daily_summary([{"fcstDate":"20261212","fcstTime":"1800",
+                             "category":key,"fcstValue":v} for key,v in fields.items()],now)
+        data={"locations":[{"name":"강원특별자치도 원주시","level":"city",
+              "nx":76,"ny":122,"days":days}],"locations_succeeded":1,"locations_checked":1,
+              "issue_at_kst":now.replace(minute=0).isoformat(),"generated_at_kst":now.isoformat()}
+        snow=group_rows(data)[0]["snow_cm"]
+        self.assertEqual(snow,{"lower":5,"upper":None,"comparable":True,"partial":False})
+        self.assertIn("5cm 이상",city_markdown(data))
+        self.assertIn("5.0cm 이상",pdf_rows(data)[0]["snow"])
+        row=next(csv.DictReader(city_csv(data).splitlines()))
+        self.assertEqual(float(row["snow_lower_cm"]),5)
+        self.assertEqual(row["snow_upper_cm"],"")
+
+    def test_mixed_open_and_closed_grids_keep_open_max_and_sort_by_known_amount(self):
+        data={"locations":[{"name":name,"level":"gu","nx":nx,"ny":100,
+              "days":{"2026-11-14":day(low=lo,high=hi)}}
+              for name,nx,lo,hi in [("대전광역시 동구",67,10,None),
+                                    ("대전광역시 서구",68,15,35),("서울특별시 중구",60,40,40)]]}
+        first,second=rank(group_rows(data),"rain")
+        self.assertEqual(first["city"],"서울특별시")
+        for field in ("precip","rain_mm"):
+            self.assertEqual(fmt(second[field],"mm"),"15mm 이상(상한 없음)")
+
     def test_max_gu_grids_not_sum(self):
         loc=[
           {"name":"대전광역시 동구","level":"gu","nx":67,"ny":100,"days":{"2026-11-14":day(low=10,high=20)}},
