@@ -151,7 +151,7 @@ test("an active run older than seven minutes is still considered active", () => 
   assert.equal(isActiveWorkflowRun(run, now), true);
 });
 
-test("an active run beyond the workflow timeout plus grace can be recovered", () => {
+test("an active run beyond the backup grace period can be recovered", () => {
   const now = Date.parse("2026-11-27T18:20:00+09:00");
   const run = { run_started_at:"2026-11-27T18:00:00+09:00" };
   assert.equal(isActiveWorkflowRun(run, now), false);

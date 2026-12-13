@@ -22,9 +22,9 @@ const RELEASE_GRACE_MS = 18 * 60 * 1000;
 const MAX_DATA_AGE_MS = 4 * 60 * 60 * 1000;
 const MAX_ECMWF_AGE_MS = 3 * 60 * 60 * 1000;
 const MAX_PDF_BYTES = 5 * 1024 * 1024;
-// The GitHub collector's job-level timeout is 15 minutes. Do not dispatch
-// another copy just because an otherwise valid active run is older than
-// seven minutes; that creates a queued duplicate behind the concurrency lock.
+// The :28 backup runs eight minutes after the :20 primary. Ignore older
+// runs after this grace period. GitHub serializes collectors and rechecks
+// the latest published release after acquiring the lock.
 export const MAX_ACTIVE_WORKFLOW_AGE_MS = 18 * 60 * 1000;
 
 export function expectedIssueUTC(nowMs) {

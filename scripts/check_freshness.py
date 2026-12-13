@@ -264,6 +264,11 @@ def decide_run(now,event_name,root=ROOT):
     status_only=False
     latest=issues(now)[0]
     is_alert_issue=latest.hour==slot_for_issue(latest)[1]
+    # A backup dispatch can sit behind another collector. Recheck the
+    # published snapshot after acquiring the workflow concurrency lock.
+    if (event_name=="workflow_dispatch" and is_alert_issue and
+            reusable_current_source(root,now,latest)):
+        event_name="schedule"
     if event_name=="schedule":
         if not is_alert_issue:
             # A delayed GitHub cron can land on the intermediate 02/08/14/20

@@ -3,6 +3,7 @@
 import csv
 import concurrent.futures
 import datetime as dt
+import gzip
 import http.client
 import json
 import io
@@ -11,6 +12,7 @@ import os
 import re
 import sys
 import time
+import zlib
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -262,26 +264,82 @@ def load_locations():
         locations.append({"name":row["name"],"level":row["level"],"nx":nx,"ny":ny})
     return locations
 
+def save_checkpoint(path,issue,grids,cache):
+    """Persist only official forecast fields, never URLs, headers or credentials."""
+    fields=("baseDate","baseTime","nx","ny","fcstDate","fcstTime","category","fcstValue")
+    tmp=path.with_suffix(".tmp")
+    try:
+        payload={"issue":issue.isoformat(),"grids":grids,
+                 "entries":[[nx,ny,[{k:row[k] for k in fields} for row in rows
+                                    if row["category"] in FIELDS]]
+                            for (nx,ny),rows in cache.items()]}
+        with gzip.open(tmp,"wt",encoding="utf-8",compresslevel=2) as out:
+            json.dump(payload,out,separators=(",",":"),ensure_ascii=False)
+        tmp.replace(path)
+        print("KMA saved verified grids for retry:",len(cache),flush=True)
+    except (OSError,KeyError,ValueError,TypeError):
+        print("KMA checkpoint unavailable; keeping the original collection outcome",flush=True)
+
+
+def restore_checkpoint(path,issue,grids,now):
+    """Trust only a complete archive of verified rows for this exact release."""
+    if not path.is_file():
+        return {}
+    try:
+        with gzip.open(path,"rb") as stream:
+            raw=stream.read(32*1024*1024+1)
+        if len(raw)>32*1024*1024:
+            return {}
+        payload=json.loads(raw)
+        if (payload["issue"]!=issue.isoformat() or
+            payload["grids"]!=[list(g) for g in grids]):
+            return {}
+        cache={}
+        for nx,ny,rows in payload["entries"]:
+            grid=(nx,ny)
+            if grid not in grids or grid in cache or not isinstance(rows,list) or not rows:
+                return {}
+            validate_grid_rows(rows,issue,nx,ny,now)
+            if any(row["category"] not in FIELDS or
+                   not isinstance(row.get("fcstValue"),(str,int,float)) for row in rows):
+                return {}
+            cache[grid]=rows
+        if not 1<=len(grids)-len(cache)<=4 or len(cache)<0.95*len(grids):
+            return {}
+        print("KMA restored verified grids",len(cache),"of",len(grids),issue.isoformat(),flush=True)
+        return cache
+    except (OSError,EOFError,ValueError,TypeError,KeyError,RecursionError,zlib.error):
+        print("KMA checkpoint invalid; collecting normally",flush=True)
+        return {}
+
+
 def retry_unpublished_grids(secret,issue,window_start,cache,failed,started):
     """Keep completed grids in memory while the provider fills isolated gaps."""
     _,expected_hour=slot_for_issue(issue)
     if issue.hour!=expected_hour or not 1<=len(failed)<=4:
         return
-    # Reserve seven minutes before the reminder for the rest of the pipeline.
-    # A recovery started after that window still has a small independent
-    # retry allowance, bounded by the same job-level limit.
-    hard_stop=started+9*60
+    # Keep seven minutes for model fetch, validation and publishing. Anchor
+    # the last few checks to the release, not to the end of the first sweep.
     cutoff=issue+dt.timedelta(minutes=43)
     if window_start>=cutoff:
-        stop_at=min(hard_stop,time.monotonic()+120)
+        stop_at=min(started+9*60,time.monotonic()+120)
         delays=(0,30)
+        checkpoints=()
     else:
-        stop_at=min(hard_stop,started+(cutoff-window_start).total_seconds())
+        stop_at=started+min(25*60,(cutoff-window_start).total_seconds())
         delays=(0,60,120,180)
-    for attempt,delay in enumerate(delays):
+        checkpoints=(11*60,6*60,3*60,25)  # :32, :37, :40, :42:35
+    for attempt in range(len(delays)+len(checkpoints)):
         if not failed or not all(error in RETRYABLE_GRID_ERRORS for error in failed.values()):
             return
-        remaining=int(stop_at-time.monotonic())-REQUEST_TIMEOUT_SECONDS-5
+        left=stop_at-time.monotonic()
+        if attempt<len(delays):
+            delay=delays[attempt]
+        else:
+            delay=left-checkpoints[attempt-len(delays)]
+            if delay<30:
+                continue
+        remaining=int(left)-REQUEST_TIMEOUT_SECONDS-5
         if remaining<0 or (delay and remaining<30):
             return
         delay=min(delay,remaining)
@@ -294,7 +352,7 @@ def retry_unpublished_grids(secret,issue,window_start,cache,failed,started):
                 return
             # An XML timeout following a no-data reply is still transient.
             # Request the same grid and issue via JSON on the next attempt.
-            use_json=attempt==len(delays)-1 or (attempt>0 and failed[grid]!="KMA_API_ERROR_03")
+            use_json=attempt>=len(delays)-1 or (attempt>0 and failed[grid]!="KMA_API_ERROR_03")
             response_format="JSON" if use_json else "XML"
             page_size=(1000 if attempt==1 else 1500) if use_json else 500
             try:
@@ -340,6 +398,12 @@ def build(secret,locations,now,scheduled_issue=None):
     if latest.hour == slot_for_issue(latest)[1]:
         # An older release cannot satisfy this PDF reminder.
         candidates=[latest]
+    checkpoint=os.getenv("KMA_GRID_CHECKPOINT") if scheduled_issue is not None else None
+    if checkpoint:
+        cache=restore_checkpoint(Path(checkpoint),latest,grids,now)
+        if cache:
+            issue=latest
+            candidates=[]
     deadline=time.monotonic()+MAX_ISSUE_PROBE_SECONDS
     for candidate in candidates:
         for index,grid in enumerate(probe_grids):
@@ -441,6 +505,10 @@ def build(secret,locations,now,scheduled_issue=None):
               "remaining",len(failed),flush=True)
         retry_unpublished_grids(secret,issue,now,cache,failed,started)
 
+    if (checkpoint and 1<=len(failed)<=4 and len(cache)>=0.95*len(grids)
+        and all(reason in RETRYABLE_GRID_ERRORS for reason in failed.values())):
+        save_checkpoint(Path(checkpoint),issue,grids,cache)
+
     for (nx,ny),reason in sorted(failed.items())[:16]:
         print(f"KMA missing grid ({nx},{ny}) issue {issue.isoformat()}: {reason}",flush=True)
 
@@ -488,21 +556,20 @@ def build(secret,locations,now,scheduled_issue=None):
             "warnings":warnings[:30],"locations":collected}
 
 def render(data):
-    lines=["# 기상청 구·시 단기예보 — 확인된 대표 격자만 비교","",
+    lines=["# 기상청 시·구·군 단기예보 — 확인된 대표 격자만 비교","",
       "- 수집 시각(KST): **"+data["generated_at_kst"]+"**",
       "- 기상청 발표 기준(KST): **"+data["issue_at_kst"]+"**",
       "- 조회 성공: "+str(data["locations_succeeded"])+"/"+str(data["locations_checked"])+" 지역 / 고유 격자 "+str(data.get("unique_grids_succeeded","?"))+"/"+str(data.get("unique_grids_checked","?"))+"개",
-      "- 주의: 구·시 전체 평균이 아닌 대표 격자 예보입니다. 조회하지 않은 격자에 대한 전국 전수 순위가 아닙니다.",
+      "- 주의: 시·구·군 전체 평균이 아닌 대표 격자 예보입니다. 조회하지 않은 격자에 대한 전국 전수 순위가 아닙니다.",
       "- 시간별 강수량/적설의 범주를 합산한 것은 범위이며 정확한 단일 수치가 아닙니다.",
-      "- 같은 5km 격자를 공유하는 구는 하나의 예보로 묶습니다. 예보량 범위가 겹치면 실제 우열은 확정할 수 없습니다.",
+      "- 같은 5km 격자를 공유하는 같은 유형의 지역은 하나의 예보로 묶습니다. 예보량 범위가 겹치면 실제 우열은 확정할 수 없습니다.",
       "- 표의 강수량(PCP)은 비/눈을 포함한 총강수량입니다. 눈이 포함된 시점은 비만의 양으로 단정하지 않습니다.",
       "- '최고 시각별 강수확률'은 해당 기간 중 최대 한 시각의 확률이며 일별 누적 확률이 아닙니다.",
-      "- 표의 실제 시간 범위만 유효합니다. 7일 전체 구별 정량 예보가 아닙니다.",
-      "- [**전국 174개 지역 전체 예보표**](all_regions.md) · [전체 CSV](all_regions.csv) · [기상정보 제공사 연결·실제 조회 결과](source_status.md)",""]
+      "- 표의 실제 시간 범위만 유효합니다. 7일 전체 지역별 정량 예보가 아닙니다.",
+      "- [**전국 "+str(data["locations_checked"])+"개 지역 전체 예보표**](all_regions.md) · [전체 CSV](all_regions.csv) · [기상정보 제공사 연결·실제 조회 결과](source_status.md)",""]
     # Multiple districts can share one 5km grid: never count them as independent forecasts.
     groups=defaultdict(dict)
     for place in data["locations"]:
-        if place["level"] not in ("gu","city"):continue
         for day,values in place["days"].items():
             key=(day,place["level"],values["from_kst"],values["to_kst"],values["hours"])
             grid=(place["nx"],place["ny"])
@@ -514,7 +581,7 @@ def render(data):
     for key,grid_entries in sorted(groups.items(),key=lambda item:(item[0][0],item[0][1]!="gu",item[0][2])):
         entries=list(grid_entries.values())
         day,level,start,end,hours=key
-        tier_name="구(區)" if level=="gu" else "시(市)"
+        tier_name={"gu":"구(區)","city":"시(市)","gun":"군(郡)"}[level]
         lines+=["## "+day+" / "+tier_name+" · "+start[11:16]+"~"+end[11:16]+" KST ("+str(hours)+"개 시각)",""]
         for col,title in (("precip_mm","🌧️ 강수량(비·눈 포함)"),("snow_cm","❄️ 신적설")):
             sortable=[]
@@ -529,7 +596,7 @@ def render(data):
             lines+=["### "+title+" · 조회된 고유 격자 "+str(len(sortable))+"개 · "+label,""]
             if sortable:
                 lines+=["예보량 범위가 겹치는 지역의 선후 순위는 확정할 수 없습니다.",""]
-                lines+=["| 참고순서 | 구·시 대표 격자 | 예보량 | 최고 시각별 강수확률 |",
+                lines+=["| 참고순서 | 시·구·군 대표 격자 | 예보량 | 최고 시각별 강수확률 |",
                         "|---:|---|---:|---:|"]
                 last_range=None
                 shown_rank=0
@@ -572,14 +639,14 @@ def complete_report(data):
     for p in places:
         duplicate_grids[(p["nx"],p["ny"])].append(p["name"])
     lines=[
-        "# 전국 구·시별 전체 정량예보 — 실제 조회한 "+str(len(places))+"개 지역",
+        "# 전국 시·구·군별 전체 정량예보 — 실제 조회한 "+str(len(places))+"개 지역",
         "",
         "- KMA 단기예보 발표: **"+data["issue_at_kst"]+"**",
         "- 자동 수집 완료: **"+data["generated_at_kst"]+"**",
         "- 조회 성공: **"+str(data["locations_succeeded"])+"/"+str(data["locations_checked"])+"**, 고유 격자 **"+str(data.get("unique_grids_succeeded","?"))+"/"+str(data.get("unique_grids_checked","?"))+"**",
         "- 모든 행정지역을 각 날짜에 표시합니다. **정량 미제공**은 0mm·0cm를 뜻하지 않습니다.",
         "- 강수량 PCP는 비+눈을 포함한 총강수(mm)이며, SNO는 신적설(cm)입니다.",
-        "- 구·시 전체가 아니라 **행정지역의 기상청 대표 격자** 값입니다. 같은 격자를 쓰는 지역은 독립 예보가 아닙니다.",
+        "- 시·구·군 전체가 아니라 **행정지역의 기상청 대표 격자** 값입니다. 같은 격자를 쓰는 지역은 독립 예보가 아닙니다.",
         "- **일부 시간대** 표시가 있으면 24시간 누적 강수량이 아닙니다. 범위가 겹치는 지역은 정확한 우열을 정할 수 없습니다.",
         "- 최고 POP는 조회된 시각 중 한 시각의 최대값이며, 일별 강수 발생 확률이 아닙니다.",
         "- 정량예보가 제공되지 않는 날짜는 별도 기상청 중기예보가 필요합니다.",
@@ -589,13 +656,13 @@ def complete_report(data):
         "| 제공사 | 자동화 데이터 조회 상태 |",
         "|---|---|",
         "| 기상청 단기예보 API | **연결·실제 수집** |",
-        "| 기상청 중기예보·특보 | ChatGPT 예약에서 공식 발표본을 별도 확인 |",
+        "| 기상청 중기예보·특보 | 이 보고서에는 포함되지 않음 |",
         "| AccuWeather | 자동 수집 미연결 · 최신 수치 수집 성공으로 간주 금지 |",
         "| Weathernews | 자동 수집 미연결 · 최신 수치 수집 성공으로 간주 금지 |",
         "| The Weather Channel | 자동 수집 미연결 · 최신 수치 수집 성공으로 간주 금지 |",
         "| ECMWF IFS/AIFS | [실제 한국 도시별 데이터 조회 상태](source_status.md)에서 성공 여부 확인. 실패한 경우 비교 금지 |",
         "",
-        "## 날짜별 전국 구·시 전체표",
+        "## 날짜별 전국 시·구·군 전체표",
         "",
     ]
     for day in all_dates:
@@ -630,13 +697,13 @@ def complete_report(data):
                 status="24시간" if v.get("full_day") else "일부 시각·24시간 합산 아님"
             names=duplicate_grids[(p["nx"],p["ny"])]
             duplicate=" (공유 격자)" if len(names)>1 else ""
-            lines.append("| "+("구" if p["level"]=="gu" else "시")+" | "+p["name"]+duplicate+
+            lines.append("| "+{"gu":"구","city":"시","gun":"군"}[p["level"]]+" | "+p["name"]+duplicate+
                          " | "+total+" | "+snow+" | "+pop+" | "+hrs+" | "+status+" | "+
                          str(p["nx"])+","+str(p["ny"])+" |")
         lines.append("")
     # Beyond the KMA quantitative horizon, show the absence without inventing data.
     lines += ["## 7일 중기 구간","",
-      "위 표에는 기상청 단기 API가 실제 제공한 날짜만 있습니다. 나머지 7일 중기 구간의 모든 행정구역별 mm/cm는 **미제공**이며, ChatGPT 예약이 기상청 공식 중기예보의 권역 전망을 별도로 제공해야 합니다.","",
+      "기상청 단기예보의 제공 기간을 벗어난 날짜는 **정량 미제공**으로 표시합니다. 이 표에는 중기예보가 포함되지 않습니다.","",
       "원본 공개 JSON: [data/latest.json](latest.json)","",
       "정렬 가능한 전체 CSV: [data/all_regions.csv](all_regions.csv)",""]
     return "\n".join(lines)

@@ -370,14 +370,17 @@ class ForecastTests(unittest.TestCase):
                 raise ValueError("KMA_API_ERROR_03")
             rows=self.grid_rows(issue,nx,ny)
             return rows,len(rows)
-        with patch("fetch_kma.one_page",new=respond), patch("fetch_kma.time.sleep") as wait:
+        elapsed=[0]
+        def sleep(seconds):
+            elapsed[0]+=seconds
+        with patch("fetch_kma.one_page",new=respond), patch("fetch_kma.time.sleep",side_effect=sleep) as wait, patch("fetch_kma.time.monotonic",side_effect=lambda:elapsed[0]):
             result=build("dummy",locations,now)
         self.assertEqual(result["locations_succeeded"],254)
         self.assertEqual(result["unique_grids_succeeded"],223)
         self.assertEqual(result["failed_grid_reasons"],{"KMA_API_ERROR_03":1})
         self.assertFalse(national_coverage_safe(result))
-        self.assertEqual([item.args[0] for item in wait.call_args_list],[60,120,180])
-        self.assertEqual(requests,Counter({grid:6 if grid==missing else 1 for grid in grids}))
+        self.assertEqual([item.args[0] for item in wait.call_args_list],[60,120,180,180,180,155])
+        self.assertEqual(requests,Counter({grid:9 if grid==missing else 1 for grid in grids}))
 
     def test_evening_no_data_recovers_after_wait_without_recollecting_nationwide(self):
         from collections import Counter
@@ -443,7 +446,7 @@ class ForecastTests(unittest.TestCase):
     def test_timeout_recovery_stops_at_budget_and_never_retries_auth_errors(self):
         from fetch_kma import retry_unpublished_grids
         issue=dt.datetime(2026,12,13,11,tzinfo=ZoneInfo("Asia/Seoul"))
-        for reason,elapsed in [("KMA_READ_TIMEOUT",530),("HTTP_STATUS_403",60),("KMA_API_ERROR_30",60)]:
+        for reason,elapsed in [("KMA_READ_TIMEOUT",890),("HTTP_STATUS_403",60),("KMA_API_ERROR_30",60)]:
             with self.subTest(reason=reason),patch("fetch_kma.time.monotonic",return_value=elapsed), \
                  patch("fetch_kma.all_pages") as get,patch("fetch_kma.time.sleep") as wait:
                 retry_unpublished_grids("dummy",issue,issue.replace(minute=28),{},{(59,125):reason},0)
@@ -467,7 +470,7 @@ class ForecastTests(unittest.TestCase):
             formats.append(options["response_format"])
             if options["response_format"]=="XML":
                 raise ValueError("KMA_API_ERROR_03")
-            self.assertLess(elapsed[0]+18,9*60)
+            self.assertLess(now+dt.timedelta(seconds=elapsed[0]+18),issue.replace(minute=43))
             return self.grid_rows(issue,nx,ny)
         with patch("fetch_kma.time.monotonic",side_effect=lambda:elapsed[0]), \
              patch("fetch_kma.time.sleep",side_effect=sleep), patch("fetch_kma.all_pages",side_effect=get):
@@ -540,6 +543,69 @@ class ForecastTests(unittest.TestCase):
         with patch("fetch_kma.one_page",side_effect=[([1]*500,501),([],501)]):
             with self.assertRaisesRegex(ValueError,"PARTIAL_KMA_RESPONSE"):
                 all_pages("dummy",now,60,127,max_attempts=1,page_size=500)
+
+    def test_23h_grid_returns_after_original_nine_minute_limit(self):
+        from fetch_kma import retry_unpublished_grids
+        issue=dt.datetime(2026,12,13,23,tzinfo=ZoneInfo("Asia/Seoul"))
+        now=issue.replace(minute=28,second=22)
+        elapsed=[170]
+        grid=(59,125)
+        failed={grid:"KMA_API_ERROR_03"}
+        cache={}
+        calls=[]
+        def sleep(seconds):
+            elapsed[0]+=seconds
+        def get(secret,requested,nx,ny,**kwargs):
+            self.assertEqual((requested,nx,ny),(issue,*grid))
+            calls.append(now+dt.timedelta(seconds=elapsed[0]))
+            if calls[-1]<issue.replace(minute=42):
+                raise ValueError("KMA_API_ERROR_03")
+            return self.grid_rows(requested,nx,ny)
+        with patch("fetch_kma.time.monotonic",side_effect=lambda:elapsed[0]), patch("fetch_kma.time.sleep",side_effect=sleep), patch("fetch_kma.all_pages",side_effect=get):
+            retry_unpublished_grids("dummy",issue,now,cache,failed,0)
+        self.assertEqual(calls[-1],issue.replace(minute=42,second=35))
+        self.assertLessEqual(len(calls),8)
+        self.assertFalse(failed)
+        self.assertIn(grid,cache)
+
+    def test_backup_validates_and_reuses_223_grids_after_midnight(self):
+        import gzip
+        import os
+        from fetch_kma import restore_checkpoint
+        from create_alert_status import national_coverage_safe
+        issue=dt.datetime(2026,12,13,23,tzinfo=ZoneInfo("Asia/Seoul"))
+        now=issue.replace(minute=28)
+        backup=issue+dt.timedelta(hours=2,minutes=3)
+        places=load_locations()
+        grids=sorted({(p["nx"],p["ny"]) for p in places})
+        def respond(secret,requested,nx,ny,**kwargs):
+            if (nx,ny)==(59,125):
+                raise ValueError("KMA_API_ERROR_03")
+            return [dict(row,other=secret) for row in self.grid_rows(requested,nx,ny)]
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/"partial.json.gz"
+            with patch.dict(os.environ,{"KMA_GRID_CHECKPOINT":str(path)}):
+                with patch("fetch_kma.all_pages",side_effect=respond),patch("fetch_kma.time.sleep"):
+                    first=build("private-key",places,now,scheduled_issue=issue)
+                self.assertFalse(national_coverage_safe(first))
+                raw=gzip.decompress(path.read_bytes())
+                self.assertNotIn(b"private-key",raw)
+                with patch("fetch_kma.all_pages",return_value=self.grid_rows(issue,59,125)) as fetch:
+                    result=build("private-key",places,backup,scheduled_issue=issue)
+                fetch.assert_called_once_with("private-key",issue,59,125,window_start=backup)
+                self.assertTrue(national_coverage_safe(result))
+                self.assertEqual(result["unique_grids_succeeded"],224)
+                for place in result["locations"]:
+                    self.assertEqual(place["days"]["2026-12-14"]["from_kst"],"2026-12-14T02:00:00+09:00")
+                self.assertIn("전국 256개 지역",render(result))
+                self.assertIn("군(郡)",render(result))
+                self.assertIn("| 군 | ",complete_report(result))
+                self.assertFalse(restore_checkpoint(path,issue+dt.timedelta(hours=6),grids,backup))
+                self.assertFalse(restore_checkpoint(path,issue,grids[:-1],backup))
+                path.write_bytes(gzip.compress(raw.replace(b'20261213',b'20261212',1)))
+                self.assertFalse(restore_checkpoint(path,issue,grids,backup))
+                path.write_bytes(b"truncated")
+                self.assertFalse(restore_checkpoint(path,issue,grids,backup))
 
     def test_sample_locations(self):
         self.assertEqual(len(load_locations()),256)

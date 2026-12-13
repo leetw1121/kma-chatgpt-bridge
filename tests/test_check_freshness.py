@@ -154,6 +154,16 @@ class FreshnessTests(unittest.TestCase):
             pdf.unlink()
             self.assertTrue(decide_run(self.now,"schedule",self.root)["needed"])
 
+    def test_queued_dispatch_skips_published_release_but_collects_next_issue(self):
+        self.add_current_report_outputs()
+        shutil.copyfile(ROOT/"locations.csv",self.root/"locations.csv")
+        with patch("check_freshness.needs_ecmwf_retry",return_value=(False,"current")):
+            plan=decide_run(self.now,"workflow_dispatch",self.root)
+            self.assertEqual(plan["reason"],"already_current")
+            self.assertFalse(plan["needed"] or plan["ecmwf_fetch"] or plan["render_only"])
+            next_run=self.now.replace(hour=17,minute=28)
+            self.assertTrue(decide_run(next_run,"workflow_dispatch",self.root)["needed"])
+
     def test_schedule_repairs_stale_city_report_offline(self):
         self.add_current_report_outputs()
         (self.directory/"city_precipitation.md").write_text("stale")

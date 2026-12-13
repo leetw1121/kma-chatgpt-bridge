@@ -97,9 +97,14 @@ jobs:
   collect:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # A :20 run may need isolated-grid recovery through :43, then
+    # model collection, rendering and validation.
+    timeout-minutes: 32
     steps:
       - uses: actions/checkout@v6
+        with:
+          # After queueing, check the data published by the preceding run.
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || github.sha }}
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
@@ -111,7 +116,7 @@ jobs:
           KMA_ONE_SHOT_RECOVERY: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[kma-recovery]') }}
         run: python scripts/check_freshness.py >> "$GITHUB_OUTPUT"
       - name: Validate collector
-        if: steps.freshness.outputs.needed == 'true' || steps.freshness.outputs.ecmwf_retry == 'true' || steps.freshness.outputs.render_only == 'true'
+        if: github.event_name == 'push' || steps.freshness.outputs.needed == 'true' || steps.freshness.outputs.ecmwf_retry == 'true' || steps.freshness.outputs.render_only == 'true'
         run: python -m unittest discover -s tests -v
       - name: Import official nationwide KMA grid mapping (if uploaded)
         if: steps.freshness.outputs.needed == 'true'
@@ -139,13 +144,36 @@ jobs:
           print("KMA official gu/city/gun:",lev,"ECMWF city/county:",n,"districts:",ng)
           assert len(a)==256 and lev=={"gu":109,"city":65,"gun":82} and n==167 and ng==109
           PY
+      - name: Restore verified grids for this release and mapping
+        if: github.ref == 'refs/heads/main' && steps.freshness.outputs.scheduled_issue != ''
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/kma-grids.json.gz
+          key: kma-v1-${{ steps.freshness.outputs.scheduled_issue }}-${{ hashFiles('locations.csv') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            kma-v1-${{ steps.freshness.outputs.scheduled_issue }}-${{ hashFiles('locations.csv') }}-
       - name: Fetch official KMA forecasts
         id: kma_fetch
         if: steps.freshness.outputs.needed == 'true'
         env:
           KMA_SERVICE_KEY: ${{ secrets.KMA_SERVICE_KEY }}
           KMA_SCHEDULED_ISSUE: ${{ steps.freshness.outputs.scheduled_issue }}
-        run: python scripts/fetch_kma.py
+          KMA_GRID_CHECKPOINT: ${{ runner.temp }}/kma-grids.json.gz
+        run: |
+          if ! python scripts/fetch_kma.py; then
+            if [ -s "$KMA_GRID_CHECKPOINT" ]; then
+              echo 'checkpoint=true' >> "$GITHUB_OUTPUT"
+            fi
+            exit 1
+          fi
+      - name: Save partial release for a targeted backup retry
+        if: failure() && github.ref == 'refs/heads/main' && steps.kma_fetch.outputs.checkpoint == 'true' && steps.freshness.outputs.scheduled_issue != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/kma-grids.json.gz
+          key: kma-v1-${{ steps.freshness.outputs.scheduled_issue }}-${{ hashFiles('locations.csv') }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Publish rain/snow forecast regions only (all qualifying regions, no TOP limit)
         if: steps.freshness.outputs.needed == 'true' || steps.freshness.outputs.render_only == 'true'
         run: python scripts/create_precip_report.py
