@@ -262,9 +262,10 @@ def decide_run(now,event_name,root=ROOT):
     """
     render_only=False
     status_only=False
+    latest=issues(now)[0]
+    is_alert_issue=latest.hour==slot_for_issue(latest)[1]
     if event_name=="schedule":
-        latest=issues(now)[0]
-        if latest.hour != slot_for_issue(latest)[1]:
+        if not is_alert_issue:
             # A delayed GitHub cron can land on the intermediate 02/08/14/20
             # release. It cannot produce a PDF for any of the four reminders.
             return {"needed":False,"ecmwf_retry":False,"ecmwf_fetch":False,
@@ -308,7 +309,9 @@ def decide_run(now,event_name,root=ROOT):
             if status_only:
                 reason="schedule_status_only:"+why
     return {
-        "scheduled_issue":latest.isoformat() if event_name=="schedule" and kma_needed else "",
+        # Pin the same release for both the external backup and scheduled
+        # collector. Failure notices must refer to exactly what was requested.
+        "scheduled_issue":latest.isoformat() if is_alert_issue and kma_needed else "",
         "needed":kma_needed,
         "ecmwf_retry":model_retry,
         "ecmwf_fetch":model_fetch,
