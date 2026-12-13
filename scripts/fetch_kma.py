@@ -30,6 +30,10 @@ REQUEST_TIMEOUT_SECONDS = 18
 MAX_ISSUE_PROBE_SECONDS = 125
 MAX_GRID_COLLECTION_SECONDS = 570
 PROVIDER_FAILURE_CIRCUIT_THRESHOLD = 16
+RETRYABLE_GRID_ERRORS=frozenset({"KMA_READ_TIMEOUT","NETWORK_ERROR","HTTP_STATUS_500",
+               "HTTP_STATUS_502","HTTP_STATUS_503","HTTP_STATUS_504",
+               "PARTIAL_KMA_RESPONSE","INVALID_KMA_RESPONSE","KMA_API_ERROR_03"})
+
 
 def issues(now):
     """Use the latest expected published forecast and three fallbacks."""
@@ -263,48 +267,48 @@ def retry_unpublished_grids(secret,issue,window_start,cache,failed,started):
     _,expected_hour=slot_for_issue(issue)
     if issue.hour!=expected_hour or not 1<=len(failed)<=4:
         return
-    # Reserve at least seven minutes before the :50 check for downstream work.
-    # Use a monotonic budget so a clock adjustment cannot prolong the job.
-    # Try XML immediately even for an explicit late recovery. The same
-    # coordinates, issue, pagination and row validation apply to both formats.
+    # Reserve seven minutes before the reminder for the rest of the pipeline.
+    # A recovery started after that window still has a small independent
+    # retry allowance, bounded by the same job-level limit.
     hard_stop=started+9*60
-    stop_at=min(hard_stop,started+(issue+dt.timedelta(minutes=43)-window_start).total_seconds())
-    # Revisit JSON on the final attempt instead of repeating only XML.
-    # A slow national fetch used to cancel that attempt entirely even when
-    # enough time was left for a shorter backoff and a full socket timeout.
-    for delay in (0,60,120,180):
-        if not failed or any(reason!="KMA_API_ERROR_03" for reason in failed.values()):
+    cutoff=issue+dt.timedelta(minutes=43)
+    if window_start>=cutoff:
+        stop_at=min(hard_stop,time.monotonic()+120)
+        delays=(0,30)
+    else:
+        stop_at=min(hard_stop,started+(cutoff-window_start).total_seconds())
+        delays=(0,60,120,180)
+    for attempt,delay in enumerate(delays):
+        if not failed or not all(error in RETRYABLE_GRID_ERRORS for error in failed.values()):
             return
-        deadline=stop_at if delay else hard_stop
-        response_format="XML"
-        if delay==180:
-            response_format="JSON"
-            delay=min(delay,int(deadline-time.monotonic())-REQUEST_TIMEOUT_SECONDS-5)
-            if delay<30:
-                return
-        if time.monotonic()+delay+REQUEST_TIMEOUT_SECONDS>=deadline:
+        remaining=int(stop_at-time.monotonic())-REQUEST_TIMEOUT_SECONDS-5
+        if remaining<0 or (delay and remaining<30):
             return
+        delay=min(delay,remaining)
         if delay:
-            print(f"KMA waiting {delay}s for {len(failed)} unpublished grid(s) of {issue.isoformat()}",
+            print(f"KMA waiting {delay}s for {len(failed)} missing grid(s) of {issue.isoformat()}",
                   flush=True)
             time.sleep(delay)
         for grid in list(failed):
-            if time.monotonic()+REQUEST_TIMEOUT_SECONDS>=deadline:
+            if time.monotonic()+REQUEST_TIMEOUT_SECONDS>=stop_at:
                 return
+            # An XML timeout following a no-data reply is still transient.
+            # Request the same grid and issue via JSON on the next attempt.
+            use_json=attempt==len(delays)-1 or (attempt>0 and failed[grid]!="KMA_API_ERROR_03")
+            response_format="JSON" if use_json else "XML"
+            page_size=(1000 if attempt==1 else 1500) if use_json else 500
             try:
-                rows=all_pages(secret,issue,*grid,max_attempts=1,
-                               page_size=1500 if response_format=="JSON" else 500,
-                               deadline=deadline,window_start=window_start,response_format=response_format)
+                rows=all_pages(secret,issue,*grid,max_attempts=1,page_size=page_size,
+                               deadline=stop_at,window_start=window_start,response_format=response_format)
             except (ValueError,OSError) as exc:
-                # End delayed retries on any failure other than a no-data
-                # response, especially rate limits. Never log an upstream URL.
-                reason=str(exc)
-                print(f"KMA {response_format} grid {grid} issue {issue.isoformat()}: "+
-                      ("KMA_API_ERROR_03" if reason=="KMA_API_ERROR_03" else "request failed"),flush=True)
-                if reason!="KMA_API_ERROR_03":
-                    failed[grid]=reason if reason in (
-                        "HTTP_STATUS_429","KMA_READ_TIMEOUT","PARTIAL_KMA_RESPONSE",
-                        "INVALID_KMA_RESPONSE") else "NETWORK_ERROR"
+                reason="NETWORK_ERROR" if isinstance(exc,OSError) else str(exc)
+                # Only log known codes. Do not reclassify authentication, quota
+                # or arbitrary provider errors as temporary network failures.
+                if reason not in RETRYABLE_GRID_ERRORS and reason!="HTTP_STATUS_429":
+                    reason="KMA_NON_RETRYABLE_ERROR"
+                failed[grid]=reason
+                print(f"KMA {response_format} grid {grid} issue {issue.isoformat()}: {reason}",flush=True)
+                if reason not in RETRYABLE_GRID_ERRORS:
                     return
             else:
                 cache[grid]=rows
@@ -405,11 +409,8 @@ def build(secret,locations,now,scheduled_issue=None):
     # nationwide burst. Recover only missing transient grids, same issue,
     # with low concurrency and a separate bounded budget. Never retry a
     # throttled or systemic outage, or restart all successful grids.
-    transient={"KMA_READ_TIMEOUT","NETWORK_ERROR","HTTP_STATUS_500",
-               "HTTP_STATUS_502","HTTP_STATUS_503","HTTP_STATUS_504",
-               "PARTIAL_KMA_RESPONSE","INVALID_KMA_RESPONSE","KMA_API_ERROR_03"}
     retry_grids=[grid for grid,reason in sorted(failed.items())
-                 if reason in transient]
+                 if reason in RETRYABLE_GRID_ERRORS]
     recovered=0
     if (len(grids)>=20 and len(cache)/len(grids)>=0.95
         and not circuit_open and not budget_exceeded
@@ -431,8 +432,8 @@ def build(secret,locations,now,scheduled_issue=None):
                         failed.pop(grid,None)
                         recovered+=1
                     except (ValueError,OSError) as exc:
-                        reason=str(exc)
-                        failed[grid]=reason if reason in transient or reason=="HTTP_STATUS_429" else "NETWORK_ERROR"
+                        reason="NETWORK_ERROR" if isinstance(exc,OSError) else str(exc)
+                        failed[grid]=reason if reason in RETRYABLE_GRID_ERRORS or reason=="HTTP_STATUS_429" else "KMA_NON_RETRYABLE_ERROR"
                         throttled=throttled or reason=="HTTP_STATUS_429"
                 if throttled:
                     break

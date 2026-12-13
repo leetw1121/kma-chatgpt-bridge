@@ -400,6 +400,56 @@ class ForecastTests(unittest.TestCase):
         self.assertTrue(national_coverage_safe(result))
         self.assertEqual(result["failed_grid_reasons"],{})
 
+    def test_dec13_shared_grid_timeout_after_no_data_recovers_without_restarting(self):
+        from collections import Counter
+        from create_alert_status import national_coverage_safe
+        start=dt.datetime(2026,12,13,11,28,tzinfo=ZoneInfo("Asia/Seoul"))
+        seen=Counter()
+        grid=(59,125)
+        def request(key,issue,nx,ny,**kw):
+            self.assertEqual(issue,start.replace(minute=0))
+            seen[nx,ny]+=1
+            if (nx,ny)==grid:
+                if seen[grid]<=2:
+                    raise ValueError("KMA_API_ERROR_03")
+                if seen[grid]==3:
+                    self.assertEqual(kw["response_format"],"XML")
+                    raise ValueError("KMA_READ_TIMEOUT")
+                self.assertEqual(kw["response_format"],"JSON")
+                self.assertEqual(kw["max_attempts"],1)
+            return self.grid_rows(issue,nx,ny)
+        with patch("fetch_kma.all_pages",side_effect=request), patch("fetch_kma.time.sleep"):
+            result=build("dummy",load_locations(),start)
+        self.assertTrue(national_coverage_safe(result))
+        self.assertEqual(sum(seen.values()),224+3)
+        self.assertEqual(seen[grid],4)
+        self.assertEqual({p["name"] for p in result["locations"] if (p["nx"],p["ny"])==grid},
+                         {"서울특별시 관악구","서울특별시 동작구"})
+
+    def test_mixed_timeout_and_no_data_isolate_each_grid_and_stop_on_throttle(self):
+        from fetch_kma import retry_unpublished_grids
+        issue=dt.datetime(2026,12,13,11,tzinfo=ZoneInfo("Asia/Seoul"))
+        failed={(59,125):"KMA_READ_TIMEOUT",(60,127):"KMA_API_ERROR_03"}
+        cache={}
+        with patch("fetch_kma.time.monotonic",return_value=100), patch("fetch_kma.time.sleep") as wait, \
+             patch("fetch_kma.all_pages",side_effect=[["good"],ValueError("NETWORK_ERROR"),
+                     ValueError("HTTP_STATUS_429")]) as get:
+            retry_unpublished_grids("dummy",issue,issue.replace(minute=28),cache,failed,100)
+        self.assertEqual(cache,{(59,125):["good"]})
+        self.assertEqual(failed,{(60,127):"HTTP_STATUS_429"})
+        self.assertEqual(get.call_count,3)
+        self.assertEqual(wait.call_count,1)
+
+    def test_timeout_recovery_stops_at_budget_and_never_retries_auth_errors(self):
+        from fetch_kma import retry_unpublished_grids
+        issue=dt.datetime(2026,12,13,11,tzinfo=ZoneInfo("Asia/Seoul"))
+        for reason,elapsed in [("KMA_READ_TIMEOUT",530),("HTTP_STATUS_403",60),("KMA_API_ERROR_30",60)]:
+            with self.subTest(reason=reason),patch("fetch_kma.time.monotonic",return_value=elapsed), \
+                 patch("fetch_kma.all_pages") as get,patch("fetch_kma.time.sleep") as wait:
+                retry_unpublished_grids("dummy",issue,issue.replace(minute=28),{},{(59,125):reason},0)
+                get.assert_not_called()
+                wait.assert_not_called()
+
     def test_slow_national_run_still_rechecks_same_grid_within_time_budget(self):
         from fetch_kma import retry_unpublished_grids
         issue=dt.datetime(2026,12,11,11,tzinfo=ZoneInfo("Asia/Seoul"))
