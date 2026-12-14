@@ -5,31 +5,31 @@
   "scope_compatibility_note": "legacy city_only retained for deployed Cloudflare and ChatGPT validators",
   "county_regions_succeeded": 82,
   "source": "KMA getVilageFcst + verified ECMWF IFS/AIFS",
-  "source_issue_at_kst": "2026-12-14T05:00:00+09:00",
-  "source_generated_at_kst": "2026-12-14T05:33:16.434334+09:00",
-  "model_generated_at_kst": "2026-12-14T05:33:16.690464+09:00",
-  "pdf_generated_at_utc": "2026-12-13T20:34:26.910172+00:00",
+  "source_issue_at_kst": "2026-12-14T11:00:00+09:00",
+  "source_generated_at_kst": "2026-12-14T11:34:45.091030+09:00",
+  "model_generated_at_kst": "2026-12-14T11:34:45.320861+09:00",
+  "pdf_generated_at_utc": "2026-12-14T02:35:22.736509+00:00",
   "regions_checked": 256,
   "regions_succeeded": 256,
-  "kma_city_date_rows": 414,
+  "kma_city_date_rows": 405,
   "kma_city_names": 167,
-  "kma_gu_date_rows": 267,
-  "kma_unified_date_rows": 632,
-  "ecmwf_unified_date_rows": 1680,
-  "ecmwf_kma_coverage_rows": 632,
+  "kma_gu_date_rows": 257,
+  "kma_unified_date_rows": 614,
+  "ecmwf_unified_date_rows": 1770,
+  "ecmwf_kma_coverage_rows": 614,
   "ecmwf_kma_coverage_by_date": {
     "2026-12-14": {
-      "kma_wet": 88,
-      "IFS_checked": 88,
+      "kma_wet": 69,
+      "IFS_checked": 69,
       "IFS_missing": 0,
-      "AIFS_checked": 88,
+      "AIFS_checked": 69,
       "AIFS_missing": 0
     },
     "2026-12-15": {
-      "kma_wet": 33,
-      "IFS_checked": 33,
+      "kma_wet": 34,
+      "IFS_checked": 34,
       "IFS_missing": 0,
-      "AIFS_checked": 33,
+      "AIFS_checked": 34,
       "AIFS_missing": 0
     },
     "2026-12-16": {
@@ -48,11 +48,11 @@
     }
   },
   "model_agreement_dates": 7,
-  "model_agreement_pairs_checked": 1654,
-  "model_agreement_pairs_partial": 278,
+  "model_agreement_pairs_checked": 1656,
+  "model_agreement_pairs_partial": 276,
   "pdf_layout_version": "unified_kma_ecmwf_v1_coverage_audit",
   "ecmwf_gu_models_included": true,
   "ecmwf_models_included": true,
-  "pdf_sha256": "712d2855ee7cbee34ea3219b7f9d5c07270b75eda2eec9de598f9497d21d6b05",
-  "pdf_size_bytes": 380772
+  "pdf_sha256": "49defcd538263d641871a38f6b9ea86fbfce2bbaf2ba7f14a9385070b1271a00",
+  "pdf_size_bytes": 386684
 }
