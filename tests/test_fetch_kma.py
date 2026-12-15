@@ -1,5 +1,6 @@
 import datetime as dt
 import tempfile
+import time
 import io
 from contextlib import redirect_stderr
 import sys
@@ -532,6 +533,20 @@ class ForecastTests(unittest.TestCase):
         self.assertEqual(get.call_args.args[1].hour,11)
         self.assertEqual(result["issue_at_kst"],scheduled.isoformat())
 
+    def test_alternate_pages_after_persistent_no_data_keep_grid_and_issue(self):
+        from fetch_kma import retry_unpublished_grids
+        issue=dt.datetime(2026,12,15,17,tzinfo=ZoneInfo("Asia/Seoul"))
+        grid=(59,125)
+        failed={grid:"KMA_API_ERROR_03"}
+        cache={}
+        rows=self.grid_rows(issue,*grid)
+        with patch("fetch_kma.one_page",side_effect=[ValueError("KMA_API_ERROR_03"),(rows,len(rows))]) as page, patch("fetch_kma.time.sleep"):
+            retry_unpublished_grids("test",issue,issue.replace(minute=28),cache,failed,time.monotonic())
+        self.assertEqual([p.args[1:4] for p in page.call_args_list],[(issue,59,125)]*2)
+        self.assertEqual([p.args[6:] for p in page.call_args_list],[(500,"XML"),(1200,"XML")])
+        self.assertFalse(failed)
+        self.assertEqual(cache[grid],rows)
+
     def test_smaller_pages_require_the_whole_grid(self):
         from fetch_kma import all_pages
         now=dt.datetime(2026,12,7,11,tzinfo=ZoneInfo("Asia/Seoul"))
@@ -592,7 +607,7 @@ class ForecastTests(unittest.TestCase):
                 self.assertNotIn(b"private-key",raw)
                 with patch("fetch_kma.all_pages",return_value=self.grid_rows(issue,59,125)) as fetch:
                     result=build("private-key",places,backup,scheduled_issue=issue)
-                fetch.assert_called_once_with("private-key",issue,59,125,window_start=backup)
+                fetch.assert_called_once_with("private-key",issue,59,125,window_start=backup,page_size=1200,max_attempts=1)
                 self.assertTrue(national_coverage_safe(result))
                 self.assertEqual(result["unique_grids_succeeded"],224)
                 for place in result["locations"]:

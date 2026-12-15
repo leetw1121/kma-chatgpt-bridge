@@ -1,0 +1,61 @@
+name: Recover an archived KMA issue from verified grids
+on:
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: 'KST issue YYYYMMDDHH from the past 24 hours'
+        required: true
+  push:
+    branches: [main]
+    paths: ['.github/workflows/recover_kma.yml']
+permissions:
+  contents: write
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[kma-archive '))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Require a recent release and a matching checkpoint
+        id: target
+        env:
+          INPUT: ${{ inputs.issue }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          from datetime import datetime,timedelta
+          from zoneinfo import ZoneInfo
+          import os,re
+          raw=os.environ["INPUT"] or re.search(r"\[kma-archive (\d{10})\]",os.environ["MESSAGE"])[1]
+          now=datetime.now(ZoneInfo("Asia/Seoul"))
+          issue=datetime.strptime(raw,"%Y%m%d%H").replace(tzinfo=now.tzinfo)
+          if issue.hour not in (5,11,17,23) or not now-timedelta(days=1)<issue<=now-timedelta(minutes=50):
+              raise ValueError("Not a recent missed release")
+          print("issue="+issue.isoformat())
+          PY
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/kma-grids.json.gz
+          key: kma-v1-${{ steps.target.outputs.issue }}-${{ hashFiles('locations.csv') }}-archive
+          restore-keys: |
+            kma-v1-${{ steps.target.outputs.issue }}-${{ hashFiles('locations.csv') }}-
+          fail-on-cache-miss: true
+      - name: Recover the missing grids only
+        env:
+          KMA_ARCHIVE: 'true'
+          KMA_RESUME_ONLY: 'true'
+          KMA_GRID_CHECKPOINT: ${{ runner.temp }}/kma-grids.json.gz
+          KMA_SCHEDULED_ISSUE: ${{ steps.target.outputs.issue }}
+          KMA_LIMITED_SOURCE: ${{ runner.temp }}/archive.json
+          KMA_SERVICE_KEY: ${{ secrets.KMA_SERVICE_KEY }}
+        run: python scripts/fetch_kma.py
+      - name: Publish under the historical issue without touching either live PDF
+        env:
+          KMA_ARCHIVE: 'true'
+          KMA_SCHEDULED_ISSUE: ${{ steps.target.outputs.issue }}
+          KMA_LIMITED_SOURCE: ${{ runner.temp }}/archive.json
+        run: bash scripts/publish_limited.sh

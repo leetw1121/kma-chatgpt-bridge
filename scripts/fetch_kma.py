@@ -69,6 +69,7 @@ def one_page(secret, issue, nx, ny, page=1, max_attempts=3, page_size=1500, resp
             "base_time": issue.strftime("%H%M"), "nx": nx, "ny": ny}
     url = API + "?" + urllib.parse.urlencode(args)
     request = urllib.request.Request(url, headers={"Accept": "application/"+response_format.lower(),
+                                                    "Cache-Control": "no-cache",
                                                     "User-Agent": "KMA-Weather-Bridge/1.0"})
     if not 1 <= max_attempts <= 3:
         raise ValueError("INVALID_KMA_RETRY_COUNT")
@@ -354,7 +355,13 @@ def retry_unpublished_grids(secret,issue,window_start,cache,failed,started):
             # Request the same grid and issue via JSON on the next attempt.
             use_json=attempt>=len(delays)-1 or (attempt>0 and failed[grid]!="KMA_API_ERROR_03")
             response_format="JSON" if use_json else "XML"
-            page_size=(1000 if attempt==1 else 1500) if use_json else 500
+            # Avoid repeating exactly the same page after a provider no-data
+            # response. all_pages still verifies every page, coordinate and issue.
+            page_size=(1000,1200,800,1500,1000,1200,800,1500)[attempt]
+            if not use_json and attempt==0:
+                page_size=500
+            if use_json and attempt==1:
+                page_size=1000
             try:
                 rows=all_pages(secret,issue,*grid,max_attempts=1,page_size=page_size,
                                deadline=stop_at,window_start=window_start,response_format=response_format)
@@ -399,11 +406,15 @@ def build(secret,locations,now,scheduled_issue=None):
         # An older release cannot satisfy this PDF reminder.
         candidates=[latest]
     checkpoint=os.getenv("KMA_GRID_CHECKPOINT") if scheduled_issue is not None else None
+    resumed=False
     if checkpoint:
         cache=restore_checkpoint(Path(checkpoint),latest,grids,now)
         if cache:
+            resumed=True
             issue=latest
             candidates=[]
+    if os.getenv("KMA_RESUME_ONLY")=="true" and not resumed:
+        raise ValueError("KMA_REQUIRES_VERIFIED_CHECKPOINT")
     deadline=time.monotonic()+MAX_ISSUE_PROBE_SECONDS
     for candidate in candidates:
         for index,grid in enumerate(probe_grids):
@@ -426,12 +437,19 @@ def build(secret,locations,now,scheduled_issue=None):
         raise ValueError("NO_AVAILABLE_FORECAST_ISSUE: "+",".join(warnings[-5:]))
 
     remaining=[grid for grid in grids if grid not in cache]
+    if resumed:
+        print("KMA resuming",len(remaining),"missing grids on",issue.isoformat(),flush=True)
     failed={}
     circuit_open=False
     budget_exceeded=False
     if remaining:
+        # A restored grid set proves a prior national sweep already took
+        # place. Only recheck the gaps, using a different first-page size.
+        options={"page_size":1200,"max_attempts":1} if resumed else {}
+        if resumed and os.getenv("KMA_FINAL_PASS")=="true":
+            options={"page_size":1000,"max_attempts":1}
         pool=concurrent.futures.ThreadPoolExecutor(max_workers=4)
-        futures={pool.submit(all_pages,secret,issue,*grid,window_start=now):grid
+        futures={pool.submit(all_pages,secret,issue,*grid,window_start=now,**options):grid
                  for grid in remaining}
         try:
             try:
@@ -478,7 +496,8 @@ def build(secret,locations,now,scheduled_issue=None):
     recovered=0
     if (len(grids)>=20 and len(cache)/len(grids)>=0.95
         and not circuit_open and not budget_exceeded
-        and "HTTP_STATUS_429" not in failed.values() and retry_grids):
+        and "HTTP_STATUS_429" not in failed.values() and retry_grids
+        and os.getenv("KMA_FINAL_PASS")!="true"):
         recovery_started=time.monotonic()
         with concurrent.futures.ThreadPoolExecutor(max_workers=2) as recovery:
             for offset in range(0,len(retry_grids),2):
@@ -757,7 +776,18 @@ def main():
                 issue.hour!=slot_for_issue(issue)[1] or
                 issue.minute or issue.second or issue.microsecond):
             raise ValueError("INVALID_SCHEDULED_KMA_ISSUE")
+        # Never put an incomplete or archived snapshot in data/latest.json.
+        limited=os.getenv("KMA_LIMITED_SOURCE")
+        archive=os.getenv("KMA_ARCHIVE")=="true"
+        if archive and (not limited or not issue or os.getenv("KMA_RESUME_ONLY")!="true"):
+            raise ValueError("KMA_ARCHIVE_REQUIRES_CHECKPOINT")
         forecast=build(secret,load_locations(),now,scheduled_issue=issue)
+        if limited and issue and (archive or not national_coverage_safe(forecast)):
+            from limited_report import verify
+            missing=verify(forecast,issue,dt.datetime.now(KST),archive=archive)
+            Path(limited).write_text(json.dumps(forecast,ensure_ascii=False),encoding="utf-8")
+            print("KMA separate report",issue.isoformat(),"missing",missing,flush=True)
+            return 0 if archive else 3
         # The production publication gate requires all 256 official regions.
         # Fail before writing derived outputs or calling ECMWF if collection
         # cannot satisfy it. Keep the previous published snapshot untouched.
