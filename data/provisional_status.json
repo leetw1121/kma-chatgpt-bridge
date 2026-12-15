@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "provisional",
+  "source_issue_at_kst": "2026-12-15T17:00:00+09:00",
+  "source_generated_at_kst": "2026-12-15T17:59:27.292026+09:00",
+  "pdf_generated_at_kst": "2026-12-15T17:59:46.334535+09:00",
+  "pdf_filename": "rain_snow_provisional.pdf",
+  "pdf_size_bytes": 156002,
+  "pdf_sha256": "762c774f50fa114878b4942c5ccd6d10e3e5140a7d90d287338bb815f4d8b3d2",
+  "regions_checked": 256,
+  "regions_succeeded": 254,
+  "grids_checked": 224,
+  "grids_succeeded": 223,
+  "missing_regions": [
+    "서울특별시 관악구",
+    "서울특별시 동작구"
+  ],
+  "coverage_partial": true,
+  "integrity_checks_passed": true
+}
