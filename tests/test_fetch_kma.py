@@ -612,6 +612,15 @@ class ForecastTests(unittest.TestCase):
                 self.assertEqual(result["unique_grids_succeeded"],224)
                 for place in result["locations"]:
                     self.assertEqual(place["days"]["2026-12-14"]["from_kst"],"2026-12-14T02:00:00+09:00")
+                with patch.dict(os.environ,{"KMA_ARCHIVE":"true","KMA_RESUME_ONLY":"true"}), patch("fetch_kma.all_pages",return_value=self.grid_rows(issue,59,125)) as archived_fetch:
+                    archived=build("private-key",places,backup,scheduled_issue=issue)
+                self.assertEqual(archived_fetch.call_count,1)
+                for place in archived["locations"]:
+                    self.assertEqual(place["days"]["2026-12-14"]["from_kst"],"2026-12-14T00:00:00+09:00")
+                with patch.dict(os.environ,{"KMA_FINAL_PASS":"true","KMA_RESUME_ONLY":"true"}), patch("fetch_kma.all_pages",side_effect=ValueError("KMA_API_ERROR_03")) as late:
+                    partial=build("private-key",places,backup,scheduled_issue=issue)
+                self.assertEqual(late.call_count,1)
+                self.assertFalse(national_coverage_safe(partial))
                 self.assertIn("전국 256개 지역",render(result))
                 self.assertIn("군(郡)",render(result))
                 self.assertIn("| 군 | ",complete_report(result))

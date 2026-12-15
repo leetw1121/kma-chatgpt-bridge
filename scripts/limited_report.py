@@ -58,7 +58,7 @@ def render(data,issue,missing,path):
     from reportlab.lib.styles import ParagraphStyle
     from reportlab.lib.units import mm
     from reportlab.platypus import BaseDocTemplate,Frame,PageTemplate,Spacer
-    from create_city_pdf import fonts,styles,P,kma_unified_tables,INK,MID
+    from create_city_pdf import fonts,styles,P,kma_unified_tables,INK,MID,paginate
     from create_precip_report import rows
     fonts()
     st=styles()
@@ -89,8 +89,10 @@ def render(data,issue,missing,path):
                               fontSize=10,leading=16,textColor=accent,wordWrap="CJK")
         story.extend([P("미수집 지역  ·  "+" / ".join(missing),notice),
                       P("이 지역은 비·눈 여부를 확인하지 못했습니다. 표에 없더라도 강수량을 0으로 해석하지 마세요.",st["note"])])
+    if data.get("historical_window"):
+        story.append(P("발표 당시 예보를 복원한 기록입니다. 이미 지난 시간의 예보도 포함합니다.",st["note"]))
     events=rows(data)
-    story.extend([P("수집 시작 "+data["collection_started_at_kst"][:16].replace("T"," ")+
+    story.extend([P("처리 시작 "+data["collection_started_at_kst"][:16].replace("T"," ")+
                     "  |  수집 완료 "+data["generated_at_kst"][:16].replace("T"," "),st["sub"]),
                   P("수집한 지역 중 비·눈이 예보된 곳만 표시합니다. 총강수량은 눈을 포함하며, 일부 시간대의 수치는 하루 합계가 아닙니다. 최대 POP는 시간별 강수확률의 최댓값입니다.",st["small"]),
                   Spacer(1,6)])
@@ -98,7 +100,7 @@ def render(data,issue,missing,path):
         story.extend(kma_unified_tables(data,st,records=events))
     else:
         story.append(P("수집에 성공한 지역에서 비·눈 예보가 확인되지 않았습니다.",st["note"]))
-    doc.build(story)
+    doc.build(paginate(story))
 
 
 def publish(data,issue,directory,archive=False):

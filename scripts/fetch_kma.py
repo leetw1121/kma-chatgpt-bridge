@@ -357,9 +357,7 @@ def retry_unpublished_grids(secret,issue,window_start,cache,failed,started):
             response_format="JSON" if use_json else "XML"
             # Avoid repeating exactly the same page after a provider no-data
             # response. all_pages still verifies every page, coordinate and issue.
-            page_size=(1000,1200,800,1500,1000,1200,800,1500)[attempt]
-            if not use_json and attempt==0:
-                page_size=500
+            page_size=(500,1200,800,1500,1000,1200,800,1500)[attempt]
             if use_json and attempt==1:
                 page_size=1000
             try:
@@ -532,10 +530,14 @@ def build(secret,locations,now,scheduled_issue=None):
         print(f"KMA missing grid ({nx},{ny}) issue {issue.isoformat()}: {reason}",flush=True)
 
     collected=[]
+    # A historical replay includes every hour returned for that release,
+    # even if the retry happens after the first forecast day has begun.
+    archive=os.getenv("KMA_ARCHIVE")=="true"
+    summary_start=issue if archive else now
     for place in locations:
         grid=(place["nx"],place["ny"])
         if grid in cache:
-            collected.append({**place,"days":daily_summary(cache[grid],now)})
+            collected.append({**place,"days":daily_summary(cache[grid],summary_start)})
         else:
             warnings.append("location_failed_"+place["name"]+"_"+
                             failed.get(grid,"UNKNOWN_ERROR"))
@@ -784,6 +786,8 @@ def main():
         forecast=build(secret,load_locations(),now,scheduled_issue=issue)
         if limited and issue and (archive or not national_coverage_safe(forecast)):
             from limited_report import verify
+            if archive:
+                forecast["historical_window"]=True
             missing=verify(forecast,issue,dt.datetime.now(KST),archive=archive)
             Path(limited).write_text(json.dumps(forecast,ensure_ascii=False),encoding="utf-8")
             print("KMA separate report",issue.isoformat(),"missing",missing,flush=True)

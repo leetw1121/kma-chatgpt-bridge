@@ -20,7 +20,17 @@ for attempt in 1 2 3; do
   git fetch origin main
   work="$(mktemp -d)"
   git worktree add --detach "$work" FETCH_HEAD
-  if [ "${KMA_ARCHIVE:-}" != true ]; then
+  if [ "${KMA_ARCHIVE:-}" = true ]; then
+    if [ -f "$work/$dir/status.json" ]; then
+      python - "$work/$dir/status.json" "$dir/status.json" <<'PYTHON'
+import json,sys
+from pathlib import Path
+prior,new=(json.loads(Path(f).read_text()) for f in sys.argv[1:])
+if prior["regions_succeeded"]>new["regions_succeeded"]:
+    raise ValueError("Refusing to downgrade an archived release")
+PYTHON
+    fi
+  else
     rc=0
     python - "$work" <<'PY' || rc=$?
 import json,os,sys

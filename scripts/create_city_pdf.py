@@ -14,7 +14,7 @@ from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
-                               Spacer, Table, TableStyle, PageBreak)
+                               Spacer, Table, TableStyle, PageBreak, CondPageBreak)
 
 from city_forecast import group_rows, ROOT
 from create_precip_report import rows as precipitation_rows
@@ -40,7 +40,7 @@ def styles():
     return {
         "title":ParagraphStyle("title",fontName="KoBold",fontSize=17.5,leading=24,textColor=INK,spaceAfter=7),
         "sub":ParagraphStyle("sub",fontName="Ko",fontSize=8.5,leading=13,textColor=SECONDARY,spaceAfter=4),
-        "sec":ParagraphStyle("sec",fontName="KoBold",fontSize=11.6,leading=16,textColor=INK,spaceBefore=13,spaceAfter=6,keepWithNext=True),
+        "sec":ParagraphStyle("sec",fontName="KoBold",fontSize=11.6,leading=16,textColor=INK,spaceBefore=13,spaceAfter=6,keepWithNext=False),
         "small":ParagraphStyle("small",fontName="Ko",fontSize=7.7,leading=11.5,textColor=SECONDARY,spaceAfter=5),
         "th":ParagraphStyle("th",fontName="KoBold",fontSize=7.8,leading=10.8,textColor=colors.white),
         "td":ParagraphStyle("td",fontName="Ko",fontSize=7.6,leading=11,wordWrap="CJK",textColor=INK),
@@ -63,6 +63,16 @@ def page(canvas,doc):
         else "기상청 공식 단기예보 | 시·구·군 단위")
     canvas.drawRightString(w-18*mm,12.5*mm,str(doc.page)+"쪽")
     canvas.restoreState()
+
+def paginate(story):
+    # Keep a heading with the first few rows, not the entire multi-page table.
+    result=[]
+    for item in story:
+        if isinstance(item,Paragraph) and item.style.name=="sec":
+            result.append(CondPageBreak(46*mm))
+        result.append(item)
+    return result
+
 
 def table(headers,values,widths,st):
     data=[[P(x,st["th"]) for x in headers]]
@@ -248,7 +258,7 @@ def create(kma,model,filename):
     compare_story,compare_counts=agreement_summary_tables(kma,model,st)
     story.extend(compare_story)
     doc.has_ecmwf_appendix=verified
-    doc.build(story)
+    doc.build(paginate(story))
     if filename.stat().st_size<1000 or filename.read_bytes()[:5]!=b"%PDF-":
         raise RuntimeError("Invalid PDF header or empty output")
     return {"kma_city_date_rows":len(city_records),

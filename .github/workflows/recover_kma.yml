@@ -53,7 +53,7 @@ jobs:
           KMA_LIMITED_SOURCE: ${{ runner.temp }}/archive.json
           KMA_SERVICE_KEY: ${{ secrets.KMA_SERVICE_KEY }}
         run: python scripts/fetch_kma.py
-      - name: Publish under the historical issue without touching either live PDF
+      - name: Publish archived hours under the historical issue only
         env:
           KMA_ARCHIVE: 'true'
           KMA_SCHEDULED_ISSUE: ${{ steps.target.outputs.issue }}
