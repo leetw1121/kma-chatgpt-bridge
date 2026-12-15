@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "status": "failed",
-  "source_issue_at_kst": "2026-12-15T05:00:00+09:00",
-  "failed_at_kst": "2026-12-15T05:42:38.282085+09:00",
-  "run_id": "49385104841",
+  "source_issue_at_kst": "2026-12-15T17:00:00+09:00",
+  "failed_at_kst": "2026-12-15T17:42:29.579639+09:00",
+  "run_id": "49497619380",
   "stage": "kma_fetch"
 }
