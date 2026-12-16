@@ -5,24 +5,24 @@
   "scope_compatibility_note": "legacy city_only retained for deployed Cloudflare and ChatGPT validators",
   "county_regions_succeeded": 82,
   "source": "KMA getVilageFcst + verified ECMWF IFS/AIFS",
-  "source_issue_at_kst": "2026-12-16T23:00:00+09:00",
-  "source_generated_at_kst": "2026-12-16T23:30:06.500200+09:00",
-  "model_generated_at_kst": "2026-12-16T23:30:06.792686+09:00",
-  "pdf_generated_at_utc": "2026-12-16T14:30:54.200820+00:00",
+  "source_issue_at_kst": "2026-12-17T05:00:00+09:00",
+  "source_generated_at_kst": "2026-12-17T05:31:16.396010+09:00",
+  "model_generated_at_kst": "2026-12-17T05:31:16.655083+09:00",
+  "pdf_generated_at_utc": "2026-12-16T20:32:18.077703+00:00",
   "regions_checked": 256,
   "regions_succeeded": 256,
-  "kma_city_date_rows": 446,
+  "kma_city_date_rows": 400,
   "kma_city_names": 167,
-  "kma_gu_date_rows": 227,
-  "kma_unified_date_rows": 628,
-  "ecmwf_unified_date_rows": 1049,
-  "ecmwf_kma_coverage_rows": 628,
+  "kma_gu_date_rows": 201,
+  "kma_unified_date_rows": 562,
+  "ecmwf_unified_date_rows": 848,
+  "ecmwf_kma_coverage_rows": 562,
   "ecmwf_kma_coverage_by_date": {
     "2026-12-17": {
-      "kma_wet": 255,
-      "IFS_checked": 255,
+      "kma_wet": 202,
+      "IFS_checked": 202,
       "IFS_missing": 0,
-      "AIFS_checked": 255,
+      "AIFS_checked": 202,
       "AIFS_missing": 0
     },
     "2026-12-19": {
@@ -33,10 +33,10 @@
       "AIFS_missing": 0
     },
     "2026-12-20": {
-      "kma_wet": 197,
-      "IFS_checked": 197,
+      "kma_wet": 184,
+      "IFS_checked": 184,
       "IFS_missing": 0,
-      "AIFS_checked": 197,
+      "AIFS_checked": 184,
       "AIFS_missing": 0
     },
     "2026-12-21": {
@@ -48,11 +48,11 @@
     }
   },
   "model_agreement_dates": 7,
-  "model_agreement_pairs_checked": 1598,
-  "model_agreement_pairs_partial": 58,
+  "model_agreement_pairs_checked": 1602,
+  "model_agreement_pairs_partial": 330,
   "pdf_layout_version": "unified_kma_ecmwf_v1_coverage_audit",
   "ecmwf_gu_models_included": true,
   "ecmwf_models_included": true,
-  "pdf_sha256": "617fd86b5f7942fb81e8b3ba1931ac36ecdb8692499fac220d47c4048ff6e92f",
-  "pdf_size_bytes": 319994
+  "pdf_sha256": "760561a9194ef43b092198a5cddcea12b50416ddcc143dc7bba61259de3effea",
+  "pdf_size_bytes": 295568
 }
