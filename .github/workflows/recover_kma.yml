@@ -15,7 +15,9 @@ jobs:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[kma-archive '))
     runs-on: ubuntu-24.04
     timeout-minutes: 17
-    steps:
+    outputs:
+      retry: ${{ steps.fetch.outputs.retry }}
+    steps: &archive_steps
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
@@ -47,6 +49,7 @@ jobs:
             kma-v1-${{ steps.target.outputs.issue }}-${{ hashFiles('locations.csv') }}-
           fail-on-cache-miss: ${{ steps.target.outputs.refetch == '' }}
       - name: Recover from saved grids or explicitly request a missed issue
+        id: fetch
         env:
           KMA_ARCHIVE: 'true'
           KMA_RESUME_ONLY: ${{ steps.target.outputs.refetch == '' }}
@@ -55,10 +58,27 @@ jobs:
           KMA_SCHEDULED_ISSUE: ${{ steps.target.outputs.issue }}
           KMA_LIMITED_SOURCE: ${{ runner.temp }}/archive.json
           KMA_SERVICE_KEY: ${{ secrets.KMA_SERVICE_KEY }}
-        run: python scripts/fetch_kma.py
+        run: |
+          rc=0
+          python scripts/fetch_kma.py || rc=$?
+          if [ "$rc" = 75 ] && [ "${ARCHIVE_RETRY:-}" != true ]; then
+            echo "retry=true" >> "$GITHUB_OUTPUT"
+          else
+            exit "$rc"
+          fi
       - name: Publish archived hours under the historical issue only
+        if: steps.fetch.outputs.retry != 'true'
         env:
           KMA_ARCHIVE: 'true'
           KMA_SCHEDULED_ISSUE: ${{ steps.target.outputs.issue }}
           KMA_LIMITED_SOURCE: ${{ runner.temp }}/archive.json
         run: bash scripts/publish_limited.sh
+
+  retry_archive:
+    needs: archive
+    if: needs.archive.outputs.retry == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 17
+    env:
+      ARCHIVE_RETRY: 'true'
+    steps: *archive_steps

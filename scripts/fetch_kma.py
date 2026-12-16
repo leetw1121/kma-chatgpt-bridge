@@ -88,7 +88,12 @@ def open_forecast(request,timeout):
         if not reused:
             conn=http.client.HTTPSConnection(target.netloc,timeout=timeout,
                                              context=ssl.create_default_context())
-            conn.connect()
+            try:
+                conn.connect()
+            except TimeoutError:
+                # HTTPSConnection sets sock after opening TCP and before TLS.
+                phase="tls_handshake" if conn.sock is not None else "open_socket"
+                raise
         connected=time.monotonic()
         phase="send"
         conn.request("GET",request.selector,headers=dict(request.header_items()))
