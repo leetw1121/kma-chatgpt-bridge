@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "recovered",
+  "source_issue_at_kst": "2026-12-16T05:00:00+09:00",
+  "source_generated_at_kst": "2026-12-16T12:00:26.016431+09:00",
+  "pdf_generated_at_kst": "2026-12-16T12:00:41.732346+09:00",
+  "pdf_filename": "forecast.pdf",
+  "pdf_size_bytes": 149675,
+  "pdf_sha256": "5bb4872288ef3295a3ddb07a22dc99cec98d8efd45ded358493ef87cbb6c6e07",
+  "regions_checked": 256,
+  "regions_succeeded": 256,
+  "grids_checked": 224,
+  "grids_succeeded": 224,
+  "missing_regions": [],
+  "coverage_partial": false,
+  "integrity_checks_passed": true
+}
