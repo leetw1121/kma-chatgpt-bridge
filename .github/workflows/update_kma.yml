@@ -42,7 +42,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Validate unchanged KMA baseline plus new gu scope
-        run: env -u KMA_RETRY_ISSUE python -m unittest discover -s tests -v
+        run: python -m unittest discover -s tests -v
       - name: Render example PDF with a real-data KMA source and a synthetic test-only gu model
         run: |
           python -m pip install --quiet "reportlab>=4.0,<5"
@@ -104,6 +104,9 @@ jobs:
       retry: ${{ steps.kma_fetch.outputs.retry }}
       issue: ${{ steps.freshness.outputs.scheduled_issue }}
     steps: &collection_steps
+      - name: Allow the API to recover before the second attempt
+        if: env.KMA_RETRY_ISSUE != ''
+        run: sleep 30
       - uses: actions/checkout@v6
         with:
           # After queueing, check the data published by the preceding run.
@@ -111,9 +114,6 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - name: Allow the API to recover before the second attempt
-        if: env.KMA_RETRY_ISSUE != ''
-        run: sleep 30
       - name: Check if current published PDF already matches latest KMA issue
         id: freshness
         env:
@@ -173,6 +173,9 @@ jobs:
           if [ "$rc" = 75 ] && [ -n "$KMA_SCHEDULED_ISSUE" ] && [ -z "${KMA_RETRY_ISSUE:-}" ]; then
             echo 'retry=true' >> "$GITHUB_OUTPUT"
             echo "No grids received. Retrying this release on a fresh runner."
+          elif [ "$rc" = 75 ] && [ -n "$KMA_SCHEDULED_ISSUE" ] && [ "${KMA_RETRY_ISSUE:-}" = "$KMA_SCHEDULED_ISSUE" ]; then
+            echo 'model_only=true' >> "$GITHUB_OUTPUT"
+            echo "No KMA data after two separate runners. Checking fresh ECMWF data."
           elif [ "$rc" = 3 ] && [ -s "$KMA_LIMITED_SOURCE" ]; then
             echo 'partial=true' >> "$GITHUB_OUTPUT"
           else
@@ -192,9 +195,15 @@ jobs:
           KMA_SCHEDULED_ISSUE: ${{ steps.freshness.outputs.scheduled_issue }}
         run: |
           bash scripts/publish_limited.sh
+      - name: Publish a separately labelled model reference only after two empty KMA runs
+        if: steps.kma_fetch.outputs.model_only == 'true'
+        env:
+          KMA_MODEL_ONLY: 'true'
+          KMA_SCHEDULED_ISSUE: ${{ steps.freshness.outputs.scheduled_issue }}
+        run: bash scripts/publish_limited.sh
       - name: Check remaining grids once before the reminder
         id: release
-        if: steps.freshness.outputs.needed == 'true' && steps.kma_fetch.outputs.retry != 'true'
+        if: steps.freshness.outputs.needed == 'true' && steps.kma_fetch.outputs.retry != 'true' && steps.kma_fetch.outputs.model_only != 'true'
         env:
           PARTIAL: ${{ steps.kma_fetch.outputs.partial }}
           KMA_LIMITED_SOURCE: ${{ runner.temp }}/candidate.json
