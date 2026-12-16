@@ -14,13 +14,13 @@ jobs:
   archive:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[kma-archive '))
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 17
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - name: Require a recent release and a matching checkpoint
+      - name: Require a recent release and check for an explicit archive rebuild
         id: target
         env:
           INPUT: ${{ inputs.issue }}
@@ -36,6 +36,8 @@ jobs:
           if issue.hour not in (5,11,17,23) or not now-timedelta(days=1)<issue<=now-timedelta(minutes=50):
               raise ValueError("Not a recent missed release")
           print("issue="+issue.isoformat())
+          if "[kma-refetch "+raw+"]" in os.environ["MESSAGE"]:
+              print("refetch="+raw)
           PY
       - uses: actions/cache/restore@v4
         with:
@@ -43,11 +45,12 @@ jobs:
           key: kma-v1-${{ steps.target.outputs.issue }}-${{ hashFiles('locations.csv') }}-archive
           restore-keys: |
             kma-v1-${{ steps.target.outputs.issue }}-${{ hashFiles('locations.csv') }}-
-          fail-on-cache-miss: true
-      - name: Recover the missing grids only
+          fail-on-cache-miss: ${{ steps.target.outputs.refetch == '' }}
+      - name: Recover from saved grids or explicitly request a missed issue
         env:
           KMA_ARCHIVE: 'true'
-          KMA_RESUME_ONLY: 'true'
+          KMA_RESUME_ONLY: ${{ steps.target.outputs.refetch == '' }}
+          KMA_ARCHIVE_REFETCH: ${{ steps.target.outputs.refetch }}
           KMA_GRID_CHECKPOINT: ${{ runner.temp }}/kma-grids.json.gz
           KMA_SCHEDULED_ISSUE: ${{ steps.target.outputs.issue }}
           KMA_LIMITED_SOURCE: ${{ runner.temp }}/archive.json

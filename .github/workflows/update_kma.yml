@@ -42,7 +42,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Validate unchanged KMA baseline plus new gu scope
-        run: python -m unittest discover -s tests -v
+        run: env -u KMA_RETRY_ISSUE python -m unittest discover -s tests -v
       - name: Render example PDF with a real-data KMA source and a synthetic test-only gu model
         run: |
           python -m pip install --quiet "reportlab>=4.0,<5"
@@ -100,7 +100,10 @@ jobs:
     # A :20 run may need isolated-grid recovery through :43, then
     # model collection, rendering and validation.
     timeout-minutes: 38
-    steps:
+    outputs:
+      retry: ${{ steps.kma_fetch.outputs.retry }}
+      issue: ${{ steps.freshness.outputs.scheduled_issue }}
+    steps: &collection_steps
       - uses: actions/checkout@v6
         with:
           # After queueing, check the data published by the preceding run.
@@ -108,6 +111,9 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
+      - name: Allow the API to recover before the second attempt
+        if: env.KMA_RETRY_ISSUE != ''
+        run: sleep 30
       - name: Check if current published PDF already matches latest KMA issue
         id: freshness
         env:
@@ -117,7 +123,7 @@ jobs:
         run: python scripts/check_freshness.py >> "$GITHUB_OUTPUT"
       - name: Validate collector
         if: github.event_name == 'push' || steps.freshness.outputs.needed == 'true' || steps.freshness.outputs.ecmwf_retry == 'true' || steps.freshness.outputs.render_only == 'true'
-        run: python -m unittest discover -s tests -v
+        run: env -u KMA_RETRY_ISSUE python -m unittest discover -s tests -v
       - name: Import official nationwide KMA grid mapping (if uploaded)
         if: steps.freshness.outputs.needed == 'true'
         run: |
@@ -164,7 +170,10 @@ jobs:
         run: |
           rc=0
           python scripts/fetch_kma.py || rc=$?
-          if [ "$rc" = 3 ] && [ -s "$KMA_LIMITED_SOURCE" ]; then
+          if [ "$rc" = 75 ] && [ -n "$KMA_SCHEDULED_ISSUE" ] && [ -z "${KMA_RETRY_ISSUE:-}" ]; then
+            echo 'retry=true' >> "$GITHUB_OUTPUT"
+            echo "No grids received. Retrying this release on a fresh runner."
+          elif [ "$rc" = 3 ] && [ -s "$KMA_LIMITED_SOURCE" ]; then
             echo 'partial=true' >> "$GITHUB_OUTPUT"
           else
             exit "$rc"
@@ -185,7 +194,7 @@ jobs:
           bash scripts/publish_limited.sh
       - name: Check remaining grids once before the reminder
         id: release
-        if: steps.freshness.outputs.needed == 'true'
+        if: steps.freshness.outputs.needed == 'true' && steps.kma_fetch.outputs.retry != 'true'
         env:
           PARTIAL: ${{ steps.kma_fetch.outputs.partial }}
           KMA_LIMITED_SOURCE: ${{ runner.temp }}/candidate.json
@@ -342,3 +351,12 @@ jobs:
             git -C "$note_dir" -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Record incomplete KMA issue $ISSUE"
             git push origin "$(git -C "$note_dir" rev-parse HEAD):refs/heads/main"
           fi
+
+  retry_collection:
+    needs: collect
+    if: needs.collect.outputs.retry == 'true' && needs.collect.outputs.issue != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 38
+    env:
+      KMA_RETRY_ISSUE: ${{ needs.collect.outputs.issue }}
+    steps: *collection_steps

@@ -116,7 +116,7 @@ class ForecastTests(unittest.TestCase):
                         b'"body":{"items":{"item":[{"category":"PCP"}]},'
                         b'"totalCount":1}}}')
         now=dt.datetime(2026,11,20,11,tzinfo=ZoneInfo("Asia/Seoul"))
-        with patch("fetch_kma.urllib.request.urlopen",
+        with patch("fetch_kma.open_forecast",
                    side_effect=[Response(True),Response(False)]) as api,\
              patch("fetch_kma.time.sleep") as delay:
             rows,total=one_page("private-key",now,60,127,max_attempts=2)
@@ -131,7 +131,7 @@ class ForecastTests(unittest.TestCase):
             def __exit__(self,*args):return False
             def read(self,n):raise TimeoutError("secret url must never be logged")
         now=dt.datetime(2026,11,20,11,tzinfo=ZoneInfo("Asia/Seoul"))
-        with patch("fetch_kma.urllib.request.urlopen",return_value=Response()) as api,\
+        with patch("fetch_kma.open_forecast",return_value=Response()) as api,\
              patch("fetch_kma.time.sleep"):
             with self.assertRaisesRegex(ValueError,"^KMA_READ_TIMEOUT$") as exc:
                 one_page("SENSITIVE-PRIVATE-KEY",now,60,127,max_attempts=2)
@@ -332,7 +332,7 @@ class ForecastTests(unittest.TestCase):
     def test_truncated_http_body_is_a_recoverable_grid_failure(self):
         from http.client import IncompleteRead
         now=dt.datetime(2026,12,7,11,tzinfo=ZoneInfo("Asia/Seoul"))
-        with patch("fetch_kma.urllib.request.urlopen",side_effect=IncompleteRead(b"partial")):
+        with patch("fetch_kma.open_forecast",side_effect=IncompleteRead(b"partial")):
             with self.assertRaisesRegex(ValueError,"^PARTIAL_KMA_RESPONSE$"):
                 one_page("dummy",now,60,127,max_attempts=1)
 
@@ -497,7 +497,7 @@ class ForecastTests(unittest.TestCase):
                 ET.SubElement(item,name).text=str(value)
         cache={(60,127):["already collected"]}
         failed={grid:"KMA_API_ERROR_03"}
-        with patch("fetch_kma.urllib.request.urlopen",return_value=io.BytesIO(ET.tostring(root))) as api, patch("fetch_kma.time.monotonic",return_value=1):
+        with patch("fetch_kma.open_forecast",return_value=io.BytesIO(ET.tostring(root))) as api, patch("fetch_kma.time.monotonic",return_value=1):
             retry_unpublished_grids("dummy",issue,now,cache,failed,1)
         query=parse_qs(urlsplit(api.call_args.args[0].full_url).query)
         for name,value in {"nx":"59","ny":"125","dataType":"XML","base_date":"20261207",

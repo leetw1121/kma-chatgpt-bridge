@@ -12,6 +12,9 @@ import os
 import re
 import sys
 import time
+import threading
+import ssl
+from contextlib import contextmanager
 import zlib
 import urllib.error
 import urllib.parse
@@ -32,9 +35,13 @@ REQUEST_TIMEOUT_SECONDS = 18
 MAX_ISSUE_PROBE_SECONDS = 125
 MAX_GRID_COLLECTION_SECONDS = 570
 PROVIDER_FAILURE_CIRCUIT_THRESHOLD = 16
-RETRYABLE_GRID_ERRORS=frozenset({"KMA_READ_TIMEOUT","NETWORK_ERROR","HTTP_STATUS_500",
+RETRYABLE_GRID_ERRORS=frozenset({"KMA_READ_TIMEOUT","KMA_OPEN_TIMEOUT","KMA_HEADER_TIMEOUT","NETWORK_ERROR","HTTP_STATUS_500",
                "HTTP_STATUS_502","HTTP_STATUS_503","HTTP_STATUS_504",
                "PARTIAL_KMA_RESPONSE","INVALID_KMA_RESPONSE","KMA_API_ERROR_03"})
+
+
+class ProbeUnavailable(ValueError):
+    """No usable response from any representative grid for the pinned issue."""
 
 
 def issues(now):
@@ -60,6 +67,67 @@ def xml_forecast_response(payload):
                         "body":{"totalCount":root.findtext("body/totalCount"),"items":{"item":items}}}}
 
 
+_connections=threading.local()
+
+
+@contextmanager
+def open_forecast(request,timeout):
+    """Reuse a verified HTTPS connection in one worker, only to the KMA endpoint."""
+    target=urllib.parse.urlsplit(request.full_url)
+    if target.scheme!="https" or target.netloc!="apis.data.go.kr" or target.path!=urllib.parse.urlsplit(API).path:
+        raise ValueError("INVALID_KMA_ENDPOINT")
+    conn=getattr(_connections,"conn",None)
+    if conn is not None and time.monotonic()-_connections.used>10:
+        conn.close()
+        conn=None
+    _connections.conn=None
+    started=time.monotonic()
+    phase="connect_tls"
+    try:
+        reused=conn is not None and conn.sock is not None
+        if not reused:
+            conn=http.client.HTTPSConnection(target.netloc,timeout=timeout,
+                                             context=ssl.create_default_context())
+            conn.connect()
+        connected=time.monotonic()
+        phase="send"
+        conn.request("GET",request.selector,headers=dict(request.header_items()))
+        phase="headers"
+        response=conn.getresponse()
+        received=time.monotonic()
+        if response.status!=200:
+            raise urllib.error.HTTPError(API,response.status,"KMA HTTP error",{},None)
+        phase="body"
+        with response:
+            yield response
+            if response.isclosed() and not response.will_close and conn.sock is not None:
+                _connections.conn=conn
+                _connections.used=time.monotonic()
+        if not getattr(_connections,"reported",False):
+            print("KMA HTTPS timings (seconds)",
+                  f"connect_tls={connected-started:.2f} headers={received-connected:.2f}",
+                  f"body={time.monotonic()-received:.2f} keep_alive={_connections.conn is not None}",flush=True)
+            _connections.reported=True
+    except urllib.error.HTTPError:
+        raise
+    except ssl.SSLCertVerificationError:
+        raise ValueError("KMA_TLS_CERTIFICATE_ERROR") from None
+    except http.client.IncompleteRead:
+        raise
+    except (OSError,http.client.HTTPException) as exc:
+        # No exception text, URL, body, credentials or runner address in logs.
+        print("KMA HTTPS error",phase,type(exc).__name__,
+              f"elapsed={time.monotonic()-started:.2f}s",flush=True)
+        if isinstance(exc,TimeoutError):
+            if phase=="headers":
+                raise ValueError("KMA_HEADER_TIMEOUT") from None
+            raise TimeoutError() from None
+        raise ConnectionError() from None
+    finally:
+        if conn is not None and _connections.conn is not conn:
+            conn.close()
+
+
 def one_page(secret, issue, nx, ny, page=1, max_attempts=3, page_size=1500, response_format="JSON"):
     """One official KMA page with bounded retries for *both* connection and
     response-body read timeouts. Never log the URL (it includes serviceKey).
@@ -74,8 +142,10 @@ def one_page(secret, issue, nx, ny, page=1, max_attempts=3, page_size=1500, resp
     if not 1 <= max_attempts <= 3:
         raise ValueError("INVALID_KMA_RETRY_COUNT")
     for trial in range(max_attempts):
+        opened=False
         try:
-            with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+            with open_forecast(request,timeout=REQUEST_TIMEOUT_SECONDS) as response:
+                opened=True
                 payload=response.read(10000000)
                 body=(xml_forecast_response(payload) if response_format=="XML" else
                       json.loads(payload.decode("utf-8-sig")))
@@ -101,25 +171,25 @@ def one_page(secret, issue, nx, ny, page=1, max_attempts=3, page_size=1500, resp
                 time.sleep(2*(trial+1))
                 continue
             raise ValueError("HTTP_STATUS_"+str(exc.code)) from None
-        except urllib.error.URLError as exc:
-            error="KMA_READ_TIMEOUT" if isinstance(exc.reason,TimeoutError) else "NETWORK_ERROR"
-            if trial+1 < max_attempts:
+        except ValueError as exc:
+            if str(exc)=="KMA_HEADER_TIMEOUT" and trial+1<max_attempts:
                 time.sleep(2*(trial+1))
                 continue
-            raise ValueError(error) from None
+            if isinstance(exc,(json.JSONDecodeError,UnicodeError)):
+                raise ValueError("INVALID_KMA_RESPONSE") from None
+            raise
         except http.client.IncompleteRead:
             if trial+1 < max_attempts:
                 time.sleep(2*(trial+1))
                 continue
             raise ValueError("PARTIAL_KMA_RESPONSE") from None
-        except (TimeoutError,ConnectionError):
-            # urllib.urlopen(...).read(...) can raise socket.timeout as a
-            # bare TimeoutError, not wrapped by URLError. Previously this
-            # escaped build() and cancelled an entire nationwide run.
+        except (TimeoutError,ConnectionError) as exc:
             if trial+1 < max_attempts:
                 time.sleep(2*(trial+1))
                 continue
-            raise ValueError("KMA_READ_TIMEOUT") from None
+            if not isinstance(exc,TimeoutError):
+                raise ValueError("NETWORK_ERROR") from None
+            raise ValueError("KMA_READ_TIMEOUT" if opened else "KMA_OPEN_TIMEOUT") from None
         except (KeyError,TypeError,json.JSONDecodeError,UnicodeError,ET.ParseError):
             raise ValueError("INVALID_KMA_RESPONSE") from None
     raise ValueError("KMA_RETRIES_EXHAUSTED")
@@ -414,25 +484,38 @@ def build(secret,locations,now,scheduled_issue=None):
     if os.getenv("KMA_RESUME_ONLY")=="true" and not resumed:
         raise ValueError("KMA_REQUIRES_VERIFIED_CHECKPOINT")
     deadline=time.monotonic()+MAX_ISSUE_PROBE_SECONDS
+    probe_errors=[]
     for candidate in candidates:
         for index,grid in enumerate(probe_grids):
             if time.monotonic()>=deadline:
                 warnings.append("KMA_ISSUE_PROBE_TIME_BUDGET_EXCEEDED")
                 break
             try:
+                options={}
+                if scheduled_issue and index>=2:
+                    options["response_format"]="XML"
                 cache[grid]=all_pages(secret,candidate,*grid,max_attempts=1,
                                       page_size=1500 if index==0 else 500,
-                                      deadline=deadline,window_start=now)
+                                      deadline=deadline,window_start=now,**options)
                 issue=candidate
                 break
             except ValueError as exc:
-                warnings.append(f"issue_{candidate:%Y%m%d%H%M}_grid_{grid[0]}_{grid[1]}_{exc}")
-                if str(exc)=="HTTP_STATUS_429":
+                reason=str(exc)
+                if reason=="HTTP_STATUS_429":
                     raise ValueError("KMA_PROVIDER_RATE_LIMITED") from None
+                if reason not in RETRYABLE_GRID_ERRORS:
+                    raise ValueError("KMA_NON_RETRYABLE_ERROR") from None
+                warnings.append(f"issue_{candidate:%Y%m%d%H%M}_grid_{grid[0]}_{grid[1]}_{reason}")
+                probe_errors.append(reason)
+                # The same host failed before a response arrived. Moving
+                # coordinates alone will not repair a broken connection.
+                if scheduled_issue and probe_errors[-2:]==["KMA_OPEN_TIMEOUT"]*2:
+                    break
         if issue is not None or time.monotonic()>=deadline:
             break
     if issue is None:
-        raise ValueError("NO_AVAILABLE_FORECAST_ISSUE: "+",".join(warnings[-5:]))
+        failure=ProbeUnavailable if scheduled_issue and probe_errors else ValueError
+        raise failure("NO_AVAILABLE_FORECAST_ISSUE: "+",".join(warnings[-5:]))
 
     remaining=[grid for grid in grids if grid not in cache]
     if resumed:
@@ -781,7 +864,8 @@ def main():
         # Never put an incomplete or archived snapshot in data/latest.json.
         limited=os.getenv("KMA_LIMITED_SOURCE")
         archive=os.getenv("KMA_ARCHIVE")=="true"
-        if archive and (not limited or not issue or os.getenv("KMA_RESUME_ONLY")!="true"):
+        if archive and (not limited or not issue or (os.getenv("KMA_RESUME_ONLY")!="true" and
+                        os.getenv("KMA_ARCHIVE_REFETCH")!=issue.strftime("%Y%m%d%H"))):
             raise ValueError("KMA_ARCHIVE_REQUIRES_CHECKPOINT")
         forecast=build(secret,load_locations(),now,scheduled_issue=issue)
         if limited and issue and (archive or not national_coverage_safe(forecast)):
@@ -815,6 +899,9 @@ def main():
         (directory/"all_regions.csv").write_text(complete_csv(forecast),encoding="utf-8-sig")
         print("KMA data collected: "+str(forecast["locations_succeeded"])+"/"+str(forecast["locations_checked"]))
         return 0
+    except ProbeUnavailable as exc:
+        print("KMA initial probes exhausted:",exc,file=sys.stderr)
+        return 75
     except (ValueError,OSError) as exc:
         # Do not log URLs: the request URL contains a secret.
         print("KMA collection failed: "+str(exc),file=sys.stderr)

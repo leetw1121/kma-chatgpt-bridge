@@ -264,6 +264,15 @@ def decide_run(now,event_name,root=ROOT):
     status_only=False
     latest=issues(now)[0]
     is_alert_issue=latest.hour==slot_for_issue(latest)[1]
+    retry_issue=os.getenv("KMA_RETRY_ISSUE")
+    if retry_issue:
+        if not is_alert_issue or latest.isoformat()!=retry_issue:
+            return {"needed":False,"ecmwf_retry":False,"ecmwf_fetch":False,
+                    "render_only":False,"status_only":False,"scheduled_issue":"",
+                    "reason":"retry_issue_expired","ecmwf_reason":"retry_issue_expired"}
+        # Re-read current main before retrying: do not replace a completed
+        # release or allow a delayed runner to collect the next release.
+        event_name="schedule"
     # A backup dispatch can sit behind another collector. Recheck the
     # published snapshot after acquiring the workflow concurrency lock.
     if (event_name=="workflow_dispatch" and is_alert_issue and
