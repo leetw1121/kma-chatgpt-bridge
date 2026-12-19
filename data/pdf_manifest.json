@@ -5,18 +5,18 @@
   "scope_compatibility_note": "legacy city_only retained for deployed Cloudflare and ChatGPT validators",
   "county_regions_succeeded": 82,
   "source": "KMA getVilageFcst + verified ECMWF IFS/AIFS",
-  "source_issue_at_kst": "2026-12-19T11:00:00+09:00",
-  "source_generated_at_kst": "2026-12-19T11:29:47.586335+09:00",
-  "model_generated_at_kst": "2026-12-19T11:29:47.850593+09:00",
-  "pdf_generated_at_utc": "2026-12-19T02:30:10.138279+00:00",
+  "source_issue_at_kst": "2026-12-19T17:00:00+09:00",
+  "source_generated_at_kst": "2026-12-19T17:30:14.421182+09:00",
+  "model_generated_at_kst": "2026-12-19T17:30:14.707699+09:00",
+  "pdf_generated_at_utc": "2026-12-19T08:30:50.514610+00:00",
   "regions_checked": 256,
   "regions_succeeded": 256,
-  "kma_city_date_rows": 134,
-  "kma_city_names": 77,
+  "kma_city_date_rows": 131,
+  "kma_city_names": 74,
   "kma_gu_date_rows": 74,
-  "kma_unified_date_rows": 196,
-  "ecmwf_unified_date_rows": 1046,
-  "ecmwf_kma_coverage_rows": 196,
+  "kma_unified_date_rows": 193,
+  "ecmwf_unified_date_rows": 1169,
+  "ecmwf_kma_coverage_rows": 193,
   "ecmwf_kma_coverage_by_date": {
     "2026-12-19": {
       "kma_wet": 1,
@@ -26,10 +26,10 @@
       "AIFS_missing": 0
     },
     "2026-12-20": {
-      "kma_wet": 111,
-      "IFS_checked": 111,
+      "kma_wet": 108,
+      "IFS_checked": 108,
       "IFS_missing": 0,
-      "AIFS_checked": 111,
+      "AIFS_checked": 108,
       "AIFS_missing": 0
     },
     "2026-12-21": {
@@ -41,11 +41,11 @@
     }
   },
   "model_agreement_dates": 7,
-  "model_agreement_pairs_checked": 1637,
-  "model_agreement_pairs_partial": 295,
+  "model_agreement_pairs_checked": 1656,
+  "model_agreement_pairs_partial": 276,
   "pdf_layout_version": "unified_kma_ecmwf_v1_coverage_audit",
   "ecmwf_gu_models_included": true,
   "ecmwf_models_included": true,
-  "pdf_sha256": "b10a320daaf5899be6749217eedbd465a968249e77e8281b39085ded9e09d693",
-  "pdf_size_bytes": 239008
+  "pdf_sha256": "30962368ac15127691d78c10a4f77de4f7c8c6ef3733f37ce631c4b21c4b5e5f",
+  "pdf_size_bytes": 250027
 }
