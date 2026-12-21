@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "ecmwf_only",
+  "kma_grids_received": 0,
+  "target_issue_at_kst": "2026-12-21T17:00:00+09:00",
+  "model_collected_at_kst": "2026-12-21T17:30:50.916099+09:00",
+  "pdf_generated_at_kst": "2026-12-21T17:30:58.089492+09:00",
+  "cities_succeeded": 167,
+  "districts_succeeded": 109,
+  "wet_date_rows": 1385,
+  "pdf_filename": "rain_snow_ecmwf.pdf",
+  "pdf_sha256": "5a466dc85a001878385e1218a99e39f4e3152b5a651779a4efbef0fccf5a9ec5",
+  "pdf_size_bytes": 215257,
+  "integrity_checks_passed": true
+}
