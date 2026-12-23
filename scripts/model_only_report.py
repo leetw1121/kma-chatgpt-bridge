@@ -111,6 +111,18 @@ def render(model,issue,counts,directory):
                 integrity_checks_passed=True)
 
 
+def check_empty_throttle(model):
+    if model.get("rate_limited") and not any(
+        entry.get("records") for scope in ("models","district_models")
+        for entry in model[scope].values()
+    ):
+        delay=max(1800,int(model.get("retry_after_seconds") or 0))
+        if os.getenv("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
+                print(f"cooldown={delay}",file=out)
+        raise ValueError("ECMWF provider HTTP 429 without usable data")
+
+
 def main():
     issue=dt.datetime.fromisoformat(os.environ["KMA_SCHEDULED_ISSUE"])
     if (os.environ.get("KMA_RETRY_ISSUE")!=issue.isoformat()
@@ -125,8 +137,11 @@ def main():
     needed,reason=needs_ecmwf_retry(now,ROOT)
     if needed:
         model=collect(now,priorities=[])
+        check_empty_throttle(model)
     else:
         print("No new model request:",reason)
+        if reason=="reference_429_cooldown":
+            raise ValueError("ECMWF reference cooldown still active")
         model=json.loads((ROOT/"data/ecmwf_regional.json").read_text(encoding="utf-8"))
     counts=verify(model,issue,dt.datetime.now(KST))
     status=render(model,issue,counts,ROOT/"data")

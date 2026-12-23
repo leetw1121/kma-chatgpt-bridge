@@ -44,6 +44,10 @@ class ProbeUnavailable(ValueError):
     """No usable response from any representative grid for the pinned issue."""
 
 
+class BeforeRequestTimeout(ProbeUnavailable):
+    """Every probe timed out before sending a request on this runner."""
+
+
 def issues(now):
     """Use the latest expected published forecast and three fallbacks."""
     cutoff = now.astimezone(KST) - dt.timedelta(minutes=18)
@@ -96,6 +100,7 @@ def open_forecast(request,timeout):
                 raise
         connected=time.monotonic()
         phase="send"
+        _connections.sent=True
         conn.request("GET",request.selector,headers=dict(request.header_items()))
         phase="headers"
         response=conn.getresponse()
@@ -490,6 +495,8 @@ def build(secret,locations,now,scheduled_issue=None):
         raise ValueError("KMA_REQUIRES_VERIFIED_CHECKPOINT")
     deadline=time.monotonic()+MAX_ISSUE_PROBE_SECONDS
     probe_errors=[]
+    # Probes are sequential, before the worker pool. Include paginated requests.
+    _connections.sent=False
     for candidate in candidates:
         for index,grid in enumerate(probe_grids):
             if time.monotonic()>=deadline:
@@ -520,6 +527,8 @@ def build(secret,locations,now,scheduled_issue=None):
             break
     if issue is None:
         failure=ProbeUnavailable if scheduled_issue and probe_errors else ValueError
+        if scheduled_issue and not _connections.sent and probe_errors==["KMA_OPEN_TIMEOUT"]*2:
+            failure=BeforeRequestTimeout
         raise failure("NO_AVAILABLE_FORECAST_ISSUE: "+",".join(warnings[-5:]))
 
     remaining=[grid for grid in grids if grid not in cache]
@@ -906,6 +915,9 @@ def main():
         return 0
     except ProbeUnavailable as exc:
         print("KMA initial probes exhausted:",exc,file=sys.stderr)
+        if isinstance(exc,BeforeRequestTimeout) and os.getenv("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
+                print("before_request=true",file=out)
         return 75
     except (ValueError,OSError) as exc:
         # Do not log URLs: the request URL contains a secret.

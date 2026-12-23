@@ -101,6 +101,7 @@ jobs:
     # model collection, rendering and validation.
     timeout-minutes: 38
     outputs:
+      before_request: ${{ steps.kma_fetch.outputs.before_request }}
       retry: ${{ steps.kma_fetch.outputs.retry }}
       issue: ${{ steps.freshness.outputs.scheduled_issue }}
     steps: &collection_steps
@@ -174,8 +175,16 @@ jobs:
             echo 'retry=true' >> "$GITHUB_OUTPUT"
             echo "No grids received. Retrying this release on a fresh runner."
           elif [ "$rc" = 75 ] && [ -n "$KMA_SCHEDULED_ISSUE" ] && [ "${KMA_RETRY_ISSUE:-}" = "$KMA_SCHEDULED_ISSUE" ]; then
-            echo 'model_only=true' >> "$GITHUB_OUTPUT"
-            echo "No KMA data after two separate runners. Checking fresh ECMWF data."
+            # Only a pair of pre-send outages can use the final runner.
+            # Preserve at least 14 minutes for collection and publication.
+            if [ "${FIRST_BEFORE_REQUEST:-}" = true ] && grep -qx 'before_request=true' "$GITHUB_OUTPUT" &&
+               (( $(date +%s) < $(date -d "$KMA_SCHEDULED_ISSUE" +%s) + 36*60 )); then
+              echo 'retry=true' >> "$GITHUB_OUTPUT"
+              echo "Neither runner sent a KMA request. Trying one last connection."
+            else
+              echo 'model_only=true' >> "$GITHUB_OUTPUT"
+              echo "No KMA data after retries. Checking fresh ECMWF data."
+            fi
           elif [ "$rc" = 3 ] && [ -s "$KMA_LIMITED_SOURCE" ]; then
             echo 'partial=true' >> "$GITHUB_OUTPUT"
           else
@@ -195,7 +204,8 @@ jobs:
           KMA_SCHEDULED_ISSUE: ${{ steps.freshness.outputs.scheduled_issue }}
         run: |
           bash scripts/publish_limited.sh
-      - name: Publish a separately labelled model reference only after two empty KMA runs
+      - name: Publish a separately labelled model reference only after empty KMA attempts
+        id: model_reference
         if: steps.kma_fetch.outputs.model_only == 'true'
         env:
           KMA_MODEL_ONLY: 'true'
@@ -346,6 +356,8 @@ jobs:
         env:
           ISSUE: ${{ steps.freshness.outputs.scheduled_issue }}
           FETCH_OUTCOME: ${{ steps.kma_fetch.outcome }}
+          MODEL_OUTCOME: ${{ steps.model_reference.outcome }}
+          MODEL_COOLDOWN: ${{ steps.model_reference.outputs.cooldown }}
         shell: bash
         run: |
           set -euo pipefail
@@ -368,4 +380,17 @@ jobs:
     timeout-minutes: 38
     env:
       KMA_RETRY_ISSUE: ${{ needs.collect.outputs.issue }}
+      FIRST_BEFORE_REQUEST: ${{ needs.collect.outputs.before_request }}
+    outputs:
+      retry: ${{ steps.kma_fetch.outputs.retry }}
+      issue: ${{ steps.freshness.outputs.scheduled_issue }}
+    steps: *collection_steps
+
+  final_connection:
+    needs: retry_collection
+    if: needs.retry_collection.outputs.retry == 'true' && needs.retry_collection.outputs.issue != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 38
+    env:
+      KMA_RETRY_ISSUE: ${{ needs.retry_collection.outputs.issue }}
     steps: *collection_steps

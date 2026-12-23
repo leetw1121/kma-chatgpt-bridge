@@ -74,3 +74,21 @@ class TransportTests(unittest.TestCase):
                 plan=decide_run(self.now.replace(hour=h),"workflow_dispatch")
                 self.assertEqual(plan["reason"],"retry_issue_expired")
                 self.assertFalse(plan["needed"] or plan["ecmwf_fetch"])
+
+    def test_only_two_pre_send_timeouts_can_trigger_final_connection(self):
+        for phase in ("connect","request","getresponse"):
+            method=getattr(self.connection,phase)
+            method.side_effect=TimeoutError()
+            with self.subTest(phase=phase),redirect_stdout(io.StringIO()):
+                with self.assertRaises(k.ProbeUnavailable) as error:
+                    k.build("key",self.places,self.now,scheduled_issue=self.issue)
+                self.assertEqual(isinstance(error.exception,k.BeforeRequestTimeout),phase=="connect")
+            method.side_effect=None
+
+    def test_incomplete_first_page_prevents_connection_only_retry(self):
+        self.connection.getresponse.return_value.read.return_value=(
+            b'{"response":{"header":{"resultCode":"00"},"body":{"totalCount":1800}}}')
+        self.connection.request.side_effect=[None,TimeoutError(),TimeoutError()]
+        with redirect_stdout(io.StringIO()),self.assertRaises(k.ProbeUnavailable) as error:
+            k.build("key",self.places,self.now,scheduled_issue=self.issue)
+        self.assertNotIsInstance(error.exception,k.BeforeRequestTimeout)

@@ -162,6 +162,15 @@ def needs_ecmwf_retry(now,root=ROOT):
     Never re-fetch KMA or accept stale KMA source solely for a model retry.
     Calls are rate-limited by the last model collection attempt (>=7 min).
     """
+    # A failed model-only run never overwrites verified regional data.
+    try:
+        notice=json.loads((root/"data/last_failed_issue.json").read_text(encoding="utf-8"))
+        if (notice.get("status")=="failed" and notice.get("ecmwf_retry_at_kst")
+                and dt.datetime.fromisoformat(notice["failed_at_kst"])<=now
+                <dt.datetime.fromisoformat(notice["ecmwf_retry_at_kst"])):
+            return False,"reference_429_cooldown"
+    except (OSError,ValueError,TypeError,KeyError,AttributeError):
+        pass
     path=root/"data/ecmwf_regional.json"
     if not path.is_file():
         return True,"missing_model_output"

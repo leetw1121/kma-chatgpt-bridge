@@ -57,3 +57,20 @@ class FailureNoticeTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 record(self.root,self.issue.replace(hour=hour).isoformat(),"failure",1,self.now)
         self.assertFalse(self.note.exists())
+
+    def test_reference_throttle_survives_later_run_and_expires(self):
+        from check_freshness import needs_ecmwf_retry
+        def write(at,cooldown):
+            record(self.root,self.issue.isoformat(),"success",2,at,"failure",cooldown)
+            return json.loads(self.note.read_text())
+        notice=write(self.now,"2100")
+        self.assertEqual(notice["stage"],"ecmwf_http_429")
+        self.assertEqual(notice["kma_grids_received"],0)
+        next_try=self.now+dt.timedelta(minutes=5)
+        plan=decide_run(next_try,"workflow_dispatch",self.root)
+        self.assertTrue(plan["needed"])
+        self.assertFalse(plan["ecmwf_fetch"])
+        self.assertEqual(plan["ecmwf_reason"],"reference_429_cooldown")
+        self.assertEqual(write(next_try,"")["ecmwf_retry_at_kst"],notice["ecmwf_retry_at_kst"])
+        self.assertTrue(needs_ecmwf_retry(self.now+dt.timedelta(seconds=2100),self.root)[0])
+        self.assertEqual(self.pdf.read_bytes(),b"verified PDF")

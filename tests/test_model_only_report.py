@@ -61,3 +61,17 @@ class IndependentModelTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 report.main()
             get.assert_not_called()
+
+    def test_429_with_no_data_signals_cooldown_without_suppressing_valid_rows(self):
+        self.model["rate_limited"]=True
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)/"out"
+            with patch.dict(os.environ,{"GITHUB_OUTPUT":str(out)}):
+                report.check_empty_throttle(self.model)
+                self.assertFalse(out.exists())
+                self.model["models"].clear()
+                for delay in (0,2700):
+                    self.model["retry_after_seconds"]=delay
+                    with self.assertRaisesRegex(ValueError,"HTTP 429"):
+                        report.check_empty_throttle(self.model)
+                self.assertEqual(out.read_text().splitlines(),["cooldown=1800","cooldown=2700"])
