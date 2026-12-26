@@ -96,18 +96,26 @@ jobs:
           PY
   collect:
     if: github.event_name != 'pull_request'
-    runs-on: ubuntu-24.04
-    # A :20 run may need isolated-grid recovery through :43, then
-    # model collection, rendering and validation.
+    runs-on: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[kma-arm-recovery]') && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    # Keep the usual x64 path. Explicit recovery can start on the ARM pool.
+    # A :20 run may need isolated-grid recovery through :43, then model processing.
     timeout-minutes: 38
     outputs:
       before_request: ${{ steps.kma_fetch.outputs.before_request }}
       retry: ${{ steps.kma_fetch.outputs.retry }}
       issue: ${{ steps.freshness.outputs.scheduled_issue }}
     steps: &collection_steps
-      - name: Allow the API to recover before the second attempt
+      - name: Space out connection retries before checking the latest release
         if: env.KMA_RETRY_ISSUE != ''
-        run: sleep 30
+        run: |
+          delay=30
+          if [ "${KMA_FINAL_CONNECTION:-}" = true ]; then
+            # Avoid spending every attempt in the same short network outage.
+            until_check=$(( $(date -d "$KMA_RETRY_ISSUE" +%s) + 36*60 - $(date +%s) ))
+            delay=$(( until_check < 30 ? 30 : until_check > 300 ? 300 : until_check ))
+          fi
+          echo "Waiting ${delay}s before rechecking the current release"
+          sleep "$delay"
       - uses: actions/checkout@v6
         with:
           # After queueing, check the data published by the preceding run.
@@ -376,7 +384,8 @@ jobs:
   retry_collection:
     needs: collect
     if: needs.collect.outputs.retry == 'true' && needs.collect.outputs.issue != ''
-    runs-on: ubuntu-24.04
+    # Switch runner pools on pre-send failure. No change of API, identity or TLS.
+    runs-on: ${{ needs.collect.outputs.before_request == 'true' && !(github.event_name == 'push' && contains(github.event.head_commit.message, '[kma-arm-recovery]')) && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
     timeout-minutes: 38
     env:
       KMA_RETRY_ISSUE: ${{ needs.collect.outputs.issue }}
@@ -392,5 +401,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 38
     env:
+      KMA_FINAL_CONNECTION: "true"
       KMA_RETRY_ISSUE: ${{ needs.retry_collection.outputs.issue }}
     steps: *collection_steps
