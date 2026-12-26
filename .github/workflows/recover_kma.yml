@@ -13,7 +13,7 @@ permissions:
 jobs:
   archive:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[kma-archive '))
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 17
     outputs:
       retry: ${{ steps.fetch.outputs.retry }}
@@ -32,13 +32,17 @@ jobs:
           from datetime import datetime,timedelta
           from zoneinfo import ZoneInfo
           import os,re
-          raw=os.environ["INPUT"] or re.search(r"\[kma-archive (\d{10})\]",os.environ["MESSAGE"])[1]
+          extra=os.environ.get("ARCHIVE_CACHE_ONLY")=="true"
+          if extra:
+              raw=re.search(r"\[kma-cache (\d{10})\]",os.environ["MESSAGE"])[1]
+          else:
+              raw=os.environ["INPUT"] or re.search(r"\[kma-archive (\d{10})\]",os.environ["MESSAGE"])[1]
           now=datetime.now(ZoneInfo("Asia/Seoul"))
           issue=datetime.strptime(raw,"%Y%m%d%H").replace(tzinfo=now.tzinfo)
           if issue.hour not in (5,11,17,23) or not now-timedelta(days=1)<issue<=now-timedelta(minutes=50):
               raise ValueError("Not a recent missed release")
           print("issue="+issue.isoformat())
-          if "[kma-refetch "+raw+"]" in os.environ["MESSAGE"]:
+          if not extra and "[kma-refetch "+raw+"]" in os.environ["MESSAGE"]:
               print("refetch="+raw)
           PY
       - uses: actions/cache/restore@v4
@@ -80,5 +84,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 17
     env:
+      ARCHIVE_RETRY: 'true'
+    steps: *archive_steps
+
+
+  recover_other_checkpoint:
+    # An optional, separately named previous release. Never refetch all grids.
+    needs: archive
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[kma-cache ')
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 17
+    env:
+      ARCHIVE_CACHE_ONLY: 'true'
       ARCHIVE_RETRY: 'true'
     steps: *archive_steps
