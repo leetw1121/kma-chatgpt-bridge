@@ -101,12 +101,14 @@ jobs:
     # A :20 run may need isolated-grid recovery through :43, then model processing.
     timeout-minutes: 38
     outputs:
+      gap_issue: ${{ steps.release.outputs.gap_issue }}
+      gap_arch: ${{ steps.release.outputs.gap_arch }}
       before_request: ${{ steps.kma_fetch.outputs.before_request }}
       retry: ${{ steps.kma_fetch.outputs.retry }}
       issue: ${{ steps.freshness.outputs.scheduled_issue }}
     steps: &collection_steps
       - name: Space out connection retries before checking the latest release
-        if: env.KMA_RETRY_ISSUE != ''
+        if: env.KMA_RETRY_ISSUE != '' && env.KMA_GAP_REPAIR != 'true'
         run: |
           delay=30
           if [ "${KMA_FINAL_CONNECTION:-}" = true ]; then
@@ -178,6 +180,20 @@ jobs:
           KMA_LIMITED_SOURCE: ${{ runner.temp }}/candidate.json
         run: |
           rc=0
+          if [ "${KMA_GAP_REPAIR:-}" = true ]; then
+            # Never start a fresh nationwide sweep if the checkpoint was evicted.
+            if [ ! -s "$KMA_GRID_CHECKPOINT" ]; then
+              echo 'No checkpoint. Keeping the verified provisional release.'
+              echo 'keep_partial=true' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            KMA_RESUME_ONLY=true KMA_FINAL_PASS=true python scripts/fetch_kma.py || rc=$?
+            if [ "$rc" = 3 ] && [ -s "$KMA_LIMITED_SOURCE" ]; then
+              echo 'keep_partial=true' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            exit "$rc"
+          fi
           python scripts/fetch_kma.py || rc=$?
           if [ "$rc" = 75 ] && [ -n "$KMA_SCHEDULED_ISSUE" ] && [ -z "${KMA_RETRY_ISSUE:-}" ]; then
             echo 'retry=true' >> "$GITHUB_OUTPUT"
@@ -199,6 +215,7 @@ jobs:
             exit "$rc"
           fi
       - name: Save verified partial release for targeted retries
+        id: save_partial
         if: github.ref == 'refs/heads/main' && steps.kma_fetch.outputs.partial == 'true'
         continue-on-error: true
         uses: actions/cache/save@v4
@@ -221,16 +238,25 @@ jobs:
         run: bash scripts/publish_limited.sh
       - name: Check remaining grids once before the reminder
         id: release
-        if: steps.freshness.outputs.needed == 'true' && steps.kma_fetch.outputs.retry != 'true' && steps.kma_fetch.outputs.model_only != 'true'
+        if: steps.freshness.outputs.needed == 'true' && steps.kma_fetch.outputs.retry != 'true' && steps.kma_fetch.outputs.model_only != 'true' && steps.kma_fetch.outputs.keep_partial != 'true'
         env:
           PARTIAL: ${{ steps.kma_fetch.outputs.partial }}
+          SAVE_RESULT: ${{ steps.save_partial.outcome }}
           KMA_LIMITED_SOURCE: ${{ runner.temp }}/candidate.json
           KMA_GRID_CHECKPOINT: ${{ runner.temp }}/kma-grids.json.gz
           KMA_SERVICE_KEY: ${{ secrets.KMA_SERVICE_KEY }}
           KMA_SCHEDULED_ISSUE: ${{ steps.freshness.outputs.scheduled_issue }}
         run: |
           if [ "$PARTIAL" = true ]; then
-            # This is inside the original job. A second cron may never arrive.
+            # The provisional PDF is already public. Recheck only the gaps
+            # on the other runner pool while there is time to render a full PDF.
+            remaining=$(( $(date -d "$KMA_SCHEDULED_ISSUE" +%s) + 46*60 - $(date +%s) ))
+            if [ "$SAVE_RESULT" = success ] && [ -s "$KMA_GRID_CHECKPOINT" ] && (( remaining > 0 && remaining <= 360 )); then
+              echo "gap_issue=$KMA_SCHEDULED_ISSUE" >> "$GITHUB_OUTPUT"
+              echo "gap_arch=$RUNNER_ARCH" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            # If cache publication failed, retain the local copy for one last try.
             target=$(( $(date -d "$KMA_SCHEDULED_ISSUE" +%s) + 47*60 ))
             delay=$((target-$(date +%s)))
             if (( delay < 0 || delay > 360 )); then exit 0; fi
@@ -391,6 +417,8 @@ jobs:
       KMA_RETRY_ISSUE: ${{ needs.collect.outputs.issue }}
       FIRST_BEFORE_REQUEST: ${{ needs.collect.outputs.before_request }}
     outputs:
+      gap_issue: ${{ steps.release.outputs.gap_issue }}
+      gap_arch: ${{ steps.release.outputs.gap_arch }}
       retry: ${{ steps.kma_fetch.outputs.retry }}
       issue: ${{ steps.freshness.outputs.scheduled_issue }}
     steps: *collection_steps
@@ -403,4 +431,22 @@ jobs:
     env:
       KMA_FINAL_CONNECTION: "true"
       KMA_RETRY_ISSUE: ${{ needs.retry_collection.outputs.issue }}
+    outputs:
+      gap_issue: ${{ steps.release.outputs.gap_issue }}
+      gap_arch: ${{ steps.release.outputs.gap_arch }}
+    steps: *collection_steps
+
+  repair_partial:
+    needs: [collect, retry_collection, final_connection]
+    # Most successful partial runs have skipped one or both connection retries.
+    if: >-
+      always() && !cancelled() &&
+      (needs.collect.outputs.gap_issue != '' ||
+       needs.retry_collection.outputs.gap_issue != '' ||
+       needs.final_connection.outputs.gap_issue != '')
+    runs-on: ${{ (needs.collect.outputs.gap_arch || needs.retry_collection.outputs.gap_arch || needs.final_connection.outputs.gap_arch) == 'ARM64' && 'ubuntu-24.04' || 'ubuntu-24.04-arm' }}
+    timeout-minutes: 15
+    env:
+      KMA_GAP_REPAIR: 'true'
+      KMA_RETRY_ISSUE: ${{ needs.collect.outputs.gap_issue || needs.retry_collection.outputs.gap_issue || needs.final_connection.outputs.gap_issue }}
     steps: *collection_steps
