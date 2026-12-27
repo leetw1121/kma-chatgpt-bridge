@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "verified_full",
+  "source_issue_at_kst": "2026-12-27T11:00:00+09:00",
+  "notification_at_kst": "2026-12-27T11:50:00+09:00",
+  "pdf_generated_at_kst": "2026-12-27T11:31:15.903727+09:00",
+  "regions_succeeded": 256,
+  "county_succeeded": 82,
+  "integrity_checks_passed": true,
+  "pdf_size_bytes": 267131,
+  "pdf_sha256": "840e772a7a227c187b3d57d243e1104331f4e4e13a8d1044a1b2eb91dbb9ff55",
+  "commit_sha": "26c97d075cabae1a607809150e74008fea25e0fe",
+  "pdf_url": "https://github.com/leetw1121/kma-chatgpt-bridge/raw/26c97d075cabae1a607809150e74008fea25e0fe/data/rain_snow_latest.pdf",
+  "title": "2026년 12월 27일 11시 발표 전국 시·구·군 비·눈 예보 PDF 다운로드"
+}

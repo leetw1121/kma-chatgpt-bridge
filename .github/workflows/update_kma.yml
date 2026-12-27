@@ -375,6 +375,14 @@ jobs:
               exit 0
             fi
             git commit -m "Publish latest verified nationwide rain/snow PDF and data"
+            # The tiny notice pins its parent, not a mutable branch. Push both
+            # commits together. On a race, rebuild the notice with the new SHA.
+            if notice="$(python scripts/create_notification.py)"; then
+              git add -- "$notice"
+              git commit -m "Index verified PDF for the scheduled notification"
+            else
+              echo "::warning::Notification index unavailable. Retaining verified alert_status.json."
+            fi
             if git push origin HEAD:main; then
               echo "Published latest weather PDF successfully"
               exit 0

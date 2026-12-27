@@ -6,6 +6,8 @@
 
 - 한국시간 05·11·17·23시 발표본을 매회 20분과 35분에 GitHub에서 확인합니다. Cloudflare 예비 확인 설정은 매회 28분입니다.
 - ChatGPT는 05:50, 11:50, 17:50, 23:50에 해당 발표본의 PDF를 확인합니다.
+- 완전판의 고정 링크는 한국시간 발표일 기준 `data/alerts/YYYYMMDDHH.json`에 저장합니다. 예를 들어 23시 발표본은 당일 23시 파일을 사용합니다. 원본 데이터, 상태, 보고서와 PDF 해시를 해당 커밋에서 재검증하고, PDF와 링크를 한 번의 푸시로 게시합니다. 이 파일은 알림 수신 확인 기록으로 사용하지 않습니다.
+- 알림은 예약 시각의 파일을 먼저 읽고, 확인되지 않으면 `data/alert_status.json`과 기존 임시본·참고본 검증을 사용합니다. 지난 회차의 링크는 현재 회차의 결과를 대체할 수 없습니다.
 - 정량 단기예보: [data/latest.json](data/latest.json) · [data/summary.md](data/summary.md)
 - GitHub Actions: [KMA forecast feed](.github/workflows/update_kma.yml)
 - 공식 API: https://www.data.go.kr/data/15084084/openapi.do
