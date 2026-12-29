@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "verified_full",
+  "source_issue_at_kst": "2026-12-29T23:00:00+09:00",
+  "notification_at_kst": "2026-12-29T23:50:00+09:00",
+  "pdf_generated_at_kst": "2026-12-29T23:30:42.338038+09:00",
+  "regions_succeeded": 256,
+  "county_succeeded": 82,
+  "integrity_checks_passed": true,
+  "pdf_size_bytes": 298471,
+  "pdf_sha256": "7bbb0f1581304ab48f977c9132d90fb792bd09b28506927abd32548a661312e0",
+  "commit_sha": "63022ac64de0168440a83aab0441699ad0721cfc",
+  "pdf_url": "https://github.com/leetw1121/kma-chatgpt-bridge/raw/63022ac64de0168440a83aab0441699ad0721cfc/data/rain_snow_latest.pdf",
+  "title": "2026년 12월 29일 23시 발표 전국 시·구·군 비·눈 예보 PDF 다운로드"
+}
