@@ -1,9 +1,9 @@
 {
   "schema_version": "1.2",
   "source": "KMA getVilageFcst",
-  "generated_at_kst": "2026-12-30T05:31:21.890267+09:00",
-  "collection_started_at_kst": "2026-12-30T05:29:40.502987+09:00",
-  "issue_at_kst": "2026-12-30T05:00:00+09:00",
+  "generated_at_kst": "2026-12-30T11:30:01.276776+09:00",
+  "collection_started_at_kst": "2026-12-30T11:28:17.182478+09:00",
+  "issue_at_kst": "2026-12-30T11:00:00+09:00",
   "coverage_note": "Only returned KMA short-range forecast hours; not 168h of district totals.",
   "ranking_note": "Representative grids only. Duplicate districts share the same forecast; intervals can overlap.",
   "locations_checked": 256,
@@ -22,9 +22,9 @@
       "ny": 131,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -176,9 +176,9 @@
       "ny": 145,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -329,9 +329,9 @@
       "ny": 127,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -482,9 +482,9 @@
       "ny": 125,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -635,9 +635,9 @@
       "ny": 141,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -788,9 +788,9 @@
       "ny": 139,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -942,9 +942,9 @@
       "ny": 138,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -1096,9 +1096,9 @@
       "ny": 119,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -1250,9 +1250,9 @@
       "ny": 122,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -1404,9 +1404,9 @@
       "ny": 138,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -1447,8 +1447,8 @@
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 4.1,
-            "upper": 5.1
+            "lower": 5.3,
+            "upper": 5.8
           },
           "rain_mm": {
             "unit": "mm",
@@ -1558,9 +1558,9 @@
       "ny": 123,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -1712,9 +1712,9 @@
       "ny": 139,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -1755,8 +1755,8 @@
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 3.3,
-            "upper": 4.3
+            "lower": 4.4,
+            "upper": 4.9
           },
           "rain_mm": {
             "unit": "mm",
@@ -1866,9 +1866,9 @@
       "ny": 134,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -2020,9 +2020,9 @@
       "ny": 119,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -2174,9 +2174,9 @@
       "ny": 123,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -2328,9 +2328,9 @@
       "ny": 130,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -2482,9 +2482,9 @@
       "ny": 139,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -2636,9 +2636,9 @@
       "ny": 125,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -2790,9 +2790,9 @@
       "ny": 133,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -2827,14 +2827,14 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 2.0,
+            "lower": 0.0,
             "upper": 7.0
           },
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 2.9,
-            "upper": 3.4
+            "lower": 4.6,
+            "upper": 5.1
           },
           "rain_mm": {
             "unit": "mm",
@@ -2944,9 +2944,9 @@
       "ny": 128,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -3098,9 +3098,9 @@
       "ny": 129,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -3252,9 +3252,9 @@
       "ny": 129,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -3406,9 +3406,9 @@
       "ny": 124,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -3443,7 +3443,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 2.0,
+            "lower": 1.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -3560,9 +3560,9 @@
       "ny": 125,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -3714,9 +3714,9 @@
       "ny": 123,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -3751,7 +3751,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 2.0,
+            "lower": 1.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -3868,9 +3868,9 @@
       "ny": 127,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -3911,8 +3911,8 @@
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 2.0,
-            "upper": 2.5
+            "lower": 2.8,
+            "upper": 3.3
           },
           "rain_mm": {
             "unit": "mm",
@@ -4022,9 +4022,9 @@
       "ny": 122,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -4176,9 +4176,9 @@
       "ny": 128,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -4330,9 +4330,9 @@
       "ny": 128,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -4373,8 +4373,8 @@
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 2.4,
-            "upper": 2.9
+            "lower": 3.5,
+            "upper": 4.0
           },
           "rain_mm": {
             "unit": "mm",
@@ -4484,9 +4484,9 @@
       "ny": 134,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -4527,8 +4527,8 @@
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 1.2,
-            "upper": 3.2
+            "lower": 3.6,
+            "upper": 4.1
           },
           "rain_mm": {
             "unit": "mm",
@@ -4638,9 +4638,9 @@
       "ny": 125,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -4792,9 +4792,9 @@
       "ny": 126,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -4946,9 +4946,9 @@
       "ny": 125,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -5100,9 +5100,9 @@
       "ny": 123,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -5254,9 +5254,9 @@
       "ny": 124,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -5408,9 +5408,9 @@
       "ny": 124,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -5562,9 +5562,9 @@
       "ny": 120,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -5716,9 +5716,9 @@
       "ny": 120,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -5753,7 +5753,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 2.0,
+            "lower": 1.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -5870,9 +5870,9 @@
       "ny": 121,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -6024,9 +6024,9 @@
       "ny": 121,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -6061,7 +6061,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 2.0,
+            "lower": 1.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -6178,9 +6178,9 @@
       "ny": 123,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -6332,9 +6332,9 @@
       "ny": 121,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -6486,9 +6486,9 @@
       "ny": 121,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -6640,9 +6640,9 @@
       "ny": 115,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -6677,8 +6677,8 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 4.0,
-            "upper": 10.0
+            "lower": 1.0,
+            "upper": 9.0
           },
           "snow_cm": {
             "unit": "cm",
@@ -6794,9 +6794,9 @@
       "ny": 123,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -6831,7 +6831,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 2.0,
+            "lower": 1.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -6948,9 +6948,9 @@
       "ny": 123,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -6985,7 +6985,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 2.0,
+            "lower": 1.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -7102,9 +7102,9 @@
       "ny": 131,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -7256,9 +7256,9 @@
       "ny": 125,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -7410,9 +7410,9 @@
       "ny": 121,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -7447,8 +7447,8 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 4.0,
-            "upper": 9.0
+            "lower": 2.0,
+            "upper": 8.0
           },
           "snow_cm": {
             "unit": "cm",
@@ -7564,9 +7564,9 @@
       "ny": 138,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -7607,8 +7607,8 @@
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 1.0,
-            "upper": 3.0
+            "lower": 3.2,
+            "upper": 3.7
           },
           "rain_mm": {
             "unit": "mm",
@@ -7718,9 +7718,9 @@
       "ny": 118,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -7755,7 +7755,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 2.0,
+            "lower": 1.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -7872,9 +7872,9 @@
       "ny": 120,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -7909,7 +7909,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 2.0,
+            "lower": 1.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -8026,9 +8026,9 @@
       "ny": 121,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -8063,7 +8063,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 2.0,
+            "lower": 1.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -8180,9 +8180,9 @@
       "ny": 119,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -8334,9 +8334,9 @@
       "ny": 122,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -8371,7 +8371,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 2.0,
+            "lower": 1.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -8488,9 +8488,9 @@
       "ny": 130,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -8642,9 +8642,9 @@
       "ny": 121,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -8679,7 +8679,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 3.0,
+            "lower": 2.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -8796,9 +8796,9 @@
       "ny": 131,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -8950,9 +8950,9 @@
       "ny": 114,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -8987,7 +8987,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 2.0,
+            "lower": 1.0,
             "upper": 6.0
           },
           "snow_cm": {
@@ -9104,9 +9104,9 @@
       "ny": 134,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -9141,14 +9141,14 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 1.0,
+            "lower": 0.0,
             "upper": 7.0
           },
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 2.3,
-            "upper": 3.8
+            "lower": 5.6,
+            "upper": 6.1
           },
           "rain_mm": {
             "unit": "mm",
@@ -9258,9 +9258,9 @@
       "ny": 126,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -9295,7 +9295,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 2.0,
+            "lower": 1.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -9412,9 +9412,9 @@
       "ny": 119,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -9449,7 +9449,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 2.0,
+            "lower": 1.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -9566,9 +9566,9 @@
       "ny": 117,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -9603,7 +9603,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 2.0,
+            "lower": 1.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -9720,9 +9720,9 @@
       "ny": 119,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -9757,7 +9757,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 2.0,
+            "lower": 1.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -9874,9 +9874,9 @@
       "ny": 119,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -10028,9 +10028,9 @@
       "ny": 69,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -10181,9 +10181,9 @@
       "ny": 86,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -10336,9 +10336,9 @@
       "ny": 71,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -10489,9 +10489,9 @@
       "ny": 77,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -10642,9 +10642,9 @@
       "ny": 68,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -10795,9 +10795,9 @@
       "ny": 83,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -10948,9 +10948,9 @@
       "ny": 71,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -11101,9 +11101,9 @@
       "ny": 80,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -11257,9 +11257,9 @@
       "ny": 79,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -11410,9 +11410,9 @@
       "ny": 78,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -11563,9 +11563,9 @@
       "ny": 75,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -11716,9 +11716,9 @@
       "ny": 83,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -11869,9 +11869,9 @@
       "ny": 76,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -12022,9 +12022,9 @@
       "ny": 76,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -12175,9 +12175,9 @@
       "ny": 76,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -12328,9 +12328,9 @@
       "ny": 77,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -12481,9 +12481,9 @@
       "ny": 75,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -12634,9 +12634,9 @@
       "ny": 68,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -12787,9 +12787,9 @@
       "ny": 73,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -12940,9 +12940,9 @@
       "ny": 77,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -13093,9 +13093,9 @@
       "ny": 82,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -13250,9 +13250,9 @@
       "ny": 84,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -13403,9 +13403,9 @@
       "ny": 90,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -13556,9 +13556,9 @@
       "ny": 91,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -13709,9 +13709,9 @@
       "ny": 87,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -13863,9 +13863,9 @@
       "ny": 96,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -14017,9 +14017,9 @@
       "ny": 96,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -14173,9 +14173,9 @@
       "ny": 106,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -14327,9 +14327,9 @@
       "ny": 113,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -14481,9 +14481,9 @@
       "ny": 102,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -14635,9 +14635,9 @@
       "ny": 91,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -14673,7 +14673,7 @@
             "unit": "mm",
             "comparable": true,
             "lower": 0.0,
-            "upper": 6.0
+            "upper": 5.0
           },
           "snow_cm": {
             "unit": "cm",
@@ -14789,9 +14789,9 @@
       "ny": 106,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -14943,9 +14943,9 @@
       "ny": 103,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -14981,7 +14981,7 @@
             "unit": "mm",
             "comparable": true,
             "lower": 0.0,
-            "upper": 4.0
+            "upper": 3.0
           },
           "snow_cm": {
             "unit": "cm",
@@ -14993,7 +14993,7 @@
             "unit": "mm",
             "comparable": true,
             "lower": 0.0,
-            "upper": 4.0
+            "upper": 3.0
           },
           "precip_includes_snow": false,
           "forecast_rain": true,
@@ -15096,9 +15096,9 @@
       "ny": 108,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -15250,9 +15250,9 @@
       "ny": 111,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -15404,9 +15404,9 @@
       "ny": 93,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -15557,9 +15557,9 @@
       "ny": 107,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -15711,9 +15711,9 @@
       "ny": 127,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -15867,9 +15867,9 @@
       "ny": 115,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -16020,9 +16020,9 @@
       "ny": 101,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -16174,9 +16174,9 @@
       "ny": 86,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -16327,9 +16327,9 @@
       "ny": 103,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -16365,7 +16365,7 @@
             "unit": "mm",
             "comparable": true,
             "lower": 0.0,
-            "upper": 5.0
+            "upper": 3.0
           },
           "snow_cm": {
             "unit": "cm",
@@ -16481,9 +16481,9 @@
       "ny": 93,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -16519,7 +16519,7 @@
             "unit": "mm",
             "comparable": true,
             "lower": 0.0,
-            "upper": 6.0
+            "upper": 5.0
           },
           "snow_cm": {
             "unit": "cm",
@@ -16635,9 +16635,9 @@
       "ny": 94,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -16788,9 +16788,9 @@
       "ny": 95,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -16941,9 +16941,9 @@
       "ny": 99,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -17095,9 +17095,9 @@
       "ny": 90,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -17248,9 +17248,9 @@
       "ny": 90,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -17401,9 +17401,9 @@
       "ny": 88,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -17554,9 +17554,9 @@
       "ny": 91,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -17707,9 +17707,9 @@
       "ny": 91,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -17860,9 +17860,9 @@
       "ny": 90,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -18013,9 +18013,9 @@
       "ny": 90,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -18166,9 +18166,9 @@
       "ny": 90,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -18319,9 +18319,9 @@
       "ny": 100,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -18475,9 +18475,9 @@
       "ny": 100,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -18631,9 +18631,9 @@
       "ny": 100,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -18787,9 +18787,9 @@
       "ny": 101,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -18943,9 +18943,9 @@
       "ny": 100,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -19099,9 +19099,9 @@
       "ny": 76,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -19252,9 +19252,9 @@
       "ny": 77,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -19405,9 +19405,9 @@
       "ny": 77,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -19558,9 +19558,9 @@
       "ny": 75,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -19711,9 +19711,9 @@
       "ny": 75,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -19864,9 +19864,9 @@
       "ny": 76,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -20017,9 +20017,9 @@
       "ny": 75,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -20170,9 +20170,9 @@
       "ny": 76,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -20323,9 +20323,9 @@
       "ny": 75,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -20476,9 +20476,9 @@
       "ny": 74,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -20629,9 +20629,9 @@
       "ny": 74,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -20782,9 +20782,9 @@
       "ny": 75,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -20935,9 +20935,9 @@
       "ny": 76,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -21088,9 +21088,9 @@
       "ny": 74,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -21241,9 +21241,9 @@
       "ny": 74,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -21394,9 +21394,9 @@
       "ny": 75,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -21547,9 +21547,9 @@
       "ny": 126,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -21584,7 +21584,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 2.0,
+            "lower": 1.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -21701,9 +21701,9 @@
       "ny": 126,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -21738,7 +21738,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 2.0,
+            "lower": 1.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -21855,9 +21855,9 @@
       "ny": 128,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -21892,7 +21892,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 1.0,
+            "lower": 0.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -22009,9 +22009,9 @@
       "ny": 126,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -22163,9 +22163,9 @@
       "ny": 125,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -22200,7 +22200,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 1.0,
+            "lower": 0.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -22317,9 +22317,9 @@
       "ny": 126,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -22354,7 +22354,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 2.0,
+            "lower": 1.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -22471,9 +22471,9 @@
       "ny": 125,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -22625,9 +22625,9 @@
       "ny": 124,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -22662,7 +22662,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 1.0,
+            "lower": 0.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -22779,9 +22779,9 @@
       "ny": 129,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -22816,7 +22816,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 1.0,
+            "lower": 0.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -22933,9 +22933,9 @@
       "ny": 129,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -22970,7 +22970,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 1.0,
+            "lower": 0.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -23087,9 +23087,9 @@
       "ny": 127,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -23124,7 +23124,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 1.0,
+            "lower": 0.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -23241,9 +23241,9 @@
       "ny": 125,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -23278,7 +23278,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 1.0,
+            "lower": 0.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -23395,9 +23395,9 @@
       "ny": 127,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -23549,9 +23549,9 @@
       "ny": 127,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -23703,9 +23703,9 @@
       "ny": 125,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -23740,7 +23740,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 2.0,
+            "lower": 1.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -23857,9 +23857,9 @@
       "ny": 127,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -23894,7 +23894,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 1.0,
+            "lower": 0.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -24011,9 +24011,9 @@
       "ny": 127,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -24048,7 +24048,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 1.0,
+            "lower": 0.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -24165,9 +24165,9 @@
       "ny": 126,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -24202,7 +24202,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 2.0,
+            "lower": 1.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -24319,9 +24319,9 @@
       "ny": 126,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -24473,9 +24473,9 @@
       "ny": 126,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -24627,9 +24627,9 @@
       "ny": 126,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -24781,9 +24781,9 @@
       "ny": 127,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -24935,9 +24935,9 @@
       "ny": 127,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -25089,9 +25089,9 @@
       "ny": 127,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -25243,9 +25243,9 @@
       "ny": 128,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -25280,14 +25280,14 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 1.0,
+            "lower": 0.0,
             "upper": 7.0
           },
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 2.0,
-            "upper": 2.5
+            "lower": 2.8,
+            "upper": 3.3
           },
           "rain_mm": {
             "unit": "mm",
@@ -25397,9 +25397,9 @@
       "ny": 103,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -25553,9 +25553,9 @@
       "ny": 84,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -25706,9 +25706,9 @@
       "ny": 83,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -25859,9 +25859,9 @@
       "ny": 85,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -26012,9 +26012,9 @@
       "ny": 84,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -26165,9 +26165,9 @@
       "ny": 84,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -26318,9 +26318,9 @@
       "ny": 130,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -26472,9 +26472,9 @@
       "ny": 127,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -26626,9 +26626,9 @@
       "ny": 126,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -26780,9 +26780,9 @@
       "ny": 124,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -26817,7 +26817,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 1.0,
+            "lower": 0.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -26934,9 +26934,9 @@
       "ny": 124,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -26971,7 +26971,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 1.0,
+            "lower": 0.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -27088,9 +27088,9 @@
       "ny": 125,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -27125,7 +27125,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 1.0,
+            "lower": 0.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -27242,9 +27242,9 @@
       "ny": 126,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -27279,7 +27279,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 1.0,
+            "lower": 0.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -27396,9 +27396,9 @@
       "ny": 123,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -27433,7 +27433,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 1.0,
+            "lower": 0.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -27550,9 +27550,9 @@
       "ny": 125,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -27587,7 +27587,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 1.0,
+            "lower": 0.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -27704,9 +27704,9 @@
       "ny": 124,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -27741,7 +27741,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 1.0,
+            "lower": 0.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -27858,9 +27858,9 @@
       "ny": 125,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -27895,7 +27895,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 1.0,
+            "lower": 0.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -28012,9 +28012,9 @@
       "ny": 63,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -28166,9 +28166,9 @@
       "ny": 62,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -28319,9 +28319,9 @@
       "ny": 77,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -28476,9 +28476,9 @@
       "ny": 74,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -28633,9 +28633,9 @@
       "ny": 70,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -28786,9 +28786,9 @@
       "ny": 75,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -28943,9 +28943,9 @@
       "ny": 71,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -29098,9 +29098,9 @@
       "ny": 73,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -29254,9 +29254,9 @@
       "ny": 78,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -29411,9 +29411,9 @@
       "ny": 74,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -29567,9 +29567,9 @@
       "ny": 67,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -29640,8 +29640,8 @@
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 7.0,
-            "upper": 7.5
+            "lower": 7.7,
+            "upper": 8.2
           },
           "rain_mm": {
             "unit": "mm",
@@ -29723,9 +29723,9 @@
       "ny": 71,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -29796,8 +29796,8 @@
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 7.5,
-            "upper": 9.0
+            "lower": 8.4,
+            "upper": 9.9
           },
           "rain_mm": {
             "unit": "mm",
@@ -29879,9 +29879,9 @@
       "ny": 66,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -30034,9 +30034,9 @@
       "ny": 75,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -30191,9 +30191,9 @@
       "ny": 74,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -30348,9 +30348,9 @@
       "ny": 70,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -30501,9 +30501,9 @@
       "ny": 66,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -30574,8 +30574,8 @@
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 6.3,
-            "upper": 7.3
+            "lower": 7.0,
+            "upper": 8.0
           },
           "rain_mm": {
             "unit": "mm",
@@ -30657,9 +30657,9 @@
       "ny": 66,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -30810,9 +30810,9 @@
       "ny": 77,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -30883,8 +30883,8 @@
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 2.0,
-            "upper": 12.5
+            "lower": 2.2,
+            "upper": 12.7
           },
           "rain_mm": {
             "unit": "mm",
@@ -30967,9 +30967,9 @@
       "ny": 66,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -31121,9 +31121,9 @@
       "ny": 56,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -31275,9 +31275,9 @@
       "ny": 77,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -31432,9 +31432,9 @@
       "ny": 64,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -31586,9 +31586,9 @@
       "ny": 59,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -31659,8 +31659,8 @@
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 5.0,
-            "upper": 7.0
+            "lower": 5.4,
+            "upper": 7.4
           },
           "rain_mm": {
             "unit": "mm",
@@ -31741,9 +31741,9 @@
       "ny": 72,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -31814,8 +31814,8 @@
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 7.4,
-            "upper": 9.4
+            "lower": 8.4,
+            "upper": 10.4
           },
           "rain_mm": {
             "unit": "mm",
@@ -31897,9 +31897,9 @@
       "ny": 61,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -32052,9 +32052,9 @@
       "ny": 72,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -32208,9 +32208,9 @@
       "ny": 80,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -32281,8 +32281,8 @@
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 3.5,
-            "upper": 12.5
+            "lower": 12.0,
+            "upper": 13.5
           },
           "rain_mm": {
             "unit": "mm",
@@ -32365,9 +32365,9 @@
       "ny": 92,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -32403,13 +32403,13 @@
             "unit": "mm",
             "comparable": true,
             "lower": 0.0,
-            "upper": 6.0
+            "upper": 8.0
           },
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 0.0,
-            "upper": 0.5
+            "lower": 1.0,
+            "upper": 1.0
           },
           "rain_mm": {
             "unit": "mm",
@@ -32438,8 +32438,8 @@
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 2.1,
-            "upper": 8.1
+            "lower": 9.0,
+            "upper": 9.5
           },
           "rain_mm": {
             "unit": "mm",
@@ -32521,9 +32521,9 @@
       "ny": 88,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -32594,8 +32594,8 @@
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 1.4,
-            "upper": 6.9
+            "lower": 2.0,
+            "upper": 7.5
           },
           "rain_mm": {
             "unit": "mm",
@@ -32678,9 +32678,9 @@
       "ny": 80,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -32745,14 +32745,14 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 0.0,
+            "lower": 1.0,
             "upper": 9.0
           },
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 6.4,
-            "upper": 7.4
+            "lower": 8.2,
+            "upper": 9.2
           },
           "rain_mm": {
             "unit": "mm",
@@ -32835,9 +32835,9 @@
       "ny": 93,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -32902,14 +32902,14 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 1.0,
-            "upper": 1.0
+            "lower": 2.0,
+            "upper": 2.0
           },
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 2.4,
-            "upper": 2.4
+            "lower": 5.0,
+            "upper": null
           },
           "rain_mm": {
             "unit": "mm",
@@ -32991,9 +32991,9 @@
       "ny": 87,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -33034,8 +33034,8 @@
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 0.0,
-            "upper": 0.5
+            "lower": 1.0,
+            "upper": 1.0
           },
           "rain_mm": {
             "unit": "mm",
@@ -33064,8 +33064,8 @@
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 4.1,
-            "upper": 13.6
+            "lower": 15.1,
+            "upper": 16.1
           },
           "rain_mm": {
             "unit": "mm",
@@ -33148,9 +33148,9 @@
       "ny": 79,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -33221,8 +33221,8 @@
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 7.9,
-            "upper": 9.9
+            "lower": 10.6,
+            "upper": 12.6
           },
           "rain_mm": {
             "unit": "mm",
@@ -33305,9 +33305,9 @@
       "ny": 89,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -33378,8 +33378,8 @@
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 0.6,
-            "upper": 5.1
+            "lower": 7.1,
+            "upper": 7.6
           },
           "rain_mm": {
             "unit": "mm",
@@ -33461,9 +33461,9 @@
       "ny": 91,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -33499,7 +33499,7 @@
             "unit": "mm",
             "comparable": true,
             "lower": 0.0,
-            "upper": 6.0
+            "upper": 8.0
           },
           "snow_cm": {
             "unit": "cm",
@@ -33534,8 +33534,8 @@
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 1.0,
-            "upper": 5.0
+            "lower": 8.0,
+            "upper": 8.0
           },
           "rain_mm": {
             "unit": "mm",
@@ -33617,9 +33617,9 @@
       "ny": 84,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -33690,8 +33690,8 @@
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 5.8,
-            "upper": 7.8
+            "lower": 9.0,
+            "upper": 9.5
           },
           "rain_mm": {
             "unit": "mm",
@@ -33774,9 +33774,9 @@
       "ny": 85,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -33841,14 +33841,14 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 0.0,
+            "lower": 1.0,
             "upper": 11.0
           },
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 2.7,
-            "upper": 6.7
+            "lower": 6.8,
+            "upper": 10.3
           },
           "rain_mm": {
             "unit": "mm",
@@ -33931,9 +33931,9 @@
       "ny": 89,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -34004,8 +34004,8 @@
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 0.6,
-            "upper": 5.1
+            "lower": 7.1,
+            "upper": 7.6
           },
           "rain_mm": {
             "unit": "mm",
@@ -34087,9 +34087,9 @@
       "ny": 89,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -34160,8 +34160,8 @@
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 0.6,
-            "upper": 5.1
+            "lower": 7.1,
+            "upper": 7.6
           },
           "rain_mm": {
             "unit": "mm",
@@ -34243,9 +34243,9 @@
       "ny": 83,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -34310,14 +34310,14 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 0.0,
+            "lower": 1.0,
             "upper": 21.0
           },
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 5.5,
-            "upper": 12.0
+            "lower": 7.6,
+            "upper": 14.1
           },
           "rain_mm": {
             "unit": "mm",
@@ -34400,9 +34400,9 @@
       "ny": 88,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -34467,14 +34467,14 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 0.0,
+            "lower": 2.0,
             "upper": 12.0
           },
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
-            "lower": 2.3,
-            "upper": 6.8
+            "lower": 10.3,
+            "upper": 10.8
           },
           "rain_mm": {
             "unit": "mm",
@@ -34557,9 +34557,9 @@
       "ny": 33,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 60,
           "precip_mm": {
@@ -34712,9 +34712,9 @@
       "ny": 38,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 60,
           "precip_mm": {
@@ -34867,9 +34867,9 @@
       "ny": 99,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -35022,9 +35022,9 @@
       "ny": 102,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -35177,9 +35177,9 @@
       "ny": 95,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -35332,9 +35332,9 @@
       "ny": 97,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -35370,7 +35370,7 @@
             "unit": "mm",
             "comparable": true,
             "lower": 1.0,
-            "upper": 6.0
+            "upper": 7.0
           },
           "snow_cm": {
             "unit": "cm",
@@ -35488,9 +35488,9 @@
       "ny": 112,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -35644,9 +35644,9 @@
       "ny": 100,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -35682,13 +35682,13 @@
             "unit": "mm",
             "comparable": true,
             "lower": 0.0,
-            "upper": 6.0
+            "upper": 8.0
           },
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
             "lower": 0.0,
-            "upper": 1.0
+            "upper": 2.0
           },
           "rain_mm": {
             "unit": "mm",
@@ -35711,7 +35711,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 1.0,
+            "lower": 0.0,
             "upper": 12.0
           },
           "snow_cm": {
@@ -35800,9 +35800,9 @@
       "ny": 99,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -35838,13 +35838,13 @@
             "unit": "mm",
             "comparable": true,
             "lower": 1.0,
-            "upper": 5.0
+            "upper": 7.0
           },
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
             "lower": 0.0,
-            "upper": 0.0
+            "upper": 1.0
           },
           "rain_mm": {
             "unit": "mm",
@@ -35956,9 +35956,9 @@
       "ny": 110,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -36023,7 +36023,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 1.0,
+            "lower": 0.0,
             "upper": 4.0
           },
           "snow_cm": {
@@ -36112,9 +36112,9 @@
       "ny": 94,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -36150,13 +36150,13 @@
             "unit": "mm",
             "comparable": true,
             "lower": 0.0,
-            "upper": 5.0
+            "upper": 7.0
           },
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
             "lower": 0.0,
-            "upper": 0.0
+            "upper": 0.5
           },
           "rain_mm": {
             "unit": "mm",
@@ -36268,9 +36268,9 @@
       "ny": 110,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -36424,9 +36424,9 @@
       "ny": 107,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -36580,9 +36580,9 @@
       "ny": 110,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -36735,9 +36735,9 @@
       "ny": 112,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -36889,9 +36889,9 @@
       "ny": 103,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -36927,13 +36927,13 @@
             "unit": "mm",
             "comparable": true,
             "lower": 2.0,
-            "upper": 5.0
+            "upper": 7.0
           },
           "snow_cm": {
             "unit": "cm",
             "comparable": true,
             "lower": 3.3,
-            "upper": 3.8
+            "upper": 4.8
           },
           "rain_mm": {
             "unit": "mm",
@@ -37045,9 +37045,9 @@
       "ny": 109,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -37201,9 +37201,9 @@
       "ny": 106,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -37357,9 +37357,9 @@
       "ny": 111,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -37394,7 +37394,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 3.0,
+            "lower": 2.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -37511,9 +37511,9 @@
       "ny": 115,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -37548,8 +37548,8 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 5.0,
-            "upper": 8.0
+            "lower": 2.0,
+            "upper": 7.0
           },
           "snow_cm": {
             "unit": "cm",
@@ -37666,9 +37666,9 @@
       "ny": 103,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -37821,9 +37821,9 @@
       "ny": 97,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -37977,9 +37977,9 @@
       "ny": 99,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -38133,9 +38133,9 @@
       "ny": 113,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -38170,7 +38170,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 3.0,
+            "lower": 0.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -38287,9 +38287,9 @@
       "ny": 118,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -38324,7 +38324,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 3.0,
+            "lower": 1.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -38441,9 +38441,9 @@
       "ny": 110,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -38478,7 +38478,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 3.0,
+            "lower": 0.0,
             "upper": 7.0
           },
           "snow_cm": {
@@ -38596,9 +38596,9 @@
       "ny": 111,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -38633,7 +38633,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 2.0,
+            "lower": 0.0,
             "upper": 8.0
           },
           "snow_cm": {
@@ -38750,9 +38750,9 @@
       "ny": 106,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -38905,9 +38905,9 @@
       "ny": 107,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -39060,9 +39060,9 @@
       "ny": 107,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -39215,9 +39215,9 @@
       "ny": 106,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -39371,9 +39371,9 @@
       "ny": 114,
       "days": {
         "2026-12-30": {
-          "from_kst": "2026-12-30T06:00:00+09:00",
+          "from_kst": "2026-12-30T12:00:00+09:00",
           "to_kst": "2026-12-30T23:00:00+09:00",
-          "hours": 18,
+          "hours": 12,
           "full_day": false,
           "max_pop_pct": 30,
           "precip_mm": {
@@ -39408,7 +39408,7 @@
           "precip_mm": {
             "unit": "mm",
             "comparable": true,
-            "lower": 3.0,
+            "lower": 1.0,
             "upper": 7.0
           },
           "snow_cm": {
