@@ -5,18 +5,18 @@
   "scope_compatibility_note": "legacy city_only retained for deployed Cloudflare and ChatGPT validators",
   "county_regions_succeeded": 82,
   "source": "KMA getVilageFcst + verified ECMWF IFS/AIFS",
-  "source_issue_at_kst": "2026-12-31T05:00:00+09:00",
-  "source_generated_at_kst": "2026-12-31T05:42:39.087879+09:00",
-  "model_generated_at_kst": "2026-12-31T05:42:39.376360+09:00",
-  "pdf_generated_at_utc": "2026-12-30T20:43:21.043827+00:00",
+  "source_issue_at_kst": "2026-12-31T11:00:00+09:00",
+  "source_generated_at_kst": "2026-12-31T11:29:58.952055+09:00",
+  "model_generated_at_kst": "2026-12-31T11:29:59.142676+09:00",
+  "pdf_generated_at_utc": "2026-12-31T02:31:17.524139+00:00",
   "regions_checked": 256,
   "regions_succeeded": 256,
-  "kma_city_date_rows": 346,
+  "kma_city_date_rows": 347,
   "kma_city_names": 141,
   "kma_gu_date_rows": 197,
-  "kma_unified_date_rows": 499,
-  "ecmwf_unified_date_rows": 1624,
-  "ecmwf_kma_coverage_rows": 499,
+  "kma_unified_date_rows": 500,
+  "ecmwf_unified_date_rows": 1715,
+  "ecmwf_kma_coverage_rows": 500,
   "ecmwf_kma_coverage_by_date": {
     "2026-12-31": {
       "kma_wet": 196,
@@ -33,10 +33,10 @@
       "AIFS_missing": 0
     },
     "2027-01-02": {
-      "kma_wet": 84,
-      "IFS_checked": 84,
+      "kma_wet": 85,
+      "IFS_checked": 85,
       "IFS_missing": 0,
-      "AIFS_checked": 84,
+      "AIFS_checked": 85,
       "AIFS_missing": 0
     },
     "2027-01-03": {
@@ -55,11 +55,11 @@
     }
   },
   "model_agreement_dates": 7,
-  "model_agreement_pairs_checked": 1605,
-  "model_agreement_pairs_partial": 327,
+  "model_agreement_pairs_checked": 1615,
+  "model_agreement_pairs_partial": 317,
   "pdf_layout_version": "unified_kma_ecmwf_v1_coverage_audit",
   "ecmwf_gu_models_included": true,
   "ecmwf_models_included": true,
-  "pdf_sha256": "d489eaf186c89df7d3010129d98d30361f3448d4b7ab085d53d36dd11c9ff308",
-  "pdf_size_bytes": 350677
+  "pdf_sha256": "ab0957b115291670f89b47c5f2b6d42ac24ed53cdcc716cdda1358ac2619ce07",
+  "pdf_size_bytes": 358128
 }
