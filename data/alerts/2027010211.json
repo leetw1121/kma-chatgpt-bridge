@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "verified_full",
+  "source_issue_at_kst": "2027-01-02T11:00:00+09:00",
+  "notification_at_kst": "2027-01-02T11:50:00+09:00",
+  "pdf_generated_at_kst": "2027-01-02T11:30:51.527739+09:00",
+  "regions_succeeded": 256,
+  "county_succeeded": 82,
+  "integrity_checks_passed": true,
+  "pdf_size_bytes": 292415,
+  "pdf_sha256": "7062bfef05701e7a5a1cc9efb16e2accff2684dcd6191229e2dc9d6adbf49acf",
+  "commit_sha": "55d605f10d8174fe331280689599c1f0d029c076",
+  "pdf_url": "https://github.com/leetw1121/kma-chatgpt-bridge/raw/55d605f10d8174fe331280689599c1f0d029c076/data/rain_snow_latest.pdf",
+  "title": "2027년 1월 2일 11시 발표 전국 시·구·군 비·눈 예보 PDF 다운로드"
+}
